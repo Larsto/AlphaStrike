@@ -8,7 +8,7 @@ class MechList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Mech List')),
+      appBar: AppBar(title: const Text('Mech Card')),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
