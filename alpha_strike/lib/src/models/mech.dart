@@ -1,15 +1,85 @@
 class Mech {
-  String? title;
+  String? unit;
+  String? type;
+  String? pointValue;
+  String? size;
+  String? mechVariant;
+  String? tmm;
+  String? movement;
+  String? jump;
+  String? role;
+  String? skill;
+  String? damageShort;
+  String? damageMedium;
+  String? damageLong;
+  String? overheatValue;
+  String? armor;
+  String? structure;
+  String? specialAbilities;
+  String? image;
 
-  Mech({this.title});
+  Mech(
+      {this.unit,
+      this.type,
+      this.pointValue,
+      this.size,
+      this.mechVariant,
+      this.tmm,
+      this.movement,
+      this.jump,
+      this.role,
+      this.skill,
+      this.damageShort,
+      this.damageMedium,
+      this.damageLong,
+      this.overheatValue,
+      this.armor,
+      this.structure,
+      this.specialAbilities,
+      this.image});
 
   Mech.fromJson(Map<String, dynamic> json) {
-    title = json['title'];
+    unit = json['unit'];
+    type = json['type'];
+    pointValue = json['pointValue'];
+    size = json['size'];
+    mechVariant = json['mechVariant'];
+    tmm = json['tmm'];
+    movement = json['movement'];
+    jump = json['jump'];
+    role = json['role'];
+    skill = json['skill'];
+    damageShort = json['damageShort'];
+    damageMedium = json['damageMedium'];
+    damageLong = json['damageLong'];
+    overheatValue = json['overheatValue'];
+    armor = json['armor'];
+    structure = json['structure'];
+    specialAbilities = json['specialAbilities'];
+    image = json['image'];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['title'] = title;
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['unit'] = this.unit;
+    data['type'] = this.type;
+    data['pointValue'] = this.pointValue;
+    data['size'] = this.size;
+    data['mechVariant'] = this.mechVariant;
+    data['tmm'] = this.tmm;
+    data['movement'] = this.movement;
+    data['jump'] = this.jump;
+    data['role'] = this.role;
+    data['skill'] = this.skill;
+    data['damageShort'] = this.damageShort;
+    data['damageMedium'] = this.damageMedium;
+    data['damageLong'] = this.damageLong;
+    data['overheatValue'] = this.overheatValue;
+    data['armor'] = this.armor;
+    data['structure'] = this.structure;
+    data['specialAbilities'] = this.specialAbilities;
+    data['image'] = this.image;
     return data;
   }
 }
+

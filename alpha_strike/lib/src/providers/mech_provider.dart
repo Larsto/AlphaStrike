@@ -37,7 +37,7 @@ class MechNotifier extends StateNotifier<MechState> {
         .map((e) => Mech.fromJson(e))
         .toList()
         .where((element) =>
-            element.title!.toLowerCase().contains(filter.toLowerCase()))
+            element.unit!.toLowerCase().contains(filter.toLowerCase()))
         .toList();
 
     state = state.copyWith(mechs: mechs, isLoading: false);

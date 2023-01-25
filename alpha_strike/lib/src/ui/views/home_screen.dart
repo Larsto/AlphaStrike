@@ -56,11 +56,11 @@ class HomeScreen extends ConsumerWidget {
                 ),
         ],
       ),
-      floatingActionButton: FloatingActionButton(
+/*       floatingActionButton: FloatingActionButton(
         onPressed: () => context.go('/card'),
         tooltip: 'Increment',
         child: const Icon(Icons.add),
-      ),
+      ), */
     );
   }
 }
