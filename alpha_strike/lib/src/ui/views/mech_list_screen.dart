@@ -1,22 +1,55 @@
+import 'package:alpha_strike/src/ui/components/mech_list_card.dart';
+import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:flutter/material.dart';
+import 'package:alpha_strike/src/models/mech.dart';
+import 'package:alpha_strike/src/providers/mech_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
+import 'package:alpha_strike/src/ui/themes/colors.dart';
 
 class MechList extends ConsumerWidget {
   const MechList({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    List<Mech> formattedMechs = ref.watch(mechsProvider).mechs;
+    bool isLoading = ref.watch(mechsProvider).isLoading;
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Mech Card')),
+      appBar: AppBar(title: const Text('Mech List')),
       body: Center(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <ElevatedButton>[
-            ElevatedButton(
-              onPressed: () => context.go('/'),
-              child: const Text('Go back to the Home screen'),
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 20),
+              child: TextField(
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                  hintText: 'Enter a search term',
+                ),
+                onChanged: (text) async {
+                  // text here is the inputed text
+                  await ref.read(mechsProvider.notifier).filterMechs(text);
+                },
+              ),
             ),
+            isLoading
+                ? const CircularProgressIndicator()
+                : Expanded(
+                    child: Container(
+                      color: AppColors.primaryColor,
+                      padding: EdgeInsets.only(top: AppMetrics.paddingBig),
+                      child: ListView.builder(
+                        shrinkWrap: true,
+                        itemCount: formattedMechs.length,
+                        itemBuilder: (BuildContext context, index) {
+                          Mech mech = formattedMechs[index];
+                          return MechListCard(
+                            mech: mech,
+                          );
+                        },
+                      ),
+                    ),
+                  ),
           ],
         ),
       ),

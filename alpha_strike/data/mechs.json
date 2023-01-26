@@ -9,7 +9,7 @@
         "movement": "16",
         "jump": "",
         "role": "Scout",
-        "skill": "",
+        "skill": "      ",
         "damageShort": "2",
         "damageMedium": "1",
         "damageLong": "0",

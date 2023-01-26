@@ -1,35 +1,40 @@
 import 'package:alpha_strike/src/models/mech.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:alpha_strike/src/ui/themes/metrics.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:alpha_strike/src/providers/mech_provider.dart';
 
-class MechCard extends StatelessWidget {
-  const MechCard({super.key, required this.mech});
+class MechFavoriteCard extends ConsumerWidget {
+  const MechFavoriteCard({super.key, required this.mech});
 
   final Mech mech;
 
   @override
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return GestureDetector(
       onTap: () => context.go('/card'),
       child: Container(
-        padding: const EdgeInsets.only(top: 10, left: 20, right: 20),
+        padding: EdgeInsets.symmetric(
+            horizontal: AppMetrics.paddingMedium,
+            vertical: AppMetrics.paddingTiny),
         child: Container(
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(15),
+            borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
           ),
           child: Container(
-            padding: const EdgeInsets.all(10),
-            height: 120,
+            padding: EdgeInsets.all(AppMetrics.paddingSmall),
+            height: AppMetrics.heightBig,
             color: const Color(0xfff7f7f7),
             child: Row(
               children: <Widget>[
                 Container(
-                  width: 80,
+                  width: AppMetrics.widthBig,
                   clipBehavior: Clip.antiAlias,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius:
+                        BorderRadius.circular(AppMetrics.paddingSmall),
                   ),
                   child: Image.network(mech.image.toString()),
                 ),
@@ -41,7 +46,7 @@ class MechCard extends StatelessWidget {
                         Text("${mech.unit} (${mech.pointValue})",
                             style: const TextStyle(
                                 fontWeight: FontWeight.bold, fontSize: 18)),
-                        const SizedBox(height: 10),
+                        SizedBox(height: AppMetrics.paddingSmall),
                         Text(mech.mechVariant.toString(),
                             overflow: TextOverflow.ellipsis,
                             softWrap: false,

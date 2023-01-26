@@ -2,4 +2,12 @@ import 'dart:ui';
 
 class AppMetrics {
   static double paddingBig = 30;
+  static double paddingMedium = 20;
+  static double paddingSmall = 10;
+  static double paddingTiny = 5;
+
+  static double radiusMedium = 15;
+
+  static double heightBig = 120;
+  static double widthBig = 80;
 }

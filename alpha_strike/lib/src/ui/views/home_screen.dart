@@ -1,4 +1,5 @@
-import 'package:alpha_strike/src/ui/components/mech_card.dart';
+import 'package:alpha_strike/src/ui/components/mech_favorite_card.dart';
+import 'package:alpha_strike/src/ui/components/mech_list_card.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:flutter/material.dart';
 import 'package:alpha_strike/src/models/mech.dart';
@@ -23,19 +24,6 @@ class HomeScreen extends ConsumerWidget {
       ),
       body: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 20),
-            child: TextField(
-              decoration: const InputDecoration(
-                border: OutlineInputBorder(),
-                hintText: 'Enter a search term',
-              ),
-              onChanged: (text) async {
-                // text here is the inputed text
-                await ref.read(mechsProvider.notifier).filterMechs(text);
-              },
-            ),
-          ),
           isLoading
               ? const CircularProgressIndicator()
               : Expanded(
@@ -47,7 +35,7 @@ class HomeScreen extends ConsumerWidget {
                       itemCount: formattedMechs.length,
                       itemBuilder: (BuildContext context, index) {
                         Mech mech = formattedMechs[index];
-                        return MechCard(
+                        return MechFavoriteCard(
                           mech: mech,
                         );
                       },
@@ -56,11 +44,11 @@ class HomeScreen extends ConsumerWidget {
                 ),
         ],
       ),
-/*       floatingActionButton: FloatingActionButton(
-        onPressed: () => context.go('/card'),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => context.go('/mechs'),
         tooltip: 'Increment',
         child: const Icon(Icons.add),
-      ), */
+      ),
     );
   }
 }
