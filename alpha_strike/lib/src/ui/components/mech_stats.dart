@@ -6,14 +6,12 @@ import 'package:alpha_strike/src/models/mech.dart';
 import 'package:alpha_strike/src/providers/mech_provider.dart';
 
 class MechStats extends ConsumerWidget {
-  const MechStats({super.key, required this.id});
+  const MechStats({super.key, required this.mech});
 
-  final int id;
+  final Mech mech;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    List<Mech> formattedMechs = ref.watch(mechsProvider).mechs;
-    Mech mech = formattedMechs[id];
 
     return Container(
       padding: EdgeInsets.symmetric(

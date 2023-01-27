@@ -15,7 +15,7 @@ class MechFavoriteCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return GestureDetector(
-      onTap: () => context.go('/card/$id'),
+      onTap: () => context.push('/card/$id'),
       child: Container(
         padding: EdgeInsets.symmetric(
             horizontal: AppMetrics.paddingMedium,
