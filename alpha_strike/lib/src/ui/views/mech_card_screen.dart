@@ -11,8 +11,8 @@ import 'package:alpha_strike/src/ui/components/mech_armor.dart';
 import 'package:alpha_strike/src/ui/components/specials.dart';
 import 'package:alpha_strike/src/ui/components/critical_hits.dart';
 
-class MechCard extends ConsumerWidget {
-  const MechCard({super.key, required this.id});
+class MechCardScreen extends ConsumerWidget {
+  const MechCardScreen({super.key, required this.id});
 
   final int id;
 

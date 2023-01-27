@@ -15,7 +15,7 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    List<Mech> formattedMechs = ref.watch(favoritesProvider).mechs;
+    List<Mech> formattedMechs = ref.watch(mechsProvider).mechs;
     bool isLoading = ref.watch(favoritesProvider).isLoading;
 
     return Scaffold(
@@ -38,6 +38,7 @@ class HomeScreen extends ConsumerWidget {
                           Mech mech = formattedMechs[index];
                           return MechFavoriteCard(
                             mech: mech,
+                            id: index
                           );
                         },
                       ),
