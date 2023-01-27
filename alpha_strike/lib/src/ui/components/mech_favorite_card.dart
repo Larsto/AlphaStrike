@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:alpha_strike/src/providers/favorite_provider.dart';
 import 'package:alpha_strike/src/providers/mech_provider.dart';
 
 class MechFavoriteCard extends ConsumerWidget {

@@ -29,31 +29,6 @@ class MechNotifier extends StateNotifier<MechState> {
     state = state.copyWith(mechs: mechs, isLoading: false);
   }
 
-  addMech(mech) async {
-    List<Mech> addedMechs = [];
-    mech.add(Mech(
-        unit: "",
-        type: "",
-        pointValue: "",
-        size: "",
-        mechVariant: "",
-        tmm: "",
-        movement: "",
-        jump: "",
-        role: "",
-        skill: "",
-        damageShort: "",
-        damageMedium: "",
-        damageLong: "",
-        overheatValue: "",
-        armor: "",
-        structure: "",
-        specialAbilities: "",
-        image: ""));
-
-        state = state.copyWith(mechs: addedMechs, isLoading: false);
-  }
-
   filterMechs(filter) async {
     final mechList = await MechService().fetchMechs();
     final mechs = mechList

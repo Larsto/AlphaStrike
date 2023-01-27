@@ -16,33 +16,40 @@ abstract class FavoriteState with _$FavoriteState {
 }
 
 final favoritesProvider =
-    StateNotifierProvider<MechNotifier, FavoriteState>((ref) => MechNotifier());
+    StateNotifierProvider<FavoriteNotifier, FavoriteState>(
+        (ref) => FavoriteNotifier());
 
-class MechNotifier extends StateNotifier<FavoriteState> {
-  MechNotifier() : super(const FavoriteState()) {}
+class FavoriteNotifier extends StateNotifier<FavoriteState> {
+  FavoriteNotifier() : super(const FavoriteState()) {
+    loadFavorites();
+  }
 
-  addMech(mech) async {
-    List<Mech> addedMechs = [];
-    mech.add(Mech(
-        unit: "",
-        type: "",
-        pointValue: "",
-        size: "",
-        mechVariant: "",
-        tmm: "",
-        movement: "",
-        jump: "",
-        role: "",
-        skill: "",
-        damageShort: "",
-        damageMedium: "",
-        damageLong: "",
-        overheatValue: "",
-        armor: "",
-        structure: "",
-        specialAbilities: "",
-        image: ""));
+  loadFavorites() async {
+    state = state.copyWith(mechs: [], isLoading: false);
+  }
 
-        state = state.copyWith(mechs: addedMechs, isLoading: false);
+  addMech(Mech mech) async {
+    List<Mech> addMech = [];
+    addMech.add(Mech(
+        unit: mech.unit,
+        type: mech.type,
+        pointValue: mech.pointValue,
+        size: mech.size,
+        mechVariant: mech.mechVariant,
+        tmm: mech.tmm,
+        movement: mech.movement,
+        jump: mech.jump,
+        role: mech.role,
+        skill: mech.skill,
+        damageShort: mech.damageShort,
+        damageMedium: mech.damageMedium,
+        damageLong: mech.damageLong,
+        overheatValue: mech.overheatValue,
+        armor: mech.armor,
+        structure: mech.structure,
+        specialAbilities: mech.specialAbilities,
+        image: mech.image));
+
+    state = state.copyWith(mechs: addMech, isLoading: false);
   }
 }
