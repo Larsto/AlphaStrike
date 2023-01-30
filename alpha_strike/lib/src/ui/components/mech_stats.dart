@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:alpha_strike/src/models/mech.dart';
-import 'package:alpha_strike/src/providers/mech_provider.dart';
 
 class MechStats extends ConsumerWidget {
   const MechStats({super.key, required this.mech});
@@ -55,7 +54,7 @@ class MechStats extends ConsumerWidget {
               children: [
                 Stats(
                   name: 'ROLE: ',
-                  stat: mech.movement.toString(),
+                  stat: mech.role.toString(),
                 ),
                 Stats(
                   name: 'Skill:',

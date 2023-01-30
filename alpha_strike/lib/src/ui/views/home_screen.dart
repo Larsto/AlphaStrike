@@ -38,7 +38,6 @@ class HomeScreen extends ConsumerWidget {
                           Mech mech = formattedMechs[index];
                           return MechFavoriteCard(
                             mech: mech,
-                            id: index
                           );
                         },
                       ),
@@ -47,11 +46,11 @@ class HomeScreen extends ConsumerWidget {
           ],
         ),
       ),
-  /*     floatingActionButton: FloatingActionButton(
+      floatingActionButton: FloatingActionButton(
         onPressed: () => context.go('/mechs'),
         tooltip: 'Increment',
         child: const Icon(Icons.add),
-      ), */
+      ),
     );
   }
 }

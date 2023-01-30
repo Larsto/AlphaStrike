@@ -2,9 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
+import 'package:alpha_strike/src/ui/components/checkbox_circle.dart';
+import 'package:alpha_strike/src/models/mech.dart';
 
 class CriticalHits extends ConsumerWidget {
-  const CriticalHits({super.key});
+  const CriticalHits({super.key, required this.mech});
+
+  final Mech mech;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -21,12 +25,72 @@ class CriticalHits extends ConsumerWidget {
           padding: EdgeInsets.all(AppMetrics.paddingSmall),
           color: AppColors.primaryColor,
           child: Column(children: [
-            Row(
-              children: const [],
+            const Text('CRITICAL HITS'),
+            SizedBox(
+              height: AppMetrics.paddingTiny,
             ),
-            Row(
-              children: const [],
-            )
+            Row(children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  const Text('ENGINE '),
+                  SizedBox(
+                    height: AppMetrics.paddingTiny,
+                  ),
+                  const Text('FIRE CONTROL '),
+                  SizedBox(
+                    height: AppMetrics.paddingTiny,
+                  ),
+                  const Text('MP '),
+                  SizedBox(
+                    height: AppMetrics.paddingTiny,
+                  ),
+                  const Text('WEAPONS '),
+                ],
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      for (int i = 0; i < 1; i++)
+                        CheckBoxSircle(backroundColor: AppColors.primaryColor),
+                      const Text(' +1 Heat/Firing Weapons'),
+                    ],
+                  ),
+                  SizedBox(
+                    height: AppMetrics.paddingTiny,
+                  ),
+                  Row(
+                    children: [
+                      for (int i = 0; i < 4; i++)
+                        CheckBoxSircle(backroundColor: AppColors.primaryColor),
+                      const Text(' +2 To-Hit Each'),
+                    ],
+                  ),
+                  SizedBox(
+                    height: AppMetrics.paddingTiny,
+                  ),
+                  Row(
+                    children: [
+                      for (int i = 0; i < 4; i++)
+                        CheckBoxSircle(backroundColor: AppColors.primaryColor),
+                      const Text(' 1/2 MV Each'),
+                    ],
+                  ),
+                  SizedBox(
+                    height: AppMetrics.paddingTiny,
+                  ),
+                  Row(
+                    children: [
+                      for (int i = 0; i < 4; i++)
+                        CheckBoxSircle(backroundColor: AppColors.primaryColor),
+                      const Text(' -1 Damage Each'),
+                    ],
+                  ),
+                ],
+              ),
+            ]),
           ]),
         ),
       ),

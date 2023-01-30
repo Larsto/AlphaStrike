@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
+import 'package:alpha_strike/src/models/mech.dart';
 
 class Specials extends ConsumerWidget {
-  const Specials({super.key});
+  const Specials({super.key, required this.mech});
+
+  final Mech mech;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -22,11 +25,11 @@ class Specials extends ConsumerWidget {
           color: AppColors.primaryColor,
           child: Column(children: [
             Row(
-              children: const [],
+              children: [
+                const Text('SPECIAL: '),
+                Text(mech.specialAbilities.toString())
+              ],
             ),
-            Row(
-              children: const [],
-            )
           ]),
         ),
       ),

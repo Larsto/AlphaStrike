@@ -2,9 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
+import 'package:alpha_strike/src/ui/components/checkbox_rectangle.dart';
+import 'package:alpha_strike/src/models/mech.dart';
 
 class HeatScale extends ConsumerWidget {
-  const HeatScale({super.key});
+  const HeatScale({super.key, required this.mech});
+
+  final Mech mech;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -22,11 +26,21 @@ class HeatScale extends ConsumerWidget {
           color: AppColors.primaryColor,
           child: Column(children: [
             Row(
-              children: const [],
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('OV: ${mech.overheatValue.toString()}'),
+                const Text('HEAT SCALE'),
+                Row(
+                  children: [
+                    for (int i = 0; i < 4; i++)
+                      CheckBoxRectangle(
+                        backroundColor: AppColors.red,
+                        number: i + 1,
+                      )
+                  ],
+                )
+              ],
             ),
-            Row(
-              children: const [],
-            )
           ]),
         ),
       ),

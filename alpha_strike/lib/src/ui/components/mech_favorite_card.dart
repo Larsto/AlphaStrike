@@ -7,15 +7,14 @@ import 'package:alpha_strike/src/providers/favorite_provider.dart';
 import 'package:alpha_strike/src/providers/mech_provider.dart';
 
 class MechFavoriteCard extends ConsumerWidget {
-  const MechFavoriteCard({super.key, required this.mech, required this.id});
+  const MechFavoriteCard({super.key, required this.mech});
 
   final Mech mech;
-  final int id;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return GestureDetector(
-      onTap: () => context.push('/card/$id'),
+      onTap: () => context.go('/card/', extra: mech),
       child: Container(
         padding: EdgeInsets.symmetric(
             horizontal: AppMetrics.paddingMedium,

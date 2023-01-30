@@ -2,12 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
+import 'package:alpha_strike/src/models/mech.dart';
+import 'package:alpha_strike/src/ui/components/checkbox_circle.dart';
 
 class MechArmor extends ConsumerWidget {
-  const MechArmor({super.key});
+  const MechArmor({super.key, required this.mech});
+
+  final Mech mech;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    int armor = int.parse(mech.armor.toString());
+    int structure = int.parse(mech.structure.toString());
+
     return Container(
       padding: EdgeInsets.symmetric(
           horizontal: AppMetrics.paddingMedium,
@@ -22,10 +29,25 @@ class MechArmor extends ConsumerWidget {
           color: AppColors.primaryColor,
           child: Column(children: [
             Row(
-              children: const [],
+              children: [
+                const Text('A: '),
+                Row(children: [
+                  for (int i = 0; i < armor; i++)
+                    CheckBoxSircle(backroundColor: AppColors.red)
+                ])
+              ],
+            ),
+            SizedBox(
+              height: AppMetrics.paddingTiny,
             ),
             Row(
-              children: const [],
+              children: [
+                const Text('S: '),
+                Row(children: [
+                  for (int i = 0; i < structure; i++)
+                    CheckBoxSircle(backroundColor: AppColors.primaryColor)
+                ])
+              ],
             )
           ]),
         ),

@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
+import 'package:alpha_strike/src/models/mech.dart';
 
 class MechShooting extends ConsumerWidget {
-  const MechShooting({super.key});
+  const MechShooting({super.key, required this.mech});
+
+  final Mech mech;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -22,10 +25,23 @@ class MechShooting extends ConsumerWidget {
           color: AppColors.primaryColor,
           child: Column(children: [
             Row(
-              children: const [],
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: const [Text('S(+0)'), Text('M(+2)'), Text('L(+4)')],
             ),
-            Row(
-              children: const [],
+            SizedBox(
+              height: AppMetrics.paddingTiny,
+            ),
+            Padding(
+              padding:
+                  EdgeInsets.symmetric(horizontal: AppMetrics.paddingSmall),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(mech.damageShort.toString()),
+                  Text(mech.damageMedium.toString()),
+                  Text(mech.damageLong.toString())
+                ],
+              ),
             )
           ]),
         ),
