@@ -1,5 +1,4 @@
 import 'package:alpha_strike/src/providers/favorite_provider.dart';
-import 'package:alpha_strike/src/providers/mech_provider.dart';
 import 'package:alpha_strike/src/ui/components/mech_favorite_card.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:flutter/material.dart';
@@ -15,8 +14,7 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    List<Mech> formattedMechs = ref.watch(mechsProvider).mechs;
-    bool isLoading = ref.watch(favoritesProvider).isLoading;
+      List<Mech> mechs = ref.watch(favoriteMechsProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -25,24 +23,22 @@ class HomeScreen extends ConsumerWidget {
       body: Center(
         child: Column(
           children: [
-            isLoading
-                ? const CircularProgressIndicator()
-                : Expanded(
-                    child: Container(
-                      color: AppColors.primaryColor,
-                      padding: EdgeInsets.only(top: AppMetrics.paddingBig),
-                      child: ListView.builder(
-                        shrinkWrap: true,
-                        itemCount: formattedMechs.length,
-                        itemBuilder: (BuildContext context, index) {
-                          Mech mech = formattedMechs[index];
-                          return MechFavoriteCard(
-                            mech: mech,
-                          );
-                        },
-                      ),
-                    ),
-                  ),
+            Expanded(
+              child: Container(
+                color: AppColors.primaryColor,
+                padding: EdgeInsets.only(top: AppMetrics.paddingBig),
+                child: ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: mechs.length,
+                  itemBuilder: (BuildContext context, index) {
+                    Mech mech = mechs[index];
+                    return MechFavoriteCard(
+                      mech: mech,
+                    );
+                  },
+                ),
+              ),
+            ),
           ],
         ),
       ),

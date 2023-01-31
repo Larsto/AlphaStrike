@@ -1,55 +1,37 @@
-import 'package:alpha_strike/src/services/mech_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:alpha_strike/src/models/mech.dart';
 
-part 'favorite_provider.freezed.dart';
+class FavoriteMechsNotifier extends StateNotifier<List<Mech>> {
+  FavoriteMechsNotifier() : super([]);
 
-@freezed
-abstract class FavoriteState with _$FavoriteState {
-  const factory FavoriteState({
-    @Default([]) List<Mech> mechs,
-    @Default(true) bool isLoading,
-  }) = _FavoriteState;
+  void addMech(Mech mech) {
+    state = [...state, mech];
+  }
 
-  const FavoriteState._();
+  void removeMech(String mechVariant) {
+    state = [...state.remove(item)];
+  }
+
+/*   // Let's mark a todo as completed
+  void toggle(String todoId) {
+    state = [
+      for (final todo in state)
+        // we're marking only the matching todo as completed
+        if (todo.id == todoId)
+          // Once more, since our state is immutable, we need to make a copy
+          // of the todo. We're using our `copyWith` method implemented before
+          // to help with that.
+          todo.copyWith(completed: !todo.completed)
+        else
+          // other todos are not modified
+          todo,
+    ];
+  } */
 }
 
-final favoritesProvider =
-    StateNotifierProvider<FavoriteNotifier, FavoriteState>(
-        (ref) => FavoriteNotifier());
-
-class FavoriteNotifier extends StateNotifier<FavoriteState> {
-  FavoriteNotifier() : super(const FavoriteState()) {
-    loadFavorites();
-  }
-
-  loadFavorites() async {
-    state = state.copyWith(mechs: [], isLoading: false);
-  }
-
-  addMech(Mech mech) async {
-    List<Mech> addMech = [];
-    addMech.add(Mech(
-        unit: mech.unit,
-        type: mech.type,
-        pointValue: mech.pointValue,
-        size: mech.size,
-        mechVariant: mech.mechVariant,
-        tmm: mech.tmm,
-        movement: mech.movement,
-        jump: mech.jump,
-        role: mech.role,
-        skill: mech.skill,
-        damageShort: mech.damageShort,
-        damageMedium: mech.damageMedium,
-        damageLong: mech.damageLong,
-        overheatValue: mech.overheatValue,
-        armor: mech.armor,
-        structure: mech.structure,
-        specialAbilities: mech.specialAbilities,
-        image: mech.image));
-
-    state = state.copyWith(mechs: addMech, isLoading: false);
-  }
-}
+// Finally, we are using StateNotifierProvider to allow the UI to interact with
+// our TodosNotifier class.
+final favoriteMechsProvider =
+    StateNotifierProvider<FavoriteMechsNotifier, List<Mech>>((ref) {
+  return FavoriteMechsNotifier();
+});

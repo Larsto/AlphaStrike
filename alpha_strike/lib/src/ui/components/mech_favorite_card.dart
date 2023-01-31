@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/providers/favorite_provider.dart';
-import 'package:alpha_strike/src/providers/mech_provider.dart';
 
 class MechFavoriteCard extends ConsumerWidget {
   const MechFavoriteCard({super.key, required this.mech});
@@ -56,6 +55,12 @@ class MechFavoriteCard extends ConsumerWidget {
                     ),
                   ),
                 ),
+                GestureDetector(
+                  onTap: () => ref
+                      .read(favoriteMechsProvider.notifier)
+                      .removeMech(mech.mechVariant.toString()),
+                  child: const Icon(Icons.delete),
+                )
               ],
             ),
           ),

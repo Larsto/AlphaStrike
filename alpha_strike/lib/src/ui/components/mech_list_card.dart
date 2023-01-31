@@ -11,50 +11,52 @@ class MechListCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return GestureDetector(
-      onTap: () => ref.read(favoritesProvider.notifier).addMech(mech),
+    return Container(
+      padding: EdgeInsets.symmetric(
+          horizontal: AppMetrics.paddingMedium,
+          vertical: AppMetrics.paddingTiny),
       child: Container(
-        padding: EdgeInsets.symmetric(
-            horizontal: AppMetrics.paddingMedium,
-            vertical: AppMetrics.paddingTiny),
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
+        ),
         child: Container(
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
-          ),
-          child: Container(
-            padding: EdgeInsets.all(AppMetrics.paddingSmall),
-            height: AppMetrics.heightBig,
-            color: const Color(0xfff7f7f7),
-            child: Row(
-              children: <Widget>[
-                Container(
-                  width: AppMetrics.widthBig,
-                  clipBehavior: Clip.antiAlias,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(AppMetrics.paddingSmall),
-                  ),
-                  child: Image.network(mech.image.toString()),
+          padding: EdgeInsets.all(AppMetrics.paddingSmall),
+          height: AppMetrics.heightBig,
+          color: const Color(0xfff7f7f7),
+          child: Row(
+            children: <Widget>[
+              Container(
+                width: AppMetrics.widthBig,
+                clipBehavior: Clip.antiAlias,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(AppMetrics.paddingSmall),
                 ),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Column(
-                      children: <Widget>[
-                        Text("${mech.unit} (${mech.pointValue})",
-                            style: const TextStyle(
-                                fontWeight: FontWeight.bold, fontSize: 18)),
-                        SizedBox(height: AppMetrics.paddingSmall),
-                        Text(mech.mechVariant.toString(),
-                            overflow: TextOverflow.ellipsis,
-                            softWrap: false,
-                            maxLines: 3)
-                      ],
-                    ),
+                child: Image.network(mech.image.toString()),
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    children: <Widget>[
+                      Text("${mech.unit} (${mech.pointValue})",
+                          style: const TextStyle(
+                              fontWeight: FontWeight.bold, fontSize: 18)),
+                      SizedBox(height: AppMetrics.paddingSmall),
+                      Text(mech.mechVariant.toString(),
+                          overflow: TextOverflow.ellipsis,
+                          softWrap: false,
+                          maxLines: 3)
+                    ],
                   ),
                 ),
-              ],
-            ),
+              ),
+              GestureDetector(
+                onTap: () =>
+                    ref.read(favoriteMechsProvider.notifier).addMech(mech),
+                child: const Icon(Icons.add),
+              )
+            ],
           ),
         ),
       ),
