@@ -8,8 +8,9 @@ class FavoriteMechsNotifier extends StateNotifier<List<Mech>> {
     state = [...state, mech];
   }
 
-  void removeMech(String mechVariant) {
-    state = [...state.remove(item)];
+  void removeMech(Mech mech) {
+    state.remove(mech);
+    state = [...state];
   }
 
 /*   // Let's mark a todo as completed

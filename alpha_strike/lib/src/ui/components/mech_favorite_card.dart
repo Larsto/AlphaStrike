@@ -58,7 +58,7 @@ class MechFavoriteCard extends ConsumerWidget {
                 GestureDetector(
                   onTap: () => ref
                       .read(favoriteMechsProvider.notifier)
-                      .removeMech(mech.mechVariant.toString()),
+                      .removeMech(mech),
                   child: const Icon(Icons.delete),
                 )
               ],
