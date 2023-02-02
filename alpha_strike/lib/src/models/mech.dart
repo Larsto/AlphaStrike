@@ -13,8 +13,11 @@ class Mech {
   String? damageMedium;
   String? damageLong;
   String? overheatValue;
+  String? heat;
   String? armor;
+  String? armorDamage;
   String? structure;
+  String? structureDamage;
   String? specialAbilities;
   String? image;
 
@@ -33,8 +36,11 @@ class Mech {
       this.damageMedium,
       this.damageLong,
       this.overheatValue,
+      this.heat,
       this.armor,
+      this.armorDamage,
       this.structure,
+      this.structureDamage,
       this.specialAbilities,
       this.image});
 
@@ -53,8 +59,11 @@ class Mech {
     damageMedium = json['damageMedium'];
     damageLong = json['damageLong'];
     overheatValue = json['overheatValue'];
+    heat = json['heat'];
     armor = json['armor'];
+    armorDamage = json['armorDamage'];
     structure = json['structure'];
+    structureDamage = json['structureDamage'];
     specialAbilities = json['specialAbilities'];
     image = json['image'];
   }
@@ -75,11 +84,13 @@ class Mech {
     data['damageMedium'] = this.damageMedium;
     data['damageLong'] = this.damageLong;
     data['overheatValue'] = this.overheatValue;
+    data['heat'] = this.heat;
     data['armor'] = this.armor;
+    data['armorDamage'] = this.armorDamage;
     data['structure'] = this.structure;
+    data['structureDamage'] = this.structureDamage;
     data['specialAbilities'] = this.specialAbilities;
     data['image'] = this.image;
     return data;
   }
 }
-

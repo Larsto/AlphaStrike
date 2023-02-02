@@ -4,24 +4,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
 
 class CheckBoxSircle extends ConsumerStatefulWidget {
-  CheckBoxSircle({super.key, required this.backroundColor});
+  CheckBoxSircle(
+      {super.key, required this.backroundColor, required this.isChecked});
 
   Color backroundColor;
+  bool isChecked;
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _CheckBoxSircleState();
 }
 
 class _CheckBoxSircleState extends ConsumerState<CheckBoxSircle> {
-  bool isChecked = false;
-
   @override
   Widget build(BuildContext context) {
     return Center(
       child: InkWell(
         onTap: () {
           setState(() {
-            isChecked = !isChecked;
+            widget.isChecked = !widget.isChecked;
           });
         },
         child: Padding(
@@ -31,7 +31,7 @@ class _CheckBoxSircleState extends ConsumerState<CheckBoxSircle> {
                 shape: BoxShape.circle,
                 color: widget.backroundColor,
                 border: Border.all(color: AppColors.black)),
-            child: isChecked
+            child: widget.isChecked
                 ? Icon(
                     Icons.check,
                     size: 15.0,

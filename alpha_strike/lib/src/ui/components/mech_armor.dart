@@ -13,7 +13,9 @@ class MechArmor extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     int armor = int.parse(mech.armor.toString());
+    int armodDamage = int.parse(mech.armorDamage.toString());
     int structure = int.parse(mech.structure.toString());
+    int structureDamage = int.parse(mech.structureDamage.toString());
 
     return Container(
       padding: EdgeInsets.symmetric(
@@ -33,7 +35,11 @@ class MechArmor extends ConsumerWidget {
                 const Text('A: '),
                 Row(children: [
                   for (int i = 0; i < armor; i++)
-                    CheckBoxSircle(backroundColor: AppColors.red)
+                    // ignore: unrelated_type_equality_checks
+                    CheckBoxSircle(
+                      backroundColor: AppColors.red,
+                      isChecked: i < armodDamage,
+                    )
                 ])
               ],
             ),
@@ -45,7 +51,10 @@ class MechArmor extends ConsumerWidget {
                 const Text('S: '),
                 Row(children: [
                   for (int i = 0; i < structure; i++)
-                    CheckBoxSircle(backroundColor: AppColors.primaryColor)
+                    CheckBoxSircle(
+                      backroundColor: AppColors.primaryColor,
+                      isChecked: i < structureDamage,
+                    )
                 ])
               ],
             )

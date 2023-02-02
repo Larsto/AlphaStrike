@@ -4,10 +4,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class CheckBoxRectangle extends ConsumerStatefulWidget {
   CheckBoxRectangle(
-      {super.key, required this.backroundColor, required this.number});
+      {super.key,
+      required this.backroundColor,
+      required this.number,
+      required this.isChecked});
 
   Color backroundColor;
   int number;
+  bool isChecked;
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() =>
@@ -15,7 +19,6 @@ class CheckBoxRectangle extends ConsumerStatefulWidget {
 }
 
 class _CheckBoxRectangleState extends ConsumerState<CheckBoxRectangle> {
-  bool isChecked = false;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +26,7 @@ class _CheckBoxRectangleState extends ConsumerState<CheckBoxRectangle> {
       child: InkWell(
         onTap: () {
           setState(() {
-            isChecked = !isChecked;
+            widget.isChecked = !widget.isChecked;
           });
         },
         child: Container(
@@ -31,7 +34,7 @@ class _CheckBoxRectangleState extends ConsumerState<CheckBoxRectangle> {
                 shape: BoxShape.rectangle,
                 color: widget.backroundColor,
                 border: Border.all(color: AppColors.black)),
-            child: isChecked
+            child: widget.isChecked
                 ? Icon(
                     Icons.check,
                     size: 16.0,

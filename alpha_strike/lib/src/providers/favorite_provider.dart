@@ -13,6 +13,8 @@ class FavoriteMechsNotifier extends StateNotifier<List<Mech>> {
     state = [...state];
   }
 
+
+
 /*   // Let's mark a todo as completed
   void toggle(String todoId) {
     state = [

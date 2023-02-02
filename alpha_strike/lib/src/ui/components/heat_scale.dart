@@ -12,6 +12,8 @@ class HeatScale extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    int heat = int.parse(mech.heat.toString());
+
     return Container(
       padding: EdgeInsets.symmetric(
           horizontal: AppMetrics.paddingMedium,
@@ -36,6 +38,7 @@ class HeatScale extends ConsumerWidget {
                       CheckBoxRectangle(
                         backroundColor: AppColors.red,
                         number: i + 1,
+                        isChecked: i < heat,
                       )
                   ],
                 )

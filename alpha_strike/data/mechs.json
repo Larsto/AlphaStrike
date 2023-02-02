@@ -14,8 +14,11 @@
         "damageMedium": "1",
         "damageLong": "0",
         "overheatValue": "0",
+        "heat": "0",
         "armor": "2",
+        "armorDamage": "0",
         "structure": "2",
+        "structureDamage": "0",
         "specialAbilities": "ENE",
         "image":"https://static.wikia.nocookie.net/mwo_gamepedia/images/d/d8/RVN-2X.png/revision/latest?cb=20121124013641"
     },
@@ -34,8 +37,11 @@
         "damageMedium": "2",
         "damageLong": "0",
         "overheatValue": "1",
+        "heat": "0",
         "armor": "6",
+        "armorDamage": "0",
         "structure": "5",
+        "structureDamage": "0",
         "specialAbilities": "",
         "image":"https://static.wikia.nocookie.net/mwo_gamepedia/images/6/68/WVR-6K.png/revision/latest?cb=20141030103330"
     },
@@ -54,8 +60,11 @@
         "damageMedium": "3",
         "damageLong": "2",
         "overheatValue": "1",
+        "heat": "0",
         "armor": "5",
+        "armorDamage": "0",
         "structure": "5",
+        "structureDamage": "0",
         "specialAbilities": "IF1, LRM1/1/1",
         "image":"https://static.wikia.nocookie.net/mwo_gamepedia/images/7/7b/CPLT-A1.png/revision/latest?cb=20121123230900"
     },
@@ -74,8 +83,11 @@
         "damageMedium": "3",
         "damageLong": "1",
         "overheatValue": "1",
+        "heat": "0",
         "armor": "8",
+        "armorDamage": "0",
         "structure": "7",
+        "structureDamage": "0",
         "specialAbilities": "Rear1/1/-",
         "image":"https://static.wikia.nocookie.net/mwo_gamepedia/images/d/d7/BLR-1D.png/revision/latest?cb=20141002232649"
     }

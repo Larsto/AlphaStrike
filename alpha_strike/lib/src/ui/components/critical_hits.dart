@@ -54,7 +54,7 @@ class CriticalHits extends ConsumerWidget {
                   Row(
                     children: [
                       for (int i = 0; i < 1; i++)
-                        CheckBoxSircle(backroundColor: AppColors.primaryColor),
+                        CheckBoxSircle(backroundColor: AppColors.primaryColor, isChecked: false,),
                       const Text(' +1 Heat/Firing Weapons'),
                     ],
                   ),
@@ -64,7 +64,7 @@ class CriticalHits extends ConsumerWidget {
                   Row(
                     children: [
                       for (int i = 0; i < 4; i++)
-                        CheckBoxSircle(backroundColor: AppColors.primaryColor),
+                        CheckBoxSircle(backroundColor: AppColors.primaryColor, isChecked: false,),
                       const Text(' +2 To-Hit Each'),
                     ],
                   ),
@@ -74,7 +74,7 @@ class CriticalHits extends ConsumerWidget {
                   Row(
                     children: [
                       for (int i = 0; i < 4; i++)
-                        CheckBoxSircle(backroundColor: AppColors.primaryColor),
+                        CheckBoxSircle(backroundColor: AppColors.primaryColor, isChecked: false,),
                       const Text(' 1/2 MV Each'),
                     ],
                   ),
@@ -84,7 +84,7 @@ class CriticalHits extends ConsumerWidget {
                   Row(
                     children: [
                       for (int i = 0; i < 4; i++)
-                        CheckBoxSircle(backroundColor: AppColors.primaryColor),
+                        CheckBoxSircle(backroundColor: AppColors.primaryColor, isChecked: false,),
                       const Text(' -1 Damage Each'),
                     ],
                   ),
