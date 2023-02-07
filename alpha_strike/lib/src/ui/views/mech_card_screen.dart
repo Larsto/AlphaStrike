@@ -10,12 +10,15 @@ import 'package:alpha_strike/src/ui/components/specials.dart';
 import 'package:alpha_strike/src/ui/components/critical_hits.dart';
 
 class MechCardScreen extends ConsumerWidget {
-  const MechCardScreen({super.key, required this.mech});
+  const MechCardScreen({super.key, required this.mech, required this.listIndex});
 
   final Mech mech;
+  final String listIndex;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    int index = int.parse(listIndex);
+
     return Scaffold(
       appBar: AppBar(title: Text(mech.unit.toString())),
       body: SafeArea(
@@ -48,12 +51,14 @@ class MechCardScreen extends ConsumerWidget {
                 ),
                 MechArmor(
                   mech: mech,
+                  index: index,
                 ),
                 Specials(
                   mech: mech,
                 ),
                 CriticalHits(
                   mech: mech,
+                  index: index,
                 ),
               ],
             ),

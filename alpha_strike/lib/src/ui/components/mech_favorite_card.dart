@@ -1,19 +1,27 @@
 import 'package:alpha_strike/src/models/mech.dart';
+import 'package:alpha_strike/src/ui/views/mech_card_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/providers/favorite_provider.dart';
 
 class MechFavoriteCard extends ConsumerWidget {
-  const MechFavoriteCard({super.key, required this.mech});
+  const MechFavoriteCard({super.key, required this.mech, required this.index});
 
   final Mech mech;
+  final String index;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return GestureDetector(
-      onTap: () => context.go('/card/', extra: mech),
+      onTap: () {
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (context) => MechCardScreen(mech: mech, listIndex: index)
+          ),
+        );
+      },
+      //onTap: () => context.go('/card/', extra: mech),
       child: Container(
         padding: EdgeInsets.symmetric(
             horizontal: AppMetrics.paddingMedium,
@@ -56,9 +64,8 @@ class MechFavoriteCard extends ConsumerWidget {
                   ),
                 ),
                 GestureDetector(
-                  onTap: () => ref
-                      .read(favoriteMechsProvider.notifier)
-                      .removeMech(mech),
+                  onTap: () =>
+                      ref.read(favoriteMechsProvider.notifier).removeMech(mech),
                   child: const Icon(Icons.delete),
                 )
               ],

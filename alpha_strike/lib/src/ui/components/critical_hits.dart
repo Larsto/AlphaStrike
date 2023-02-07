@@ -6,9 +6,10 @@ import 'package:alpha_strike/src/ui/components/checkbox_circle.dart';
 import 'package:alpha_strike/src/models/mech.dart';
 
 class CriticalHits extends ConsumerWidget {
-  const CriticalHits({super.key, required this.mech});
+  const CriticalHits({super.key, required this.mech, required this.index});
 
   final Mech mech;
+  final int index;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -54,7 +55,11 @@ class CriticalHits extends ConsumerWidget {
                   Row(
                     children: [
                       for (int i = 0; i < 1; i++)
-                        CheckBoxSircle(backroundColor: AppColors.primaryColor, isChecked: false,),
+                        CheckBoxSircle(
+                          backroundColor: AppColors.primaryColor,
+                          isChecked: false,
+                          onTap: () {},
+                        ),
                       const Text(' +1 Heat/Firing Weapons'),
                     ],
                   ),
@@ -64,7 +69,11 @@ class CriticalHits extends ConsumerWidget {
                   Row(
                     children: [
                       for (int i = 0; i < 4; i++)
-                        CheckBoxSircle(backroundColor: AppColors.primaryColor, isChecked: false,),
+                        CheckBoxSircle(
+                          backroundColor: AppColors.primaryColor,
+                          isChecked: false,
+                          onTap: () {},
+                        ),
                       const Text(' +2 To-Hit Each'),
                     ],
                   ),
@@ -74,7 +83,11 @@ class CriticalHits extends ConsumerWidget {
                   Row(
                     children: [
                       for (int i = 0; i < 4; i++)
-                        CheckBoxSircle(backroundColor: AppColors.primaryColor, isChecked: false,),
+                        CheckBoxSircle(
+                          backroundColor: AppColors.primaryColor,
+                          isChecked: false,
+                          onTap: () {},
+                        ),
                       const Text(' 1/2 MV Each'),
                     ],
                   ),
@@ -84,7 +97,11 @@ class CriticalHits extends ConsumerWidget {
                   Row(
                     children: [
                       for (int i = 0; i < 4; i++)
-                        CheckBoxSircle(backroundColor: AppColors.primaryColor, isChecked: false,),
+                        CheckBoxSircle(
+                          backroundColor: AppColors.primaryColor,
+                          isChecked: false,
+                          onTap: () {},
+                        ),
                       const Text(' -1 Damage Each'),
                     ],
                   ),

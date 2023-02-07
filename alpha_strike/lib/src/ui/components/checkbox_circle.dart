@@ -2,13 +2,19 @@ import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
+import 'package:alpha_strike/src/providers/favorite_provider.dart';
+import 'package:alpha_strike/src/models/mech.dart';
 
 class CheckBoxSircle extends ConsumerStatefulWidget {
   CheckBoxSircle(
-      {super.key, required this.backroundColor, required this.isChecked});
+      {super.key,
+      required this.backroundColor,
+      required this.isChecked,
+      required this.onTap});
 
   Color backroundColor;
   bool isChecked;
+  final VoidCallback onTap;
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _CheckBoxSircleState();
@@ -17,13 +23,14 @@ class CheckBoxSircle extends ConsumerStatefulWidget {
 class _CheckBoxSircleState extends ConsumerState<CheckBoxSircle> {
   @override
   Widget build(BuildContext context) {
+    List<Mech> mechs = ref.watch(favoriteMechsProvider);
+
     return Center(
       child: InkWell(
-        onTap: () {
-          setState(() {
+        onTap: widget.onTap,
+        /*     setState(() {
             widget.isChecked = !widget.isChecked;
-          });
-        },
+          }), */
         child: Padding(
           padding: EdgeInsets.only(right: AppMetrics.paddingTiny),
           child: Container(

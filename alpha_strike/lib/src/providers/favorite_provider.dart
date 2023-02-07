@@ -13,9 +13,25 @@ class FavoriteMechsNotifier extends StateNotifier<List<Mech>> {
     state = [...state];
   }
 
+  void addDamage(Mech damage, int index) {
+    print(damage.armorDamage);
+    state[index] = damage;
+    state = [...state];
+  }
+/* 
+  updateMovie(id, movieData) async {
+    //state = state.copyWith(isLoading: true);
+    final movieJson = await MovieService().updateMovie(id, movieData);
+    // Convert list to list of movies using the movie class constructor
+    final movie =  Movie.fromJson(movieJson);
 
+    final index = state.movies.indexWhere((element) => element.id == movie.id);
+    final movies = List<Movie>.from(state.movies);
+    movies[index] = movie;
+    // Update state in provider
+    state = state.copyWith(movies: movies, isLoading: false);
 
-/*   // Let's mark a todo as completed
+  // Let's mark a todo as completed
   void toggle(String todoId) {
     state = [
       for (final todo in state)
