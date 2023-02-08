@@ -27,10 +27,11 @@ class _CheckBoxSircleState extends ConsumerState<CheckBoxSircle> {
 
     return Center(
       child: InkWell(
-        onTap: widget.onTap,
-        /*     setState(() {
+        onTap: (() {
+          setState(() {
             widget.isChecked = !widget.isChecked;
-          }), */
+          });
+        }), //widget.onTap,
         child: Padding(
           padding: EdgeInsets.only(right: AppMetrics.paddingTiny),
           child: Container(

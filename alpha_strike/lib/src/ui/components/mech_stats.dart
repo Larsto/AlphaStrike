@@ -1,3 +1,4 @@
+import 'package:alpha_strike/src/providers/favorite_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
@@ -5,8 +6,9 @@ import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:alpha_strike/src/models/mech.dart';
 
 class MechStats extends ConsumerStatefulWidget {
-  const MechStats({super.key, required this.mech});
+  const MechStats({super.key, required this.mech, required this.index});
   final Mech mech;
+  final int index;
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _MechStatsState();
@@ -16,7 +18,8 @@ class _MechStatsState extends ConsumerState<MechStats> {
   @override
   Widget build(BuildContext context) {
     Mech mech = widget.mech;
-    String text = '';
+    final TextEditingController textEditingController = TextEditingController();
+    String skill = '';
 
     return Container(
       padding: EdgeInsets.symmetric(
@@ -62,39 +65,50 @@ class _MechStatsState extends ConsumerState<MechStats> {
                   name: 'ROLE: ',
                   stat: mech.role.toString(),
                 ),
-                Row(
-                  children: [
-                    const Text('Skill: '),
-                    mech.skill == ''
-                        ? Padding(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: AppMetrics.paddingTiny),
-                            child: GestureDetector(
-                              onTap: () {
-                                showDialog(
-                                    context: context,
-                                    builder: (_) => const AlertDialog(
-                                        title: Text('Pilot Skill'),
-                                        content: TextField(
-                                          keyboardType: TextInputType.number,
-                                          decoration: InputDecoration(
-                                            border: OutlineInputBorder(),
-                                            labelText: '',
-                                          ),
-                                        )));
+                GestureDetector(
+                  onTap: () {
+                    showDialog(
+                        context: context,
+                        builder: (_) => AlertDialog(
+                            title: const Text('Pilot Skill'),
+                            content: TextField(
+                              controller: textEditingController,
+                              onChanged: (text) {
+                                setState(() {
+                                  skill = text;
+                                });
                               },
+                              onEditingComplete: (() {
+                                mech.skill = skill;
+                                ref
+                                    .watch(favoriteMechsProvider.notifier)
+                                    .addSkill(mech, widget.index);
+                              }),
+                              decoration: const InputDecoration(
+                                border: OutlineInputBorder(),
+                                labelText: 'Set Skill',
+                              ),
+                            )));
+                  },
+                  child: Row(
+                    children: [
+                      const Text('Skill: '),
+                      mech.skill == ''
+                          ? Padding(
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: AppMetrics.paddingTiny),
                               child: const Icon(
                                 Icons.edit,
                                 size: 20,
                               ),
-                            ),
-                          )
-                        : Padding(
-                            padding:
-                                EdgeInsets.only(right: AppMetrics.paddingTiny),
-                            child: const Text('1'),
-                          )
-                  ],
+                            )
+                          : Padding(
+                              padding: EdgeInsets.only(
+                                  right: AppMetrics.paddingTiny),
+                              child: Text(mech.skill.toString()),
+                            )
+                    ],
+                  ),
                 )
               ],
             )

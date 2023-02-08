@@ -14,10 +14,15 @@ class FavoriteMechsNotifier extends StateNotifier<List<Mech>> {
   }
 
   void addDamage(Mech damage, int index) {
-    print(damage.armorDamage);
     state[index] = damage;
     state = [...state];
   }
+
+    void addSkill(Mech skill, int index) {
+    state[index] = skill;
+    state = [...state];
+  }
+
 /* 
   updateMovie(id, movieData) async {
     //state = state.copyWith(isLoading: true);

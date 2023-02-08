@@ -4,7 +4,6 @@ import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:alpha_strike/src/models/mech.dart';
 import 'package:alpha_strike/src/ui/components/checkbox_circle.dart';
-import 'package:alpha_strike/src/providers/favorite_provider.dart';
 
 class MechArmor extends ConsumerWidget {
   const MechArmor({super.key, required this.mech, required this.index});
@@ -15,9 +14,7 @@ class MechArmor extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     int armor = int.parse(mech.armor.toString());
-    int armorDamage = int.parse(mech.armorDamage.toString());
     int structure = int.parse(mech.structure.toString());
-    int structureDamage = int.parse(mech.structureDamage.toString());
 
     return Container(
       padding: EdgeInsets.symmetric(
@@ -38,17 +35,10 @@ class MechArmor extends ConsumerWidget {
                 Row(children: [
                   for (int i = 0; i < armor; i++)
                     CheckBoxSircle(
-                        backroundColor: AppColors.red,
-                        isChecked: i < armorDamage,
-                        onTap: (() {
-                          if (armorDamage < armor) {
-                            armorDamage++;
-                            mech.armorDamage = armorDamage.toString();
-                            ref
-                                .read(favoriteMechsProvider.notifier)
-                                .addDamage(mech, index);
-                          }
-                        }))
+                      backroundColor: AppColors.red,
+                      isChecked: false,
+                      onTap: () {},
+                    )
                 ])
               ],
             ),
@@ -61,19 +51,9 @@ class MechArmor extends ConsumerWidget {
                 Row(children: [
                   for (int i = 0; i < structure; i++)
                     CheckBoxSircle(
-                      backroundColor: AppColors.primaryColor,
-                      isChecked: i < structureDamage,
-                      onTap: () {
-                        if (structureDamage < structure &&
-                            armorDamage == armor) {
-                          structureDamage++;
-                          mech.structureDamage = structureDamage.toString();
-                          ref
-                              .read(favoriteMechsProvider.notifier)
-                              .addDamage(mech, index);
-                        }
-                      },
-                    )
+                        backroundColor: AppColors.primaryColor,
+                        isChecked: false,
+                        onTap: () {}),
                 ])
               ],
             )

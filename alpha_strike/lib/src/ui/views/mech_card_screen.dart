@@ -41,7 +41,7 @@ class MechCardScreen extends ConsumerWidget {
                   ),
                 ),
                 MechStats(
-                  mech: mech,
+                  mech: mech, index: index,
                 ),
                 MechShooting(
                   mech: mech,
