@@ -55,8 +55,7 @@ class MechArmor extends ConsumerWidget {
                         backroundColor: AppColors.primaryColor,
                         isChecked: false,
                         onTap: () {
-                           print('Tere');
-                          ref.read(favoritesProvider.notifier).addDamage(mech);
+                          ref.read(favoritesProvider.notifier).addStructureDamage(mech.id.toString());
                         }),
                 ])
               ],

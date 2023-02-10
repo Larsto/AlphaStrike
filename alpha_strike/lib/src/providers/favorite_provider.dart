@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:alpha_strike/src/models/mech.dart';
+import 'package:uuid/uuid.dart';
 
 part 'favorite_provider.freezed.dart';
 
@@ -23,21 +24,104 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
     loadFavorites();
   }
 
+  final uuid = const Uuid();
+
   loadFavorites() async {
     state = state.copyWith(mechs: [], isLoading: false);
   }
 
   addMech(Mech mech) async {
     List<Mech> addMech = [...state.mechs];
-    addMech.add(mech);
+    addMech.add(Mech(
+        id: uuid.v1(),
+        unit: mech.unit,
+        type: mech.type,
+        pointValue: mech.pointValue,
+        size: mech.size,
+        mechVariant: mech.mechVariant,
+        tmm: mech.tmm,
+        movement: mech.movement,
+        jump: mech.jump,
+        role: mech.role,
+        skill: mech.skill,
+        damageShort: mech.damageShort,
+        damageMedium: mech.damageMedium,
+        damageLong: mech.damageLong,
+        overheatValue: mech.overheatValue,
+        armor: mech.armor,
+        armorDamage: mech.armorDamage,
+        structure: mech.structure,
+        structureDamage: mech.structureDamage,
+        specialAbilities: mech.specialAbilities,
+        image: mech.image));
 
     state = state.copyWith(mechs: addMech, isLoading: false);
   }
 
-  addDamage(Mech mech) async {
-    print('Moro ${mech}');
-    List<Mech> mechList = [...state.mechs];
-    mechList[0].structure = '5';
+  addArmorDamage(String id, String damage) async {
+    final selectedMech =
+        state.mechs.where((element) => element.id == id).single;
+    final mechList = [...state.mechs];
+    int armor = int.parse(selectedMech.armorDamage.toString());
+    int damage = armor + 1;
+
+    mechList[mechList.indexWhere((element) => element.id == selectedMech.id)] =
+        Mech(
+            id: selectedMech.id,
+            unit: selectedMech.unit,
+            type: selectedMech.type,
+            pointValue: selectedMech.pointValue,
+            size: selectedMech.size,
+            mechVariant: selectedMech.mechVariant,
+            tmm: selectedMech.tmm,
+            movement: selectedMech.movement,
+            jump: selectedMech.jump,
+            role: selectedMech.role,
+            skill: selectedMech.skill,
+            damageShort: selectedMech.damageShort,
+            damageMedium: selectedMech.damageMedium,
+            damageLong: selectedMech.damageLong,
+            overheatValue: selectedMech.overheatValue,
+            armor: selectedMech.armor,
+            armorDamage: damage.toString(),
+            structure: selectedMech.structure,
+            structureDamage: selectedMech.structureDamage,
+            specialAbilities: selectedMech.specialAbilities,
+            image: selectedMech.image);
+
+    state = state.copyWith(mechs: mechList, isLoading: false);
+  }
+
+  addStructureDamage(String id) async {
+    final selectedMech =
+        state.mechs.where((element) => element.id == id).single;
+    final mechList = [...state.mechs];
+    int structure = int.parse(selectedMech.structureDamage.toString());
+    int damage = structure + 1;
+
+    mechList[mechList.indexWhere((element) => element.id == selectedMech.id)] =
+        Mech(
+            id: selectedMech.id,
+            unit: selectedMech.unit,
+            type: selectedMech.type,
+            pointValue: selectedMech.pointValue,
+            size: selectedMech.size,
+            mechVariant: selectedMech.mechVariant,
+            tmm: selectedMech.tmm,
+            movement: selectedMech.movement,
+            jump: selectedMech.jump,
+            role: selectedMech.role,
+            skill: selectedMech.skill,
+            damageShort: selectedMech.damageShort,
+            damageMedium: selectedMech.damageMedium,
+            damageLong: selectedMech.damageLong,
+            overheatValue: selectedMech.overheatValue,
+            armor: selectedMech.armor,
+            armorDamage: selectedMech.structureDamage,
+            structure: selectedMech.structure,
+            structureDamage: damage.toString(),
+            specialAbilities: selectedMech.specialAbilities,
+            image: selectedMech.image);
 
     state = state.copyWith(mechs: mechList, isLoading: false);
   }
