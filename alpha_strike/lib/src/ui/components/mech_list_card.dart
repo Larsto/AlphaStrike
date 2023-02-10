@@ -52,8 +52,8 @@ class MechListCard extends ConsumerWidget {
                 ),
               ),
               GestureDetector(
-                onTap: () =>
-                    ref.read(favoriteMechsProvider.notifier).addMech(mech),
+                onTap: () {},
+                    //ref.read(favoriteMechsProvider.notifier).addMech(mech),
                 child: const Icon(Icons.add),
               )
             ],

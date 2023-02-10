@@ -80,9 +80,7 @@ class _MechStatsState extends ConsumerState<MechStats> {
                               },
                               onEditingComplete: (() {
                                 mech.skill = skill;
-                                ref
-                                    .watch(favoriteMechsProvider.notifier)
-                                    .addSkill(mech, widget.index);
+                                //ref.watch(favoriteMechsProvider.notifier).addSkill(mech, widget.index);
                               }),
                               decoration: const InputDecoration(
                                 border: OutlineInputBorder(),

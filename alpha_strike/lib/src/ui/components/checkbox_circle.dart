@@ -23,7 +23,6 @@ class CheckBoxSircle extends ConsumerStatefulWidget {
 class _CheckBoxSircleState extends ConsumerState<CheckBoxSircle> {
   @override
   Widget build(BuildContext context) {
-    List<Mech> mechs = ref.watch(favoriteMechsProvider);
 
     return Center(
       child: InkWell(
