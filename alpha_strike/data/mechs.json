@@ -1,5 +1,6 @@
 [
     {
+        "id": "1",
         "unit": "Raven",
         "type": "BM",
         "pointValue": "19",
@@ -20,9 +21,10 @@
         "structure": "2",
         "structureDamage": "0",
         "specialAbilities": "ENE",
-        "image":"https://static.wikia.nocookie.net/mwo_gamepedia/images/d/d8/RVN-2X.png/revision/latest?cb=20121124013641"
+        "image": "https://static.wikia.nocookie.net/mwo_gamepedia/images/d/d8/RVN-2X.png/revision/latest?cb=20121124013641"
     },
     {
+        "id": "2",
         "unit": "Wolverine",
         "type": "BM",
         "pointValue": "32",
@@ -43,9 +45,10 @@
         "structure": "5",
         "structureDamage": "0",
         "specialAbilities": "",
-        "image":"https://static.wikia.nocookie.net/mwo_gamepedia/images/6/68/WVR-6K.png/revision/latest?cb=20141030103330"
+        "image": "https://static.wikia.nocookie.net/mwo_gamepedia/images/6/68/WVR-6K.png/revision/latest?cb=20141030103330"
     },
     {
+        "id": "3",
         "unit": "Catapult",
         "type": "BM",
         "pointValue": "32",
@@ -66,9 +69,10 @@
         "structure": "5",
         "structureDamage": "0",
         "specialAbilities": "IF1, LRM1/1/1",
-        "image":"https://static.wikia.nocookie.net/mwo_gamepedia/images/7/7b/CPLT-A1.png/revision/latest?cb=20121123230900"
+        "image": "https://static.wikia.nocookie.net/mwo_gamepedia/images/7/7b/CPLT-A1.png/revision/latest?cb=20121123230900"
     },
     {
+        "id": "4",
         "unit": "Battlemaster",
         "type": "BM",
         "pointValue": "40",
@@ -89,6 +93,7 @@
         "structure": "7",
         "structureDamage": "0",
         "specialAbilities": "Rear1/1/-",
-        "image":"https://static.wikia.nocookie.net/mwo_gamepedia/images/d/d7/BLR-1D.png/revision/latest?cb=20141002232649"
+        "image": "https://static.wikia.nocookie.net/mwo_gamepedia/images/d/d7/BLR-1D.png/revision/latest?cb=20141002232649"
     }
 ]
+

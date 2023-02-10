@@ -1,4 +1,5 @@
 class Mech {
+  String? id;
   String? unit;
   String? type;
   String? pointValue;
@@ -13,13 +14,17 @@ class Mech {
   String? damageMedium;
   String? damageLong;
   String? overheatValue;
+  String? heat;
   String? armor;
+  String? armorDamage;
   String? structure;
+  String? structureDamage;
   String? specialAbilities;
   String? image;
 
   Mech(
-      {this.unit,
+      {this.id,
+      this.unit,
       this.type,
       this.pointValue,
       this.size,
@@ -33,12 +38,16 @@ class Mech {
       this.damageMedium,
       this.damageLong,
       this.overheatValue,
+      this.heat,
       this.armor,
+      this.armorDamage,
       this.structure,
+      this.structureDamage,
       this.specialAbilities,
       this.image});
 
   Mech.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
     unit = json['unit'];
     type = json['type'];
     pointValue = json['pointValue'];
@@ -53,14 +62,18 @@ class Mech {
     damageMedium = json['damageMedium'];
     damageLong = json['damageLong'];
     overheatValue = json['overheatValue'];
+    heat = json['heat'];
     armor = json['armor'];
+    armorDamage = json['armorDamage'];
     structure = json['structure'];
+    structureDamage = json['structureDamage'];
     specialAbilities = json['specialAbilities'];
     image = json['image'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
     data['unit'] = this.unit;
     data['type'] = this.type;
     data['pointValue'] = this.pointValue;
@@ -75,10 +88,14 @@ class Mech {
     data['damageMedium'] = this.damageMedium;
     data['damageLong'] = this.damageLong;
     data['overheatValue'] = this.overheatValue;
+    data['heat'] = this.heat;
     data['armor'] = this.armor;
+    data['armorDamage'] = this.armorDamage;
     data['structure'] = this.structure;
+    data['structureDamage'] = this.structureDamage;
     data['specialAbilities'] = this.specialAbilities;
     data['image'] = this.image;
     return data;
   }
 }
+

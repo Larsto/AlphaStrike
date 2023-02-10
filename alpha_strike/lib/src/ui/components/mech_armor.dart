@@ -4,6 +4,7 @@ import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:alpha_strike/src/models/mech.dart';
 import 'package:alpha_strike/src/ui/components/checkbox_circle.dart';
+import 'package:alpha_strike/src/providers/favorite_provider.dart';
 
 class MechArmor extends ConsumerWidget {
   const MechArmor({super.key, required this.mech, required this.index});
@@ -53,7 +54,10 @@ class MechArmor extends ConsumerWidget {
                     CheckBoxSircle(
                         backroundColor: AppColors.primaryColor,
                         isChecked: false,
-                        onTap: () {}),
+                        onTap: () {
+                           print('Tere');
+                          ref.read(favoritesProvider.notifier).addDamage(mech);
+                        }),
                 ])
               ],
             )

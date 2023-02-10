@@ -2,8 +2,6 @@ import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
-import 'package:alpha_strike/src/providers/favorite_provider.dart';
-import 'package:alpha_strike/src/models/mech.dart';
 
 class CheckBoxSircle extends ConsumerStatefulWidget {
   CheckBoxSircle(
@@ -23,14 +21,15 @@ class CheckBoxSircle extends ConsumerStatefulWidget {
 class _CheckBoxSircleState extends ConsumerState<CheckBoxSircle> {
   @override
   Widget build(BuildContext context) {
-
     return Center(
       child: InkWell(
-        onTap: (() {
-          setState(() {
+        onTap: widget.onTap,
+        /* (() {
+           setState(() {
             widget.isChecked = !widget.isChecked;
           });
-        }), //widget.onTap,
+
+        }), */
         child: Padding(
           padding: EdgeInsets.only(right: AppMetrics.paddingTiny),
           child: Container(

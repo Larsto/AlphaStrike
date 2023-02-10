@@ -1,4 +1,3 @@
-import 'package:alpha_strike/src/services/mech_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:alpha_strike/src/models/mech.dart';
@@ -33,6 +32,14 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
     addMech.add(mech);
 
     state = state.copyWith(mechs: addMech, isLoading: false);
+  }
+
+  addDamage(Mech mech) async {
+    print('Moro ${mech}');
+    List<Mech> mechList = [...state.mechs];
+    mechList[0].structure = '5';
+
+    state = state.copyWith(mechs: mechList, isLoading: false);
   }
 
   removeMech(Mech mech) async {
