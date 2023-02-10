@@ -17,8 +17,8 @@ class MechFavoriteCard extends ConsumerWidget {
       onTap: () {
         Navigator.of(context).push(
           MaterialPageRoute(
-            builder: (context) => MechCardScreen(mech: mech, listIndex: index)
-          ),
+              builder: (context) =>
+                  MechCardScreen(mech: mech, listIndex: index)),
         );
       },
       //onTap: () => context.go('/card/', extra: mech),
@@ -64,8 +64,9 @@ class MechFavoriteCard extends ConsumerWidget {
                   ),
                 ),
                 GestureDetector(
-                  onTap: () {},
-                      //ref.read(favoriteMechsProvider.notifier).removeMech(mech),
+                  onTap: () {
+                    ref.read(favoritesProvider.notifier).removeMech(mech);
+                  },
                   child: const Icon(Icons.delete),
                 )
               ],

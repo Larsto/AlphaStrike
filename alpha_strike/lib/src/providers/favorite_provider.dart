@@ -29,8 +29,15 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
   }
 
   addMech(Mech mech) async {
-    List<Mech> addMech = [];
+    List<Mech> addMech = [...state.mechs];
     addMech.add(mech);
+
+    state = state.copyWith(mechs: addMech, isLoading: false);
+  }
+
+  removeMech(Mech mech) async {
+    List<Mech> addMech = [...state.mechs];
+    addMech.remove(mech);
 
     state = state.copyWith(mechs: addMech, isLoading: false);
   }
