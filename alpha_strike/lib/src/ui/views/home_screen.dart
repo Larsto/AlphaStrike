@@ -14,7 +14,7 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-      List<Mech> mechs = ref.watch(favoriteMechsProvider);
+      List<Mech> mechs = ref.watch(favoritesProvider());
 
     return Scaffold(
       appBar: AppBar(

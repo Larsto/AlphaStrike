@@ -6,27 +6,32 @@ import 'package:alpha_strike/src/models/mech.dart';
 part 'favorite_provider.freezed.dart';
 
 @freezed
-abstract class FavoriteMechState with _$FavoriteMechState {
-  const factory FavoriteMechState({
+abstract class FavoriteState with _$FavoriteState {
+  const factory FavoriteState({
     @Default([]) List<Mech> mechs,
     @Default(true) bool isLoading,
-  }) = _FavoriteMechState;
+  }) = _FavoriteState;
 
-  const FavoriteMechState._();
+  const FavoriteState._();
 }
 
-final favoriteMechsProvider =
-    StateNotifierProvider<FavoriteMechNotifier, FavoriteMechState>(
-        (ref) => FavoriteMechNotifier());
+final favoritesProvider =
+    StateNotifierProvider<FavoriteNotifier, FavoriteState>(
+        (ref) => FavoriteNotifier());
 
-class FavoriteMechNotifier extends StateNotifier<FavoriteMechState> {
-  FavoriteMechNotifier() : super(const FavoriteMechState());
+class FavoriteNotifier extends StateNotifier<FavoriteState> {
+  FavoriteNotifier() : super(const FavoriteState()) {
+    loadFavorites();
+  }
 
-  addMech(index) async {
-    final mechList = await MechService().fetchMechs();
-    final mech = mechList[index].toList();
+  loadFavorites() async {
+    state = state.copyWith(mechs: [], isLoading: false);
+  }
 
+  addMech(Mech mech) async {
+    List<Mech> addMech = [];
+    addMech.add(mech);
 
-    state = state.copyWith(mechs: mech, isLoading: false);
+    state = state.copyWith(mechs: addMech, isLoading: false);
   }
 }

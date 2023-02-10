@@ -15,28 +15,28 @@ final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
 
 /// @nodoc
-mixin _$FavoriteMechState {
+mixin _$FavoriteState {
   List<Mech> get mechs => throw _privateConstructorUsedError;
   bool get isLoading => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
-  $FavoriteMechStateCopyWith<FavoriteMechState> get copyWith =>
+  $FavoriteStateCopyWith<FavoriteState> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $FavoriteMechStateCopyWith<$Res> {
-  factory $FavoriteMechStateCopyWith(
-          FavoriteMechState value, $Res Function(FavoriteMechState) then) =
-      _$FavoriteMechStateCopyWithImpl<$Res, FavoriteMechState>;
+abstract class $FavoriteStateCopyWith<$Res> {
+  factory $FavoriteStateCopyWith(
+          FavoriteState value, $Res Function(FavoriteState) then) =
+      _$FavoriteStateCopyWithImpl<$Res, FavoriteState>;
   @useResult
   $Res call({List<Mech> mechs, bool isLoading});
 }
 
 /// @nodoc
-class _$FavoriteMechStateCopyWithImpl<$Res, $Val extends FavoriteMechState>
-    implements $FavoriteMechStateCopyWith<$Res> {
-  _$FavoriteMechStateCopyWithImpl(this._value, this._then);
+class _$FavoriteStateCopyWithImpl<$Res, $Val extends FavoriteState>
+    implements $FavoriteStateCopyWith<$Res> {
+  _$FavoriteStateCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
@@ -63,22 +63,22 @@ class _$FavoriteMechStateCopyWithImpl<$Res, $Val extends FavoriteMechState>
 }
 
 /// @nodoc
-abstract class _$$_FavoriteMechStateCopyWith<$Res>
-    implements $FavoriteMechStateCopyWith<$Res> {
-  factory _$$_FavoriteMechStateCopyWith(_$_FavoriteMechState value,
-          $Res Function(_$_FavoriteMechState) then) =
-      __$$_FavoriteMechStateCopyWithImpl<$Res>;
+abstract class _$$_FavoriteStateCopyWith<$Res>
+    implements $FavoriteStateCopyWith<$Res> {
+  factory _$$_FavoriteStateCopyWith(
+          _$_FavoriteState value, $Res Function(_$_FavoriteState) then) =
+      __$$_FavoriteStateCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({List<Mech> mechs, bool isLoading});
 }
 
 /// @nodoc
-class __$$_FavoriteMechStateCopyWithImpl<$Res>
-    extends _$FavoriteMechStateCopyWithImpl<$Res, _$_FavoriteMechState>
-    implements _$$_FavoriteMechStateCopyWith<$Res> {
-  __$$_FavoriteMechStateCopyWithImpl(
-      _$_FavoriteMechState _value, $Res Function(_$_FavoriteMechState) _then)
+class __$$_FavoriteStateCopyWithImpl<$Res>
+    extends _$FavoriteStateCopyWithImpl<$Res, _$_FavoriteState>
+    implements _$$_FavoriteStateCopyWith<$Res> {
+  __$$_FavoriteStateCopyWithImpl(
+      _$_FavoriteState _value, $Res Function(_$_FavoriteState) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -87,7 +87,7 @@ class __$$_FavoriteMechStateCopyWithImpl<$Res>
     Object? mechs = null,
     Object? isLoading = null,
   }) {
-    return _then(_$_FavoriteMechState(
+    return _then(_$_FavoriteState(
       mechs: null == mechs
           ? _value._mechs
           : mechs // ignore: cast_nullable_to_non_nullable
@@ -102,8 +102,8 @@ class __$$_FavoriteMechStateCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$_FavoriteMechState extends _FavoriteMechState {
-  const _$_FavoriteMechState(
+class _$_FavoriteState extends _FavoriteState {
+  const _$_FavoriteState(
       {final List<Mech> mechs = const [], this.isLoading = true})
       : _mechs = mechs,
         super._();
@@ -123,14 +123,14 @@ class _$_FavoriteMechState extends _FavoriteMechState {
 
   @override
   String toString() {
-    return 'FavoriteMechState(mechs: $mechs, isLoading: $isLoading)';
+    return 'FavoriteState(mechs: $mechs, isLoading: $isLoading)';
   }
 
   @override
   bool operator ==(dynamic other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_FavoriteMechState &&
+            other is _$_FavoriteState &&
             const DeepCollectionEquality().equals(other._mechs, _mechs) &&
             (identical(other.isLoading, isLoading) ||
                 other.isLoading == isLoading));
@@ -143,15 +143,14 @@ class _$_FavoriteMechState extends _FavoriteMechState {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$_FavoriteMechStateCopyWith<_$_FavoriteMechState> get copyWith =>
-      __$$_FavoriteMechStateCopyWithImpl<_$_FavoriteMechState>(
-          this, _$identity);
+  _$$_FavoriteStateCopyWith<_$_FavoriteState> get copyWith =>
+      __$$_FavoriteStateCopyWithImpl<_$_FavoriteState>(this, _$identity);
 }
 
-abstract class _FavoriteMechState extends FavoriteMechState {
-  const factory _FavoriteMechState(
-      {final List<Mech> mechs, final bool isLoading}) = _$_FavoriteMechState;
-  const _FavoriteMechState._() : super._();
+abstract class _FavoriteState extends FavoriteState {
+  const factory _FavoriteState({final List<Mech> mechs, final bool isLoading}) =
+      _$_FavoriteState;
+  const _FavoriteState._() : super._();
 
   @override
   List<Mech> get mechs;
@@ -159,6 +158,6 @@ abstract class _FavoriteMechState extends FavoriteMechState {
   bool get isLoading;
   @override
   @JsonKey(ignore: true)
-  _$$_FavoriteMechStateCopyWith<_$_FavoriteMechState> get copyWith =>
+  _$$_FavoriteStateCopyWith<_$_FavoriteState> get copyWith =>
       throw _privateConstructorUsedError;
 }
