@@ -15,7 +15,9 @@ class MechArmor extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     int armor = int.parse(mech.armor.toString());
+    int armorDamage = int.parse(mech.armorDamage.toString());
     int structure = int.parse(mech.structure.toString());
+    int structureDamage = int.parse(mech.structureDamage.toString());
 
     return Container(
       padding: EdgeInsets.symmetric(
@@ -34,12 +36,34 @@ class MechArmor extends ConsumerWidget {
               children: [
                 const Text('A: '),
                 Row(children: [
-                  for (int i = 0; i < armor; i++)
+                  for (int i = 0; i < armorDamage; i++)
                     CheckBoxSircle(
                       backroundColor: AppColors.red,
-                      isChecked: false,
-                      onTap: () {},
-                    )
+                      icon: Icon(
+                        Icons.check,
+                        size: 15.0,
+                        color: AppColors.black,
+                      ),
+                      onTap: () {
+                        ref
+                            .read(favoritesProvider.notifier)
+                            .addArmorDamage(mech.id.toString());
+                      },
+                    ),
+                  for (int i = 0; i < armor - armorDamage; i++)
+                    CheckBoxSircle(
+                      backroundColor: AppColors.red,
+                      icon: Icon(
+                        Icons.check_box_outline_blank,
+                        size: 15.0,
+                        color: AppColors.red,
+                      ),
+                      onTap: () {
+                        ref
+                            .read(favoritesProvider.notifier)
+                            .addArmorDamage(mech.id.toString());
+                      },
+                    ),
                 ])
               ],
             ),
@@ -50,12 +74,32 @@ class MechArmor extends ConsumerWidget {
               children: [
                 const Text('S: '),
                 Row(children: [
-                  for (int i = 0; i < structure; i++)
+                  for (int i = 0; i < structureDamage; i++)
+                    CheckBoxSircle(
+                      backroundColor: AppColors.primaryColor,
+                      icon: Icon(
+                        Icons.check,
+                        size: 15.0,
+                        color: AppColors.black,
+                      ),
+                      onTap: () {
+                        ref
+                            .read(favoritesProvider.notifier)
+                            .addStructureDamage(mech.id.toString());
+                      },
+                    ),
+                  for (int i = 0; i < structure - structureDamage; i++)
                     CheckBoxSircle(
                         backroundColor: AppColors.primaryColor,
-                        isChecked: false,
+                        icon: Icon(
+                          Icons.check_box_outline_blank,
+                          size: 15.0,
+                          color: AppColors.primaryColor,
+                        ),
                         onTap: () {
-                          ref.read(favoritesProvider.notifier).addStructureDamage(mech.id.toString());
+                          ref
+                              .read(favoritesProvider.notifier)
+                              .addStructureDamage(mech.id.toString());
                         }),
                 ])
               ],

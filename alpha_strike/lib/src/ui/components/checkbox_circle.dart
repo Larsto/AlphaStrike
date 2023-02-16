@@ -7,12 +7,13 @@ class CheckBoxSircle extends ConsumerStatefulWidget {
   CheckBoxSircle(
       {super.key,
       required this.backroundColor,
-      required this.isChecked,
-      required this.onTap});
+      required this.onTap,
+      required this.icon});
 
   Color backroundColor;
-  bool isChecked;
+
   final VoidCallback onTap;
+  final Icon icon;
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _CheckBoxSircleState();
@@ -24,12 +25,6 @@ class _CheckBoxSircleState extends ConsumerState<CheckBoxSircle> {
     return Center(
       child: InkWell(
         onTap: widget.onTap,
-        /* (() {
-           setState(() {
-            widget.isChecked = !widget.isChecked;
-          });
-
-        }), */
         child: Padding(
           padding: EdgeInsets.only(right: AppMetrics.paddingTiny),
           child: Container(
@@ -37,17 +32,7 @@ class _CheckBoxSircleState extends ConsumerState<CheckBoxSircle> {
                 shape: BoxShape.circle,
                 color: widget.backroundColor,
                 border: Border.all(color: AppColors.black)),
-            child: widget.isChecked
-                ? Icon(
-                    Icons.check,
-                    size: 15.0,
-                    color: AppColors.black,
-                  )
-                : Icon(
-                    Icons.check_box_outline_blank,
-                    size: 15.0,
-                    color: widget.backroundColor,
-                  ),
+            child: widget.icon
           ),
         ),
       ),

@@ -57,7 +57,11 @@ class CriticalHits extends ConsumerWidget {
                       for (int i = 0; i < 1; i++)
                         CheckBoxSircle(
                           backroundColor: AppColors.primaryColor,
-                          isChecked: false,
+                          icon: Icon(
+                            Icons.check_box_outline_blank,
+                            size: 15.0,
+                            color: AppColors.primaryColor,
+                          ),
                           onTap: () {},
                         ),
                       const Text(' +1 Heat/Firing Weapons'),
@@ -71,7 +75,11 @@ class CriticalHits extends ConsumerWidget {
                       for (int i = 0; i < 4; i++)
                         CheckBoxSircle(
                           backroundColor: AppColors.primaryColor,
-                          isChecked: false,
+                          icon: Icon(
+                            Icons.check_box_outline_blank,
+                            size: 15.0,
+                            color: AppColors.primaryColor,
+                          ),
                           onTap: () {},
                         ),
                       const Text(' +2 To-Hit Each'),
@@ -85,7 +93,11 @@ class CriticalHits extends ConsumerWidget {
                       for (int i = 0; i < 4; i++)
                         CheckBoxSircle(
                           backroundColor: AppColors.primaryColor,
-                          isChecked: false,
+                          icon: Icon(
+                            Icons.check_box_outline_blank,
+                            size: 15.0,
+                            color: AppColors.primaryColor,
+                          ),
                           onTap: () {},
                         ),
                       const Text(' 1/2 MV Each'),
@@ -99,7 +111,11 @@ class CriticalHits extends ConsumerWidget {
                       for (int i = 0; i < 4; i++)
                         CheckBoxSircle(
                           backroundColor: AppColors.primaryColor,
-                          isChecked: false,
+                          icon: Icon(
+                            Icons.check_box_outline_blank,
+                            size: 15.0,
+                            color: AppColors.primaryColor,
+                          ),
                           onTap: () {},
                         ),
                       const Text(' -1 Damage Each'),

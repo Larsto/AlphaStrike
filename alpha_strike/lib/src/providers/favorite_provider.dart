@@ -58,12 +58,14 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
     state = state.copyWith(mechs: addMech, isLoading: false);
   }
 
-  addArmorDamage(String id, String damage) async {
+  addArmorDamage(String id) async {
     final selectedMech =
         state.mechs.where((element) => element.id == id).single;
     final mechList = [...state.mechs];
     int armor = int.parse(selectedMech.armorDamage.toString());
     int damage = armor + 1;
+
+    print(armor);
 
     mechList[mechList.indexWhere((element) => element.id == selectedMech.id)] =
         Mech(
@@ -98,6 +100,7 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
     final mechList = [...state.mechs];
     int structure = int.parse(selectedMech.structureDamage.toString());
     int damage = structure + 1;
+    print(structure);
 
     mechList[mechList.indexWhere((element) => element.id == selectedMech.id)] =
         Mech(
@@ -117,7 +120,7 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             damageLong: selectedMech.damageLong,
             overheatValue: selectedMech.overheatValue,
             armor: selectedMech.armor,
-            armorDamage: selectedMech.structureDamage,
+            armorDamage: selectedMech.armorDamage,
             structure: selectedMech.structure,
             structureDamage: damage.toString(),
             specialAbilities: selectedMech.specialAbilities,
