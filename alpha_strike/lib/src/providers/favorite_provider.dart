@@ -38,10 +38,9 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
 
   loadFavorites() async {
     SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
-    final mechsData = sharedPreferences.getString('mechs') ?? '';
-    print(mechsData);
-    final mechList = json.decode(mechsData) as List<dynamic>;
-    final mechs = mechList.map((e) => Mech.fromJson(e)).toList();
+    final mechsData = sharedPreferences.getStringList('mechs') ?? '';
+    final mechsList = json.decode(mechsData.toString()) as List<dynamic>;
+    final mechs = mechsList.map((e) => Mech.fromJson(e)).toList();
 
     state = state.copyWith(mechs: mechs, isLoading: false);
   }
@@ -115,6 +114,8 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             specialAbilities: selectedMech.specialAbilities,
             image: selectedMech.image);
 
+    _saveList(mechList);
+
     state = state.copyWith(mechs: mechList, isLoading: true);
   }
 
@@ -151,6 +152,8 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             weapons: selectedMech.weapons,
             specialAbilities: selectedMech.specialAbilities,
             image: selectedMech.image);
+
+    _saveList(mechList);
 
     state = state.copyWith(mechs: mechList, isLoading: true);
   }
@@ -189,6 +192,8 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             specialAbilities: selectedMech.specialAbilities,
             image: selectedMech.image);
 
+    _saveList(mechList);
+
     state = state.copyWith(mechs: mechList, isLoading: true);
   }
 
@@ -225,6 +230,8 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             weapons: selectedMech.weapons,
             specialAbilities: selectedMech.specialAbilities,
             image: selectedMech.image);
+
+    _saveList(mechList);
 
     state = state.copyWith(mechs: mechList, isLoading: false);
   }
@@ -263,6 +270,8 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             specialAbilities: selectedMech.specialAbilities,
             image: selectedMech.image);
 
+    _saveList(mechList);
+
     state = state.copyWith(mechs: mechList, isLoading: false);
   }
 
@@ -299,6 +308,8 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             weapons: selectedMech.weapons,
             specialAbilities: selectedMech.specialAbilities,
             image: selectedMech.image);
+
+    _saveList(mechList);
 
     state = state.copyWith(mechs: mechList, isLoading: false);
   }
@@ -337,6 +348,8 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             specialAbilities: selectedMech.specialAbilities,
             image: selectedMech.image);
 
+    _saveList(mechList);
+
     state = state.copyWith(mechs: mechList, isLoading: false);
   }
 
@@ -374,12 +387,15 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             specialAbilities: selectedMech.specialAbilities,
             image: selectedMech.image);
 
+    _saveList(mechList);
+
     state = state.copyWith(mechs: mechList, isLoading: false);
   }
 
   removeMech(Mech mech) async {
     List<Mech> addMech = [...state.mechs];
     addMech.remove(mech);
+    _saveList(addMech);
 
     state = state.copyWith(mechs: addMech, isLoading: false);
   }
