@@ -3,37 +3,32 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
 
-class CheckBoxSircle extends ConsumerStatefulWidget {
-  CheckBoxSircle(
+class CheckBoxSircle extends ConsumerWidget {
+  const CheckBoxSircle(
       {super.key,
       required this.backroundColor,
       required this.onTap,
-      required this.icon});
+      required this.icon,
+      });
 
-  Color backroundColor;
+  final Color backroundColor;
 
   final VoidCallback onTap;
   final Icon icon;
 
   @override
-  ConsumerState<ConsumerStatefulWidget> createState() => _CheckBoxSircleState();
-}
-
-class _CheckBoxSircleState extends ConsumerState<CheckBoxSircle> {
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Center(
       child: InkWell(
-        onTap: widget.onTap,
+        onTap: onTap,
         child: Padding(
           padding: EdgeInsets.only(right: AppMetrics.paddingTiny),
           child: Container(
-            decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: widget.backroundColor,
-                border: Border.all(color: AppColors.black)),
-            child: widget.icon
-          ),
+              decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: backroundColor,
+                  border: Border.all(color: AppColors.black)),
+              child: icon),
         ),
       ),
     );

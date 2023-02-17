@@ -4,6 +4,7 @@ import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:alpha_strike/src/ui/components/checkbox_rectangle.dart';
 import 'package:alpha_strike/src/models/mech.dart';
+import 'package:alpha_strike/src/providers/favorite_provider.dart';
 
 class HeatScale extends ConsumerWidget {
   const HeatScale({super.key, required this.mech});
@@ -12,6 +13,8 @@ class HeatScale extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    int mechHeat = int.parse(mech.heat.toString());
+    print(mech.heat);
 
     return Container(
       padding: EdgeInsets.symmetric(
@@ -37,7 +40,12 @@ class HeatScale extends ConsumerWidget {
                       CheckBoxRectangle(
                         backroundColor: AppColors.red,
                         number: i + 1,
-                        isChecked: i < 0,
+                        isChecked: i < mechHeat,
+                        onTap: () {
+                          ref.read(favoritesProvider.notifier).changeHeat(
+                              mech.id.toString(),
+                              i < mechHeat ? mechHeat - 1 : mechHeat + 1);
+                        },
                       )
                   ],
                 )

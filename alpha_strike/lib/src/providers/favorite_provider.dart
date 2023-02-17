@@ -48,6 +48,7 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
         damageMedium: mech.damageMedium,
         damageLong: mech.damageLong,
         overheatValue: mech.overheatValue,
+        heat: mech.heat,
         armor: mech.armor,
         armorDamage: mech.armorDamage,
         structure: mech.structure,
@@ -59,7 +60,7 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
   }
 
   setPilotSkill(String id, int skill) async {
-        final selectedMech =
+    final selectedMech =
         state.mechs.where((element) => element.id == id).single;
     final mechList = [...state.mechs];
 
@@ -80,6 +81,40 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             damageMedium: selectedMech.damageMedium,
             damageLong: selectedMech.damageLong,
             overheatValue: selectedMech.overheatValue,
+            heat: selectedMech.heat,
+            armor: selectedMech.armor,
+            armorDamage: selectedMech.armorDamage,
+            structure: selectedMech.structure,
+            structureDamage: selectedMech.structureDamage,
+            specialAbilities: selectedMech.specialAbilities,
+            image: selectedMech.image);
+
+    state = state.copyWith(mechs: mechList, isLoading: true);
+  }
+
+  changeHeat(String id, int heat) async {
+    final selectedMech =
+        state.mechs.where((element) => element.id == id).single;
+    final mechList = [...state.mechs];
+
+    mechList[mechList.indexWhere((element) => element.id == selectedMech.id)] =
+        Mech(
+            id: selectedMech.id,
+            unit: selectedMech.unit,
+            type: selectedMech.type,
+            pointValue: selectedMech.pointValue,
+            size: selectedMech.size,
+            mechVariant: selectedMech.mechVariant,
+            tmm: selectedMech.tmm,
+            movement: selectedMech.movement,
+            jump: selectedMech.jump,
+            role: selectedMech.role,
+            skill: selectedMech.skill,
+            damageShort: selectedMech.damageShort,
+            damageMedium: selectedMech.damageMedium,
+            damageLong: selectedMech.damageLong,
+            overheatValue: selectedMech.overheatValue,
+            heat: heat.toString(),
             armor: selectedMech.armor,
             armorDamage: selectedMech.armorDamage,
             structure: selectedMech.structure,
@@ -112,6 +147,7 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             damageMedium: selectedMech.damageMedium,
             damageLong: selectedMech.damageLong,
             overheatValue: selectedMech.overheatValue,
+            heat: selectedMech.heat,
             armor: selectedMech.armor,
             armorDamage: damage.toString(),
             structure: selectedMech.structure,
@@ -144,6 +180,7 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             damageMedium: selectedMech.damageMedium,
             damageLong: selectedMech.damageLong,
             overheatValue: selectedMech.overheatValue,
+            heat: selectedMech.heat,
             armor: selectedMech.armor,
             armorDamage: selectedMech.armorDamage,
             structure: selectedMech.structure,

@@ -2,39 +2,30 @@ import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class CheckBoxRectangle extends ConsumerStatefulWidget {
-  CheckBoxRectangle(
+class CheckBoxRectangle extends ConsumerWidget {
+  const CheckBoxRectangle(
       {super.key,
       required this.backroundColor,
       required this.number,
-      required this.isChecked});
+      required this.isChecked,
+      required this.onTap});
 
-  Color backroundColor;
-  int number;
-  bool isChecked;
-
-  @override
-  ConsumerState<ConsumerStatefulWidget> createState() =>
-      _CheckBoxRectangleState();
-}
-
-class _CheckBoxRectangleState extends ConsumerState<CheckBoxRectangle> {
+  final Color backroundColor;
+  final int number;
+  final bool isChecked;
+  final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Center(
       child: InkWell(
-        onTap: () {
-          setState(() {
-            widget.isChecked = !widget.isChecked;
-          });
-        },
+        onTap: onTap,
         child: Container(
             decoration: BoxDecoration(
                 shape: BoxShape.rectangle,
-                color: widget.backroundColor,
+                color: backroundColor,
                 border: Border.all(color: AppColors.black)),
-            child: widget.isChecked
+            child: isChecked
                 ? Icon(
                     Icons.check,
                     size: 16.0,
@@ -43,7 +34,7 @@ class _CheckBoxRectangleState extends ConsumerState<CheckBoxRectangle> {
                 : Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 4.0),
                     child: Text(
-                      widget.number.toString(),
+                      number.toString(),
                       style: const TextStyle(color: Colors.white),
                     ),
                   )),
