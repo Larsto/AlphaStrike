@@ -6,10 +6,9 @@ import 'package:alpha_strike/src/ui/components/checkbox_circle.dart';
 import 'package:alpha_strike/src/models/mech.dart';
 
 class CriticalHits extends ConsumerWidget {
-  const CriticalHits({super.key, required this.mech, required this.index});
+  const CriticalHits({super.key, required this.mech});
 
   final Mech mech;
-  final int index;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

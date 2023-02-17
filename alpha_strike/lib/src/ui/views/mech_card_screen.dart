@@ -8,16 +8,16 @@ import 'package:alpha_strike/src/ui/components/heat_scale.dart';
 import 'package:alpha_strike/src/ui/components/mech_armor.dart';
 import 'package:alpha_strike/src/ui/components/specials.dart';
 import 'package:alpha_strike/src/ui/components/critical_hits.dart';
+import 'package:alpha_strike/src/providers/favorite_provider.dart';
 
 class MechCardScreen extends ConsumerWidget {
-  const MechCardScreen({super.key, required this.mech, required this.listIndex});
+  const MechCardScreen({super.key, required this.mech});
 
   final Mech mech;
-  final String listIndex;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    int index = int.parse(listIndex);
+    List<Mech> mechs = ref.watch(favoritesProvider).mechs;
 
     return Scaffold(
       appBar: AppBar(title: Text(mech.unit.toString())),
@@ -41,7 +41,7 @@ class MechCardScreen extends ConsumerWidget {
                   ),
                 ),
                 MechStats(
-                  mech: mech, index: index,
+                  mech: mech,
                 ),
                 MechShooting(
                   mech: mech,
@@ -51,14 +51,12 @@ class MechCardScreen extends ConsumerWidget {
                 ),
                 MechArmor(
                   mech: mech,
-                  index: index,
                 ),
                 Specials(
                   mech: mech,
                 ),
                 CriticalHits(
                   mech: mech,
-                  index: index,
                 ),
               ],
             ),

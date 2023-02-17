@@ -20,13 +20,12 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               pageBuilder: (context, state) =>
                   const MaterialPage(child: MechList())),
           GoRoute(
-              path: 'card/:index',
+              path: 'card',
               pageBuilder: (context, state) {
                 Mech mech = state.extra as Mech;
                 return MaterialPage(
                     child: MechCardScreen(
                   mech: mech,
-                  listIndex: state.params['index'].toString(),
                 ));
               })
         ],

@@ -6,10 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/providers/favorite_provider.dart';
 
 class MechFavoriteCard extends ConsumerWidget {
-  const MechFavoriteCard({super.key, required this.mech, required this.index});
+  const MechFavoriteCard({super.key, required this.mech});
 
   final Mech mech;
-  final String index;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -18,7 +17,7 @@ class MechFavoriteCard extends ConsumerWidget {
         Navigator.of(context).push(
           MaterialPageRoute(
               builder: (context) =>
-                  MechCardScreen(mech: mech, listIndex: index)),
+                  MechCardScreen(mech: mech)),
         );
       },
       //onTap: () => context.go('/card/', extra: mech),

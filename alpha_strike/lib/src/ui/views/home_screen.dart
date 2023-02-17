@@ -33,7 +33,6 @@ class HomeScreen extends ConsumerWidget {
                   itemBuilder: (BuildContext context, index) {
                     Mech mech = mechs[index];
                     return MechFavoriteCard(
-                      index: index.toString(),
                       mech: mech,
                     );
                   },
