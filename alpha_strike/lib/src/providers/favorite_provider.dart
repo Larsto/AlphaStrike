@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:alpha_strike/src/models/mech.dart';
 import 'package:uuid/uuid.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:convert';
 
 part 'favorite_provider.freezed.dart';
 
@@ -26,8 +28,22 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
 
   final uuid = const Uuid();
 
+  void _saveList(List<Mech> mechs) async {
+    print('hello');
+    SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
+    List<String> mechsEncoded =
+        mechs.map((mechs) => jsonEncode(mechs.toJson())).toList();
+    await sharedPreferences.setStringList('mechs', mechsEncoded);
+  }
+
   loadFavorites() async {
-    state = state.copyWith(mechs: [], isLoading: false);
+    SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
+    final mechsData = sharedPreferences.getString('mechs') ?? '';
+    print(mechsData);
+    final mechList = json.decode(mechsData) as List<dynamic>;
+    final mechs = mechList.map((e) => Mech.fromJson(e)).toList();
+
+    state = state.copyWith(mechs: mechs, isLoading: false);
   }
 
   addMech(Mech mech) async {
@@ -59,6 +75,8 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
         weapons: mech.weapons,
         specialAbilities: mech.specialAbilities,
         image: mech.image));
+
+    _saveList(addMech);
 
     state = state.copyWith(mechs: addMech, isLoading: false);
   }

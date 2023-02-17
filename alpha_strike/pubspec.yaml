@@ -38,7 +38,8 @@ dependencies:
   freezed_annotation: ^2.2.0
   json_annotation: ^4.7.0
   uuid: ^3.0.7
-  
+  shared_preferences: ^2.0.17
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
