@@ -53,6 +53,10 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
         armorDamage: mech.armorDamage,
         structure: mech.structure,
         structureDamage: mech.structureDamage,
+        engine: mech.engine,
+        fireControl: mech.fireControl,
+        mp: mech.mp,
+        weapons: mech.weapons,
         specialAbilities: mech.specialAbilities,
         image: mech.image));
 
@@ -86,6 +90,10 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             armorDamage: selectedMech.armorDamage,
             structure: selectedMech.structure,
             structureDamage: selectedMech.structureDamage,
+            engine: selectedMech.engine,
+            fireControl: selectedMech.fireControl,
+            mp: selectedMech.mp,
+            weapons: selectedMech.weapons,
             specialAbilities: selectedMech.specialAbilities,
             image: selectedMech.image);
 
@@ -119,6 +127,10 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             armorDamage: selectedMech.armorDamage,
             structure: selectedMech.structure,
             structureDamage: selectedMech.structureDamage,
+            engine: selectedMech.engine,
+            fireControl: selectedMech.fireControl,
+            mp: selectedMech.mp,
+            weapons: selectedMech.weapons,
             specialAbilities: selectedMech.specialAbilities,
             image: selectedMech.image);
 
@@ -152,6 +164,10 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             armorDamage: damage.toString(),
             structure: selectedMech.structure,
             structureDamage: selectedMech.structureDamage,
+            engine: selectedMech.engine,
+            fireControl: selectedMech.fireControl,
+            mp: selectedMech.mp,
+            weapons: selectedMech.weapons,
             specialAbilities: selectedMech.specialAbilities,
             image: selectedMech.image);
 
@@ -185,6 +201,158 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             armorDamage: selectedMech.armorDamage,
             structure: selectedMech.structure,
             structureDamage: damage.toString(),
+            engine: selectedMech.engine,
+            fireControl: selectedMech.fireControl,
+            mp: selectedMech.mp,
+            weapons: selectedMech.weapons,
+            specialAbilities: selectedMech.specialAbilities,
+            image: selectedMech.image);
+
+    state = state.copyWith(mechs: mechList, isLoading: false);
+  }
+
+  changeCriticalEngine(String id, int hit) async {
+    final selectedMech =
+        state.mechs.where((element) => element.id == id).single;
+    final mechList = [...state.mechs];
+
+    mechList[mechList.indexWhere((element) => element.id == selectedMech.id)] =
+        Mech(
+            id: selectedMech.id,
+            unit: selectedMech.unit,
+            type: selectedMech.type,
+            pointValue: selectedMech.pointValue,
+            size: selectedMech.size,
+            mechVariant: selectedMech.mechVariant,
+            tmm: selectedMech.tmm,
+            movement: selectedMech.movement,
+            jump: selectedMech.jump,
+            role: selectedMech.role,
+            skill: selectedMech.skill,
+            damageShort: selectedMech.damageShort,
+            damageMedium: selectedMech.damageMedium,
+            damageLong: selectedMech.damageLong,
+            overheatValue: selectedMech.overheatValue,
+            heat: selectedMech.heat,
+            armor: selectedMech.armor,
+            armorDamage: selectedMech.armorDamage,
+            structure: selectedMech.structure,
+            structureDamage: selectedMech.structureDamage,
+            engine: hit.toString(),
+            fireControl: selectedMech.fireControl,
+            mp: selectedMech.mp,
+            weapons: selectedMech.weapons,
+            specialAbilities: selectedMech.specialAbilities,
+            image: selectedMech.image);
+
+    state = state.copyWith(mechs: mechList, isLoading: false);
+  }
+
+  changeCriticalFireControl(String id, int hit) async {
+    final selectedMech =
+        state.mechs.where((element) => element.id == id).single;
+    final mechList = [...state.mechs];
+
+    mechList[mechList.indexWhere((element) => element.id == selectedMech.id)] =
+        Mech(
+            id: selectedMech.id,
+            unit: selectedMech.unit,
+            type: selectedMech.type,
+            pointValue: selectedMech.pointValue,
+            size: selectedMech.size,
+            mechVariant: selectedMech.mechVariant,
+            tmm: selectedMech.tmm,
+            movement: selectedMech.movement,
+            jump: selectedMech.jump,
+            role: selectedMech.role,
+            skill: selectedMech.skill,
+            damageShort: selectedMech.damageShort,
+            damageMedium: selectedMech.damageMedium,
+            damageLong: selectedMech.damageLong,
+            overheatValue: selectedMech.overheatValue,
+            heat: selectedMech.heat,
+            armor: selectedMech.armor,
+            armorDamage: selectedMech.armorDamage,
+            structure: selectedMech.structure,
+            structureDamage: selectedMech.structureDamage,
+            engine: selectedMech.engine,
+            fireControl: hit.toString(),
+            mp: selectedMech.mp,
+            weapons: selectedMech.weapons,
+            specialAbilities: selectedMech.specialAbilities,
+            image: selectedMech.image);
+
+    state = state.copyWith(mechs: mechList, isLoading: false);
+  }
+
+  changeCriticalMp(String id, int hit) async {
+    final selectedMech =
+        state.mechs.where((element) => element.id == id).single;
+    final mechList = [...state.mechs];
+
+    mechList[mechList.indexWhere((element) => element.id == selectedMech.id)] =
+        Mech(
+            id: selectedMech.id,
+            unit: selectedMech.unit,
+            type: selectedMech.type,
+            pointValue: selectedMech.pointValue,
+            size: selectedMech.size,
+            mechVariant: selectedMech.mechVariant,
+            tmm: selectedMech.tmm,
+            movement: selectedMech.movement,
+            jump: selectedMech.jump,
+            role: selectedMech.role,
+            skill: selectedMech.skill,
+            damageShort: selectedMech.damageShort,
+            damageMedium: selectedMech.damageMedium,
+            damageLong: selectedMech.damageLong,
+            overheatValue: selectedMech.overheatValue,
+            heat: selectedMech.heat,
+            armor: selectedMech.armor,
+            armorDamage: selectedMech.armorDamage,
+            structure: selectedMech.structure,
+            structureDamage: selectedMech.structureDamage,
+            engine: selectedMech.engine,
+            fireControl: selectedMech.fireControl,
+            mp: hit.toString(),
+            weapons: selectedMech.weapons,
+            specialAbilities: selectedMech.specialAbilities,
+            image: selectedMech.image);
+
+    state = state.copyWith(mechs: mechList, isLoading: false);
+  }
+
+  changeCriticalWeapons(String id, int hit) async {
+    final selectedMech =
+        state.mechs.where((element) => element.id == id).single;
+    final mechList = [...state.mechs];
+
+    mechList[mechList.indexWhere((element) => element.id == selectedMech.id)] =
+        Mech(
+            id: selectedMech.id,
+            unit: selectedMech.unit,
+            type: selectedMech.type,
+            pointValue: selectedMech.pointValue,
+            size: selectedMech.size,
+            mechVariant: selectedMech.mechVariant,
+            tmm: selectedMech.tmm,
+            movement: selectedMech.movement,
+            jump: selectedMech.jump,
+            role: selectedMech.role,
+            skill: selectedMech.skill,
+            damageShort: selectedMech.damageShort,
+            damageMedium: selectedMech.damageMedium,
+            damageLong: selectedMech.damageLong,
+            overheatValue: selectedMech.overheatValue,
+            heat: selectedMech.heat,
+            armor: selectedMech.armor,
+            armorDamage: selectedMech.armorDamage,
+            structure: selectedMech.structure,
+            structureDamage: selectedMech.structureDamage,
+            engine: selectedMech.engine,
+            fireControl: selectedMech.fireControl,
+            mp: selectedMech.mp,
+            weapons: hit.toString(),
             specialAbilities: selectedMech.specialAbilities,
             image: selectedMech.image);
 

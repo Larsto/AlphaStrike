@@ -19,6 +19,10 @@ class Mech {
   String? armorDamage;
   String? structure;
   String? structureDamage;
+  String? engine;
+  String? fireControl;
+  String? mp;
+  String? weapons;
   String? specialAbilities;
   String? image;
 
@@ -43,6 +47,10 @@ class Mech {
       this.armorDamage,
       this.structure,
       this.structureDamage,
+      this.engine,
+      this.fireControl,
+      this.mp,
+      this.weapons,
       this.specialAbilities,
       this.image});
 
@@ -67,6 +75,10 @@ class Mech {
     armorDamage = json['armorDamage'];
     structure = json['structure'];
     structureDamage = json['structureDamage'];
+    engine = json['engine'];
+    fireControl = json['fireControl'];
+    mp = json['mp'];
+    weapons = json['weapons'];
     specialAbilities = json['specialAbilities'];
     image = json['image'];
   }
@@ -93,9 +105,12 @@ class Mech {
     data['armorDamage'] = this.armorDamage;
     data['structure'] = this.structure;
     data['structureDamage'] = this.structureDamage;
+    data['engine'] = this.engine;
+    data['fireControl'] = this.fireControl;
+    data['mp'] = this.mp;
+    data['weapons'] = this.weapons;
     data['specialAbilities'] = this.specialAbilities;
     data['image'] = this.image;
     return data;
   }
 }
-

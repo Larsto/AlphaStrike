@@ -4,6 +4,7 @@ import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:alpha_strike/src/ui/components/checkbox_circle.dart';
 import 'package:alpha_strike/src/models/mech.dart';
+import 'package:alpha_strike/src/providers/favorite_provider.dart';
 
 class CriticalHits extends ConsumerWidget {
   const CriticalHits({super.key, required this.mech});
@@ -12,6 +13,11 @@ class CriticalHits extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    int engine = int.parse(mech.engine.toString());
+    int fireControl = int.parse(mech.fireControl.toString());
+    int mp = int.parse(mech.mp.toString());
+    int weapons = int.parse(mech.weapons.toString());
+
     return Container(
       padding: EdgeInsets.symmetric(
           horizontal: AppMetrics.paddingMedium,
@@ -56,12 +62,23 @@ class CriticalHits extends ConsumerWidget {
                       for (int i = 0; i < 1; i++)
                         CheckBoxSircle(
                           backroundColor: AppColors.primaryColor,
-                          icon: Icon(
-                            Icons.check_box_outline_blank,
-                            size: 15.0,
-                            color: AppColors.primaryColor,
-                          ),
-                          onTap: () {},
+                          icon: i < engine
+                              ? Icon(
+                                  Icons.check,
+                                  size: 15.0,
+                                  color: AppColors.black,
+                                )
+                              : Icon(
+                                  Icons.check_box_outline_blank,
+                                  size: 15.0,
+                                  color: AppColors.primaryColor,
+                                ),
+                          onTap: () {
+                            ref
+                                .read(favoritesProvider.notifier)
+                                .changeCriticalEngine(mech.id.toString(),
+                                    i < engine ? engine - 1 : engine + 1);
+                          },
                         ),
                       const Text(' +1 Heat/Firing Weapons'),
                     ],
@@ -74,12 +91,26 @@ class CriticalHits extends ConsumerWidget {
                       for (int i = 0; i < 4; i++)
                         CheckBoxSircle(
                           backroundColor: AppColors.primaryColor,
-                          icon: Icon(
-                            Icons.check_box_outline_blank,
-                            size: 15.0,
-                            color: AppColors.primaryColor,
-                          ),
-                          onTap: () {},
+                          icon: i < fireControl
+                              ? Icon(
+                                  Icons.check,
+                                  size: 15.0,
+                                  color: AppColors.black,
+                                )
+                              : Icon(
+                                  Icons.check_box_outline_blank,
+                                  size: 15.0,
+                                  color: AppColors.primaryColor,
+                                ),
+                          onTap: () {
+                            ref
+                                .read(favoritesProvider.notifier)
+                                .changeCriticalFireControl(
+                                    mech.id.toString(),
+                                    i < fireControl
+                                        ? fireControl - 1
+                                        : fireControl + 1);
+                          },
                         ),
                       const Text(' +2 To-Hit Each'),
                     ],
@@ -92,12 +123,23 @@ class CriticalHits extends ConsumerWidget {
                       for (int i = 0; i < 4; i++)
                         CheckBoxSircle(
                           backroundColor: AppColors.primaryColor,
-                          icon: Icon(
-                            Icons.check_box_outline_blank,
-                            size: 15.0,
-                            color: AppColors.primaryColor,
-                          ),
-                          onTap: () {},
+                          icon: i < mp
+                              ? Icon(
+                                  Icons.check,
+                                  size: 15.0,
+                                  color: AppColors.black,
+                                )
+                              : Icon(
+                                  Icons.check_box_outline_blank,
+                                  size: 15.0,
+                                  color: AppColors.primaryColor,
+                                ),
+                          onTap: () {
+                            ref
+                                .read(favoritesProvider.notifier)
+                                .changeCriticalMp(mech.id.toString(),
+                                    i < mp ? mp - 1 : mp + 1);
+                          },
                         ),
                       const Text(' 1/2 MV Each'),
                     ],
@@ -110,12 +152,23 @@ class CriticalHits extends ConsumerWidget {
                       for (int i = 0; i < 4; i++)
                         CheckBoxSircle(
                           backroundColor: AppColors.primaryColor,
-                          icon: Icon(
-                            Icons.check_box_outline_blank,
-                            size: 15.0,
-                            color: AppColors.primaryColor,
-                          ),
-                          onTap: () {},
+                          icon: i < weapons
+                              ? Icon(
+                                  Icons.check,
+                                  size: 15.0,
+                                  color: AppColors.black,
+                                )
+                              : Icon(
+                                  Icons.check_box_outline_blank,
+                                  size: 15.0,
+                                  color: AppColors.primaryColor,
+                                ),
+                          onTap: () {
+                            ref
+                                .read(favoritesProvider.notifier)
+                                .changeCriticalWeapons(mech.id.toString(),
+                                    i < weapons ? weapons - 1 : weapons + 1);
+                          },
                         ),
                       const Text(' -1 Damage Each'),
                     ],

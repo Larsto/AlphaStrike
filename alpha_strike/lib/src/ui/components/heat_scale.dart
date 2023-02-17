@@ -14,7 +14,6 @@ class HeatScale extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     int mechHeat = int.parse(mech.heat.toString());
-    print(mech.heat);
 
     return Container(
       padding: EdgeInsets.symmetric(
