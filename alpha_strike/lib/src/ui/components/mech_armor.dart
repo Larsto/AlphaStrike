@@ -34,34 +34,34 @@ class MechArmor extends ConsumerWidget {
             Row(
               children: [
                 const Text('A: '),
-                Row(children: [
-                  for (int i = 0; i < armorDamage; i++)
-                    CheckBoxSircle(
-                      backroundColor: AppColors.red,
-                      icon: Icon(
-                        Icons.check,
-                        size: 15.0,
-                        color: AppColors.black,
+                Row(
+                  children: [
+                    for (int i = 0; i < armor; i++)
+                      CheckBoxSircle(
+                        backroundColor: AppColors.red,
+                        icon: i < armorDamage
+                            ? Icon(
+                                Icons.check,
+                                size: 15.0,
+                                color: AppColors.black,
+                              )
+                            : Icon(
+                                Icons.check_box_outline_blank,
+                                size: 15.0,
+                                color: AppColors.red,
+                              ),
+                        onTap: () {
+                          ref
+                              .read(favoritesProvider.notifier)
+                              .changeArmorDamage(
+                                  mech.id.toString(),
+                                  i < armorDamage
+                                      ? armorDamage - 1
+                                      : armorDamage + 1);
+                        },
                       ),
-                      onTap: () {
-                        ref.read(favoritesProvider.notifier).changeArmorDamage(
-                            mech.id.toString(), armorDamage - 1);
-                      },
-                    ),
-                  for (int i = 0; i < armor - armorDamage; i++)
-                    CheckBoxSircle(
-                      backroundColor: AppColors.red,
-                      icon: Icon(
-                        Icons.check_box_outline_blank,
-                        size: 15.0,
-                        color: AppColors.red,
-                      ),
-                      onTap: () {
-                        ref.read(favoritesProvider.notifier).changeArmorDamage(
-                            mech.id.toString(), armorDamage + 1);
-                      },
-                    ),
-                ])
+                  ],
+                )
               ],
             ),
             SizedBox(
@@ -70,37 +70,34 @@ class MechArmor extends ConsumerWidget {
             Row(
               children: [
                 const Text('S: '),
-                Row(children: [
-                  for (int i = 0; i < structureDamage; i++)
-                    CheckBoxSircle(
-                      backroundColor: AppColors.primaryColor,
-                      icon: Icon(
-                        Icons.check,
-                        size: 15.0,
-                        color: AppColors.black,
-                      ),
-                      onTap: () {
-                        ref
-                            .read(favoritesProvider.notifier)
-                            .changeStructureDamage(
-                                mech.id.toString(), structureDamage - 1);
-                      },
-                    ),
-                  for (int i = 0; i < structure - structureDamage; i++)
-                    CheckBoxSircle(
+                Row(
+                  children: [
+                    for (int i = 0; i < structure; i++)
+                      CheckBoxSircle(
                         backroundColor: AppColors.primaryColor,
-                        icon: Icon(
-                          Icons.check_box_outline_blank,
-                          size: 15.0,
-                          color: AppColors.primaryColor,
-                        ),
+                        icon: i < structureDamage
+                            ? Icon(
+                                Icons.check,
+                                size: 15.0,
+                                color: AppColors.black,
+                              )
+                            : Icon(
+                                Icons.check_box_outline_blank,
+                                size: 15.0,
+                                color: AppColors.primaryColor,
+                              ),
                         onTap: () {
                           ref
                               .read(favoritesProvider.notifier)
                               .changeStructureDamage(
-                                  mech.id.toString(), structureDamage + 1);
-                        }),
-                ])
+                                  mech.id.toString(),
+                                  i < structureDamage
+                                      ? structureDamage - 1
+                                      : structureDamage + 1);
+                        },
+                      ),
+                  ],
+                )
               ],
             )
           ]),
