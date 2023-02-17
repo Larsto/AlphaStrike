@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:alpha_strike/src/providers/favorite_provider.dart';
 import 'package:alpha_strike/src/ui/components/mech_favorite_card.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
@@ -8,7 +6,6 @@ import 'package:alpha_strike/src/models/mech.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key, required this.title});
@@ -18,6 +15,7 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     List<Mech> mechs = ref.watch(favoritesProvider).mechs;
+    int points = ref.watch(favoritesProvider).points;
 
     return Scaffold(
       appBar: AppBar(
@@ -28,10 +26,10 @@ class HomeScreen extends ConsumerWidget {
             ),
             onPressed: () => context.go('/mechs')),
         title: Text(title),
-        actions: const <Widget>[
+        actions: <Widget>[
           Padding(
-            padding: EdgeInsets.all(8.0),
-            child: Center(child: Text('Points: 0')),
+            padding: const EdgeInsets.all(8.0),
+            child: Center(child: Text('Points: $points')),
           ),
         ],
       ),

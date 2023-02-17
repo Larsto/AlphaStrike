@@ -17,6 +17,7 @@ final _privateConstructorUsedError = UnsupportedError(
 /// @nodoc
 mixin _$FavoriteState {
   List<Mech> get mechs => throw _privateConstructorUsedError;
+  int get points => throw _privateConstructorUsedError;
   bool get isLoading => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
@@ -30,7 +31,7 @@ abstract class $FavoriteStateCopyWith<$Res> {
           FavoriteState value, $Res Function(FavoriteState) then) =
       _$FavoriteStateCopyWithImpl<$Res, FavoriteState>;
   @useResult
-  $Res call({List<Mech> mechs, bool isLoading});
+  $Res call({List<Mech> mechs, int points, bool isLoading});
 }
 
 /// @nodoc
@@ -47,6 +48,7 @@ class _$FavoriteStateCopyWithImpl<$Res, $Val extends FavoriteState>
   @override
   $Res call({
     Object? mechs = null,
+    Object? points = null,
     Object? isLoading = null,
   }) {
     return _then(_value.copyWith(
@@ -54,6 +56,10 @@ class _$FavoriteStateCopyWithImpl<$Res, $Val extends FavoriteState>
           ? _value.mechs
           : mechs // ignore: cast_nullable_to_non_nullable
               as List<Mech>,
+      points: null == points
+          ? _value.points
+          : points // ignore: cast_nullable_to_non_nullable
+              as int,
       isLoading: null == isLoading
           ? _value.isLoading
           : isLoading // ignore: cast_nullable_to_non_nullable
@@ -70,7 +76,7 @@ abstract class _$$_FavoriteStateCopyWith<$Res>
       __$$_FavoriteStateCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({List<Mech> mechs, bool isLoading});
+  $Res call({List<Mech> mechs, int points, bool isLoading});
 }
 
 /// @nodoc
@@ -85,6 +91,7 @@ class __$$_FavoriteStateCopyWithImpl<$Res>
   @override
   $Res call({
     Object? mechs = null,
+    Object? points = null,
     Object? isLoading = null,
   }) {
     return _then(_$_FavoriteState(
@@ -92,6 +99,10 @@ class __$$_FavoriteStateCopyWithImpl<$Res>
           ? _value._mechs
           : mechs // ignore: cast_nullable_to_non_nullable
               as List<Mech>,
+      points: null == points
+          ? _value.points
+          : points // ignore: cast_nullable_to_non_nullable
+              as int,
       isLoading: null == isLoading
           ? _value.isLoading
           : isLoading // ignore: cast_nullable_to_non_nullable
@@ -104,7 +115,9 @@ class __$$_FavoriteStateCopyWithImpl<$Res>
 
 class _$_FavoriteState extends _FavoriteState {
   const _$_FavoriteState(
-      {final List<Mech> mechs = const [], this.isLoading = true})
+      {final List<Mech> mechs = const [],
+      this.points = 0,
+      this.isLoading = true})
       : _mechs = mechs,
         super._();
 
@@ -119,11 +132,14 @@ class _$_FavoriteState extends _FavoriteState {
 
   @override
   @JsonKey()
+  final int points;
+  @override
+  @JsonKey()
   final bool isLoading;
 
   @override
   String toString() {
-    return 'FavoriteState(mechs: $mechs, isLoading: $isLoading)';
+    return 'FavoriteState(mechs: $mechs, points: $points, isLoading: $isLoading)';
   }
 
   @override
@@ -132,13 +148,14 @@ class _$_FavoriteState extends _FavoriteState {
         (other.runtimeType == runtimeType &&
             other is _$_FavoriteState &&
             const DeepCollectionEquality().equals(other._mechs, _mechs) &&
+            (identical(other.points, points) || other.points == points) &&
             (identical(other.isLoading, isLoading) ||
                 other.isLoading == isLoading));
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(_mechs), isLoading);
+  int get hashCode => Object.hash(runtimeType,
+      const DeepCollectionEquality().hash(_mechs), points, isLoading);
 
   @JsonKey(ignore: true)
   @override
@@ -148,12 +165,16 @@ class _$_FavoriteState extends _FavoriteState {
 }
 
 abstract class _FavoriteState extends FavoriteState {
-  const factory _FavoriteState({final List<Mech> mechs, final bool isLoading}) =
-      _$_FavoriteState;
+  const factory _FavoriteState(
+      {final List<Mech> mechs,
+      final int points,
+      final bool isLoading}) = _$_FavoriteState;
   const _FavoriteState._() : super._();
 
   @override
   List<Mech> get mechs;
+  @override
+  int get points;
   @override
   bool get isLoading;
   @override
