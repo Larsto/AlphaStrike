@@ -72,15 +72,17 @@ class _MechStatsState extends ConsumerState<MechStats> {
                             title: const Text('Pilot Skill'),
                             content: TextField(
                               controller: textEditingController,
+                              keyboardType: TextInputType.number,
                               onChanged: (text) {
-                                setState(() {
-                                  skill = text;
-                                });
+                                text == ''
+                                    ? null
+                                    : setState(() {
+                                        ref
+                                            .read(favoritesProvider.notifier)
+                                            .setPilotSkill(mech.id.toString(),
+                                                int.parse(text));
+                                      });
                               },
-                              onEditingComplete: (() {
-                                mech.skill = skill;
-                                //ref.watch(favoriteMechsProvider.notifier).addSkill(mech, widget.index);
-                              }),
                               decoration: const InputDecoration(
                                 border: OutlineInputBorder(),
                                 labelText: 'Set Skill',

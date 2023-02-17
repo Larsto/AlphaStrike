@@ -11,13 +11,14 @@ import 'package:alpha_strike/src/ui/components/critical_hits.dart';
 import 'package:alpha_strike/src/providers/favorite_provider.dart';
 
 class MechCardScreen extends ConsumerWidget {
-  const MechCardScreen({super.key, required this.mech});
+  const MechCardScreen({super.key, required this.id});
 
-  final Mech mech;
+  final String id;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    List<Mech> mechs = ref.watch(favoritesProvider).mechs;
+    final mech = ref.watch(favoritesProvider).mechs.where((element) => element.id == id).single;
+    bool isLoading = ref.watch(favoritesProvider).isLoading;
 
     return Scaffold(
       appBar: AppBar(title: Text(mech.unit.toString())),

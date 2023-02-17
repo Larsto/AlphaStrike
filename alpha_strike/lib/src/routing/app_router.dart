@@ -1,4 +1,3 @@
-import 'package:alpha_strike/src/models/mech.dart';
 import 'package:alpha_strike/src/ui/views/home_screen.dart';
 import 'package:alpha_strike/src/ui/views/mech_card_screen.dart';
 import 'package:alpha_strike/src/ui/views/mech_list_screen.dart';
@@ -19,15 +18,25 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               path: 'mechs',
               pageBuilder: (context, state) =>
                   const MaterialPage(child: MechList())),
-          GoRoute(
-              path: 'card',
+/*           GoRoute(
+              path: 'card/:index',
               pageBuilder: (context, state) {
                 Mech mech = state.extra as Mech;
                 return MaterialPage(
                     child: MechCardScreen(
                   mech: mech,
+                  listIndex: state.params['index'].toString(),
                 ));
-              })
+              },), */
+          GoRoute(
+            path: 'card:id',
+            pageBuilder: (context, state) {
+              return MaterialPage(
+                  child: MechCardScreen(
+                id: state.params['id'].toString(),
+              ));
+            },
+          )
         ],
       ),
     ],

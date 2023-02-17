@@ -44,9 +44,8 @@ class MechArmor extends ConsumerWidget {
                         color: AppColors.black,
                       ),
                       onTap: () {
-                        ref
-                            .read(favoritesProvider.notifier)
-                            .addArmorDamage(mech.id.toString());
+                        ref.read(favoritesProvider.notifier).changeArmorDamage(
+                            mech.id.toString(), armorDamage - 1);
                       },
                     ),
                   for (int i = 0; i < armor - armorDamage; i++)
@@ -58,9 +57,8 @@ class MechArmor extends ConsumerWidget {
                         color: AppColors.red,
                       ),
                       onTap: () {
-                        ref
-                            .read(favoritesProvider.notifier)
-                            .addArmorDamage(mech.id.toString());
+                        ref.read(favoritesProvider.notifier).changeArmorDamage(
+                            mech.id.toString(), armorDamage + 1);
                       },
                     ),
                 ])
@@ -84,7 +82,8 @@ class MechArmor extends ConsumerWidget {
                       onTap: () {
                         ref
                             .read(favoritesProvider.notifier)
-                            .addStructureDamage(mech.id.toString());
+                            .changeStructureDamage(
+                                mech.id.toString(), structureDamage - 1);
                       },
                     ),
                   for (int i = 0; i < structure - structureDamage; i++)
@@ -98,7 +97,8 @@ class MechArmor extends ConsumerWidget {
                         onTap: () {
                           ref
                               .read(favoritesProvider.notifier)
-                              .addStructureDamage(mech.id.toString());
+                              .changeStructureDamage(
+                                  mech.id.toString(), structureDamage + 1);
                         }),
                 ])
               ],

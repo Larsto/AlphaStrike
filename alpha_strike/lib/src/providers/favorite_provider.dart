@@ -58,14 +58,42 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
     state = state.copyWith(mechs: addMech, isLoading: false);
   }
 
-  addArmorDamage(String id) async {
+  setPilotSkill(String id, int skill) async {
+        final selectedMech =
+        state.mechs.where((element) => element.id == id).single;
+    final mechList = [...state.mechs];
+
+    mechList[mechList.indexWhere((element) => element.id == selectedMech.id)] =
+        Mech(
+            id: selectedMech.id,
+            unit: selectedMech.unit,
+            type: selectedMech.type,
+            pointValue: selectedMech.pointValue,
+            size: selectedMech.size,
+            mechVariant: selectedMech.mechVariant,
+            tmm: selectedMech.tmm,
+            movement: selectedMech.movement,
+            jump: selectedMech.jump,
+            role: selectedMech.role,
+            skill: skill.toString(),
+            damageShort: selectedMech.damageShort,
+            damageMedium: selectedMech.damageMedium,
+            damageLong: selectedMech.damageLong,
+            overheatValue: selectedMech.overheatValue,
+            armor: selectedMech.armor,
+            armorDamage: selectedMech.armorDamage,
+            structure: selectedMech.structure,
+            structureDamage: selectedMech.structureDamage,
+            specialAbilities: selectedMech.specialAbilities,
+            image: selectedMech.image);
+
+    state = state.copyWith(mechs: mechList, isLoading: true);
+  }
+
+  changeArmorDamage(String id, int damage) async {
     final selectedMech =
         state.mechs.where((element) => element.id == id).single;
     final mechList = [...state.mechs];
-    int armor = int.parse(selectedMech.armorDamage.toString());
-    int damage = armor + 1;
-
-    print(armor);
 
     mechList[mechList.indexWhere((element) => element.id == selectedMech.id)] =
         Mech(
@@ -91,16 +119,13 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             specialAbilities: selectedMech.specialAbilities,
             image: selectedMech.image);
 
-    state = state.copyWith(mechs: mechList, isLoading: false);
+    state = state.copyWith(mechs: mechList, isLoading: true);
   }
 
-  addStructureDamage(String id) async {
+  changeStructureDamage(String id, int damage) async {
     final selectedMech =
         state.mechs.where((element) => element.id == id).single;
     final mechList = [...state.mechs];
-    int structure = int.parse(selectedMech.structureDamage.toString());
-    int damage = structure + 1;
-    print(structure);
 
     mechList[mechList.indexWhere((element) => element.id == selectedMech.id)] =
         Mech(

@@ -17,7 +17,7 @@ class MechFavoriteCard extends ConsumerWidget {
         Navigator.of(context).push(
           MaterialPageRoute(
               builder: (context) =>
-                  MechCardScreen(mech: mech)),
+                  MechCardScreen(id: mech.id.toString())),
         );
       },
       //onTap: () => context.go('/card/', extra: mech),
