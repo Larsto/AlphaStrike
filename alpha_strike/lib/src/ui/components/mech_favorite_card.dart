@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/providers/favorite_provider.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:alpha_strike/src/ui/themes/colors.dart';
 
 class MechFavoriteCard extends ConsumerWidget {
   const MechFavoriteCard({super.key, required this.mech});
@@ -64,6 +66,14 @@ class MechFavoriteCard extends ConsumerWidget {
                 GestureDetector(
                   onTap: () {
                     ref.read(favoritesProvider.notifier).removeMech(mech);
+                    Fluttertoast.showToast(
+                        msg: "Mech deleted",
+                        toastLength: Toast.LENGTH_SHORT,
+                        gravity: ToastGravity.BOTTOM,
+                        timeInSecForIosWeb: 1,
+                        backgroundColor: AppColors.black,
+                        textColor: Colors.white,
+                        fontSize: 16.0);
                   },
                   child: Icon(
                     Icons.delete,

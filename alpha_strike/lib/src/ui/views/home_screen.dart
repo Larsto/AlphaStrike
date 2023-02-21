@@ -18,15 +18,8 @@ class HomeScreen extends ConsumerWidget {
     int points = ref.watch(favoritesProvider).points;
 
     return Scaffold(
-      floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
       appBar: AppBar(
         centerTitle: true,
-        leading: IconButton(
-            icon: const Icon(
-              Icons.add,
-              color: Colors.white,
-            ),
-            onPressed: () => context.go('/mechs')),
         title: Text(title),
         actions: <Widget>[
           Padding(
@@ -58,6 +51,7 @@ class HomeScreen extends ConsumerWidget {
           ],
         ),
       ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
       floatingActionButton: FloatingActionButton(
         onPressed: (() => context.go('/mechs')),
         backgroundColor: Colors.blue,

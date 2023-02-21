@@ -1,8 +1,10 @@
 import 'package:alpha_strike/src/models/mech.dart';
 import 'package:alpha_strike/src/providers/favorite_provider.dart';
+import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 class MechListCard extends ConsumerWidget {
   const MechListCard({super.key, required this.mech});
@@ -54,6 +56,14 @@ class MechListCard extends ConsumerWidget {
               GestureDetector(
                 onTap: () {
                   ref.read(favoritesProvider.notifier).addMech(mech);
+                  Fluttertoast.showToast(
+                      msg: "Mech added",
+                      toastLength: Toast.LENGTH_SHORT,
+                      gravity: ToastGravity.BOTTOM,
+                      timeInSecForIosWeb: 1,
+                      backgroundColor: AppColors.black,
+                      textColor: Colors.white,
+                      fontSize: 16.0);
                 },
                 child: Icon(
                   Icons.add,

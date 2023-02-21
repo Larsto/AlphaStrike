@@ -92,19 +92,11 @@ class _MechStatsState extends ConsumerState<MechStats> {
                     children: [
                       const Text('Skill: '),
                       mech.skill == ''
-                          ? Padding(
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: AppMetrics.paddingTiny),
-                              child: const Icon(
-                                Icons.edit,
-                                size: 20,
-                              ),
+                          ? const Icon(
+                              Icons.edit,
+                              size: 20,
                             )
-                          : Padding(
-                              padding: EdgeInsets.only(
-                                  right: AppMetrics.paddingTiny),
-                              child: Text(mech.skill.toString()),
-                            )
+                          : Text(mech.skill.toString()),
                     ],
                   ),
                 )
