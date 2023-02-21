@@ -1,6 +1,7 @@
 import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:alpha_strike/src/ui/themes/metrics.dart';
 
 class CheckBoxRectangle extends ConsumerWidget {
   const CheckBoxRectangle(
@@ -21,6 +22,8 @@ class CheckBoxRectangle extends ConsumerWidget {
       child: InkWell(
         onTap: onTap,
         child: Container(
+            width: AppMetrics.paddingBig,
+            height: AppMetrics.paddingBig,
             decoration: BoxDecoration(
                 shape: BoxShape.rectangle,
                 color: backroundColor,
@@ -28,14 +31,16 @@ class CheckBoxRectangle extends ConsumerWidget {
             child: isChecked
                 ? Icon(
                     Icons.check,
-                    size: 16.0,
+                    size: AppMetrics.paddingMedium,
                     color: AppColors.black,
                   )
                 : Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                    child: Text(
-                      number.toString(),
-                      style: const TextStyle(color: Colors.white),
+                    child: Center(
+                      child: Text(
+                        number.toString(),
+                        style: const TextStyle(color: Colors.white),
+                      ),
                     ),
                   )),
       ),

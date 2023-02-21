@@ -18,7 +18,9 @@ class HomeScreen extends ConsumerWidget {
     int points = ref.watch(favoritesProvider).points;
 
     return Scaffold(
+      floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
       appBar: AppBar(
+        centerTitle: true,
         leading: IconButton(
             icon: const Icon(
               Icons.add,
@@ -38,22 +40,28 @@ class HomeScreen extends ConsumerWidget {
           children: [
             Expanded(
               child: Container(
-                color: AppColors.primaryColor,
-                padding: EdgeInsets.only(top: AppMetrics.paddingBig),
-                child: ListView.builder(
-                  shrinkWrap: true,
-                  itemCount: mechs.length,
-                  itemBuilder: (BuildContext context, index) {
-                    Mech mech = mechs[index];
-                    return MechFavoriteCard(
-                      mech: mech,
-                    );
-                  },
-                ),
-              ),
+                  color: AppColors.primaryColor,
+                  padding: EdgeInsets.only(top: AppMetrics.paddingBig),
+                  child: mechs.isNotEmpty
+                      ? ListView.builder(
+                          shrinkWrap: true,
+                          itemCount: mechs.length,
+                          itemBuilder: (BuildContext context, index) {
+                            Mech mech = mechs[index];
+                            return MechFavoriteCard(
+                              mech: mech,
+                            );
+                          },
+                        )
+                      : const Center(child: Text('Add mechs'))),
             ),
           ],
         ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: (() => context.go('/mechs')),
+        backgroundColor: Colors.blue,
+        child: const Icon(Icons.add),
       ),
     );
   }

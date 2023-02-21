@@ -26,7 +26,7 @@ class HeatScale extends ConsumerWidget {
         ),
         child: Container(
           padding: EdgeInsets.all(AppMetrics.paddingSmall),
-          color: AppColors.primaryColor,
+          color: AppColors.transparentColor,
           child: Column(children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

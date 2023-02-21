@@ -6,6 +6,7 @@ class AppMetrics {
   static double paddingSmall = 10;
   static double paddingTiny = 5;
 
+  static double radiusBig = 30;
   static double radiusMedium = 15;
 
   static double heightBig = 120;

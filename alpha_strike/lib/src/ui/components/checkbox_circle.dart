@@ -4,12 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
 
 class CheckBoxSircle extends ConsumerWidget {
-  const CheckBoxSircle(
-      {super.key,
-      required this.backroundColor,
-      required this.onTap,
-      required this.icon,
-      });
+  const CheckBoxSircle({
+    super.key,
+    required this.backroundColor,
+    required this.onTap,
+    required this.icon,
+  });
 
   final Color backroundColor;
 
@@ -24,6 +24,8 @@ class CheckBoxSircle extends ConsumerWidget {
         child: Padding(
           padding: EdgeInsets.only(right: AppMetrics.paddingTiny),
           child: Container(
+              width: AppMetrics.paddingMedium,
+              height: AppMetrics.paddingMedium,
               decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: backroundColor,

@@ -29,7 +29,7 @@ class CriticalHits extends ConsumerWidget {
         ),
         child: Container(
           padding: EdgeInsets.all(AppMetrics.paddingSmall),
-          color: AppColors.primaryColor,
+          color: AppColors.transparentColor,
           child: Column(children: [
             const Text('CRITICAL HITS'),
             SizedBox(
@@ -39,19 +39,25 @@ class CriticalHits extends ConsumerWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  const Text('ENGINE '),
+                  const Padding(
+                    padding: EdgeInsets.only(bottom: 2.0),
+                    child: Text('ENGINE '),
+                  ),
                   SizedBox(
                     height: AppMetrics.paddingTiny,
                   ),
                   const Text('FIRE CONTROL '),
                   SizedBox(
-                    height: AppMetrics.paddingTiny,
+                    height: AppMetrics.paddingSmall,
                   ),
                   const Text('MP '),
                   SizedBox(
                     height: AppMetrics.paddingTiny,
                   ),
-                  const Text('WEAPONS '),
+                  const Padding(
+                    padding: EdgeInsets.only(top: 2.0),
+                    child: Text('WEAPONS '),
+                  ),
                 ],
               ),
               Column(
@@ -65,12 +71,12 @@ class CriticalHits extends ConsumerWidget {
                           icon: i < engine
                               ? Icon(
                                   Icons.check,
-                                  size: 15.0,
+                                  size: AppMetrics.radiusMedium,
                                   color: AppColors.black,
                                 )
                               : Icon(
                                   Icons.check_box_outline_blank,
-                                  size: 15.0,
+                                  size: AppMetrics.radiusMedium,
                                   color: AppColors.primaryColor,
                                 ),
                           onTap: () {
@@ -94,12 +100,12 @@ class CriticalHits extends ConsumerWidget {
                           icon: i < fireControl
                               ? Icon(
                                   Icons.check,
-                                  size: 15.0,
+                                  size: AppMetrics.radiusMedium,
                                   color: AppColors.black,
                                 )
                               : Icon(
                                   Icons.check_box_outline_blank,
-                                  size: 15.0,
+                                  size: AppMetrics.radiusMedium,
                                   color: AppColors.primaryColor,
                                 ),
                           onTap: () {
@@ -126,12 +132,12 @@ class CriticalHits extends ConsumerWidget {
                           icon: i < mp
                               ? Icon(
                                   Icons.check,
-                                  size: 15.0,
+                                  size: AppMetrics.radiusMedium,
                                   color: AppColors.black,
                                 )
                               : Icon(
                                   Icons.check_box_outline_blank,
-                                  size: 15.0,
+                                  size: AppMetrics.radiusMedium,
                                   color: AppColors.primaryColor,
                                 ),
                           onTap: () {
@@ -155,12 +161,12 @@ class CriticalHits extends ConsumerWidget {
                           icon: i < weapons
                               ? Icon(
                                   Icons.check,
-                                  size: 15.0,
+                                  size: AppMetrics.radiusMedium,
                                   color: AppColors.black,
                                 )
                               : Icon(
                                   Icons.check_box_outline_blank,
-                                  size: 15.0,
+                                  size: AppMetrics.radiusMedium,
                                   color: AppColors.primaryColor,
                                 ),
                           onTap: () {

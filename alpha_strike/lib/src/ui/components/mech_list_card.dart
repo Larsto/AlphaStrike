@@ -55,7 +55,10 @@ class MechListCard extends ConsumerWidget {
                 onTap: () {
                   ref.read(favoritesProvider.notifier).addMech(mech);
                 },
-                child: const Icon(Icons.add),
+                child: Icon(
+                  Icons.add,
+                  size: AppMetrics.paddingBig,
+                ),
               )
             ],
           ),

@@ -18,7 +18,6 @@ class _MechStatsState extends ConsumerState<MechStats> {
   Widget build(BuildContext context) {
     Mech mech = widget.mech;
     final TextEditingController textEditingController = TextEditingController();
-    String skill = '';
 
     return Container(
       padding: EdgeInsets.symmetric(
@@ -31,7 +30,7 @@ class _MechStatsState extends ConsumerState<MechStats> {
         ),
         child: Container(
           padding: EdgeInsets.all(AppMetrics.paddingSmall),
-          color: AppColors.primaryColor,
+          color: AppColors.transparentColor,
           child: Column(children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

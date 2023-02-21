@@ -15,7 +15,7 @@ class MechList extends ConsumerWidget {
     bool isLoading = ref.watch(mechsProvider).isLoading;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Mech List')),
+      appBar: AppBar(centerTitle: true, title: const Text('Mech List')),
       body: Center(
         child: Column(
           children: [

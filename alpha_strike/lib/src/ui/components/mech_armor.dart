@@ -29,7 +29,7 @@ class MechArmor extends ConsumerWidget {
         ),
         child: Container(
           padding: EdgeInsets.all(AppMetrics.paddingSmall),
-          color: AppColors.primaryColor,
+          color: AppColors.transparentColor,
           child: Column(children: [
             Row(
               children: [
@@ -42,12 +42,12 @@ class MechArmor extends ConsumerWidget {
                         icon: i < armorDamage
                             ? Icon(
                                 Icons.check,
-                                size: 15.0,
+                                size: AppMetrics.radiusMedium,
                                 color: AppColors.black,
                               )
                             : Icon(
                                 Icons.check_box_outline_blank,
-                                size: 15.0,
+                                size: AppMetrics.radiusMedium,
                                 color: AppColors.red,
                               ),
                         onTap: () {
@@ -78,12 +78,12 @@ class MechArmor extends ConsumerWidget {
                         icon: i < structureDamage
                             ? Icon(
                                 Icons.check,
-                                size: 15.0,
+                                size: AppMetrics.radiusMedium,
                                 color: AppColors.black,
                               )
                             : Icon(
                                 Icons.check_box_outline_blank,
-                                size: 15.0,
+                                size: AppMetrics.radiusMedium,
                                 color: AppColors.primaryColor,
                               ),
                         onTap: () {

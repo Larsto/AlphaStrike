@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:alpha_strike/src/models/mech.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:alpha_strike/src/ui/components/mech_stats.dart';
 import 'package:alpha_strike/src/ui/components/mech_shooting.dart';
@@ -17,49 +16,63 @@ class MechCardScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final mech = ref.watch(favoritesProvider).mechs.where((element) => element.id == id).single;
-    bool isLoading = ref.watch(favoritesProvider).isLoading;
+    final mech = ref
+        .watch(favoritesProvider)
+        .mechs
+        .where((element) => element.id == id)
+        .single;
 
     return Scaffold(
-      appBar: AppBar(title: Text(mech.unit.toString())),
+      appBar: AppBar(centerTitle: true, title: Text(mech.unit.toString())),
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                      horizontal: AppMetrics.paddingBig,
-                      vertical: AppMetrics.paddingMedium),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(mech.mechVariant.toString()),
-                      Text(mech.pointValue.toString()),
-                    ],
-                  ),
+        child: Expanded(
+          child: Container(
+            height: double.infinity,
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: NetworkImage(mech.image.toString()),
+                fit: BoxFit.cover,
+              ),
+            ),
+            child: SingleChildScrollView(
+              child: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: AppMetrics.paddingBig,
+                          vertical: AppMetrics.paddingMedium),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(mech.mechVariant.toString()),
+                          Text(mech.pointValue.toString()),
+                        ],
+                      ),
+                    ),
+                    MechStats(
+                      mech: mech,
+                    ),
+                    MechShooting(
+                      mech: mech,
+                    ),
+                    HeatScale(
+                      mech: mech,
+                    ),
+                    MechArmor(
+                      mech: mech,
+                    ),
+                    Specials(
+                      mech: mech,
+                    ),
+                    CriticalHits(
+                      mech: mech,
+                    ),
+                  ],
                 ),
-                MechStats(
-                  mech: mech,
-                ),
-                MechShooting(
-                  mech: mech,
-                ),
-                HeatScale(
-                  mech: mech,
-                ),
-                MechArmor(
-                  mech: mech,
-                ),
-                Specials(
-                  mech: mech,
-                ),
-                CriticalHits(
-                  mech: mech,
-                ),
-              ],
+              ),
             ),
           ),
         ),
