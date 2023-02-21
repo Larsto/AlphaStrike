@@ -31,7 +31,7 @@ class MechCardScreen extends ConsumerWidget {
             decoration: BoxDecoration(
               image: DecorationImage(
                 image: NetworkImage(mech.image.toString()),
-                fit: BoxFit.cover,
+                fit: BoxFit.scaleDown,
               ),
             ),
             child: SingleChildScrollView(
