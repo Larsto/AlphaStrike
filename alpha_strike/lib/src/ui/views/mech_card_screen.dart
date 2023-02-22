@@ -25,53 +25,51 @@ class MechCardScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(centerTitle: true, title: Text(mech.unit.toString())),
       body: SafeArea(
-        child: Expanded(
-          child: Container(
-            height: double.infinity,
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: NetworkImage(mech.image.toString()),
-                fit: BoxFit.scaleDown,
-              ),
+        child: Container(
+          height: double.infinity,
+          decoration: BoxDecoration(
+            image: DecorationImage(
+              image: NetworkImage(mech.image.toString()),
+              fit: BoxFit.scaleDown,
             ),
-            child: SingleChildScrollView(
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Padding(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: AppMetrics.paddingBig,
-                          vertical: AppMetrics.paddingMedium),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(mech.mechVariant.toString()),
-                          Text(mech.pointValue.toString()),
-                        ],
-                      ),
+          ),
+          child: SingleChildScrollView(
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                        horizontal: AppMetrics.paddingBig,
+                        vertical: AppMetrics.paddingMedium),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(mech.mechVariant.toString()),
+                        Text(mech.pointValue.toString()),
+                      ],
                     ),
-                    MechStats(
-                      mech: mech,
-                    ),
-                    MechShooting(
-                      mech: mech,
-                    ),
-                    HeatScale(
-                      mech: mech,
-                    ),
-                    MechArmor(
-                      mech: mech,
-                    ),
-                    Specials(
-                      mech: mech,
-                    ),
-                    CriticalHits(
-                      mech: mech,
-                    ),
-                  ],
-                ),
+                  ),
+                  MechStats(
+                    mech: mech,
+                  ),
+                  MechShooting(
+                    mech: mech,
+                  ),
+                  HeatScale(
+                    mech: mech,
+                  ),
+                  MechArmor(
+                    mech: mech,
+                  ),
+                  Specials(
+                    mech: mech,
+                  ),
+                  CriticalHits(
+                    mech: mech,
+                  ),
+                ],
               ),
             ),
           ),
