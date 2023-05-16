@@ -38,7 +38,7 @@ class MechArmor extends ConsumerWidget {
                   children: [
                     for (int i = 0; i < armor; i++)
                       CheckBoxSircle(
-                        backroundColor: AppColors.red,
+                        backroundColor: AppColors.primaryColor,
                         icon: i < armorDamage
                             ? Icon(
                                 Icons.check,
@@ -48,7 +48,7 @@ class MechArmor extends ConsumerWidget {
                             : Icon(
                                 Icons.check_box_outline_blank,
                                 size: AppMetrics.radiusMedium,
-                                color: AppColors.red,
+                                color: AppColors.primaryColor,
                               ),
                         onTap: () {
                           ref
@@ -74,7 +74,7 @@ class MechArmor extends ConsumerWidget {
                   children: [
                     for (int i = 0; i < structure; i++)
                       CheckBoxSircle(
-                        backroundColor: AppColors.primaryColor,
+                        backroundColor: AppColors.red,
                         icon: i < structureDamage
                             ? Icon(
                                 Icons.check,
@@ -84,7 +84,7 @@ class MechArmor extends ConsumerWidget {
                             : Icon(
                                 Icons.check_box_outline_blank,
                                 size: AppMetrics.radiusMedium,
-                                color: AppColors.primaryColor,
+                                color: AppColors.red,
                               ),
                         onTap: () {
                           ref
