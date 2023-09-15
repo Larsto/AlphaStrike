@@ -111,8 +111,7 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
         state.mechs.where((element) => element.id == id).single;
     final mechList = [...state.mechs];
 
-    int mechPoints =
-        addPoints(skill) + int.parse(selectedMech.basePoints.toString());
+    int mechPoints = addPoints(skill) + int.parse(selectedMech.basePoints.toString());
     int substractOld = int.parse(selectedMech.pointValue.toString()) - state.points;
     int points = mechPoints + substractOld;
 

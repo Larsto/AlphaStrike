@@ -72,10 +72,13 @@ class _MechStatsState extends ConsumerState<MechStats> {
                         builder: (_) => AlertDialog(
                             title: const Text('Pilot Skill'),
                             content: TextField(
+                              maxLength: 1,
                               controller: textEditingController,
                               keyboardType: TextInputType.number,
                               onChanged: (text) {
-                                text == ''
+                                text == '' ||
+                                        int.parse(text) > 7 ||
+                                        int.parse(text) == 0
                                     ? null
                                     : setState(() {
                                         ref
