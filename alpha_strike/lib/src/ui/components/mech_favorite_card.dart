@@ -61,16 +61,16 @@ class MechFavoriteCard extends ConsumerWidget {
                 ),
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.all(20),
+                    padding: EdgeInsets.all(AppMetrics.paddingMedium),
                     child: Column(
                       children: <Widget>[
                         Text("${mech.unit} (${mech.pointValue})",
                             style: cardHeader),
                         SizedBox(height: AppMetrics.paddingSmall),
-                        Text(mech.mechVariant.toString(),
-                            overflow: TextOverflow.ellipsis,
-                            softWrap: false,
-                            maxLines: 3)
+                        Text(
+                          mech.mechVariant.toString(),
+                          style: statValue,
+                        )
                       ],
                     ),
                   ),
@@ -90,6 +90,7 @@ class MechFavoriteCard extends ConsumerWidget {
                   child: Icon(
                     Icons.delete,
                     size: AppMetrics.paddingBig,
+                    color: AppColors.red,
                   ),
                 )
               ],

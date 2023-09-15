@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:alpha_strike/src/ui/themes/styles.dart';
 
 class MechListCard extends ConsumerWidget {
   const MechListCard({super.key, required this.mech});
@@ -56,10 +57,10 @@ class MechListCard extends ConsumerWidget {
                       Text("${mech.unit} (${mech.pointValue})",
                           style: cardHeader),
                       SizedBox(height: AppMetrics.paddingSmall),
-                      Text(mech.mechVariant.toString(),
-                          overflow: TextOverflow.ellipsis,
-                          softWrap: false,
-                          maxLines: 3)
+                      Text(
+                        mech.mechVariant.toString(),
+                        style: statValue,
+                      )
                     ],
                   ),
                 ),
@@ -79,6 +80,7 @@ class MechListCard extends ConsumerWidget {
                 child: Icon(
                   Icons.add,
                   size: AppMetrics.paddingBig,
+                  color: AppColors.red,
                 ),
               )
             ],

@@ -29,7 +29,7 @@ class CheckBoxSircle extends ConsumerWidget {
               decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: backroundColor,
-                  border: Border.all(color: AppColors.black)),
+                  border: Border.all(color: AppColors.black, width: 2)),
               child: icon),
         ),
       ),

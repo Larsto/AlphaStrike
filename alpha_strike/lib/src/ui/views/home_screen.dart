@@ -42,7 +42,7 @@ class HomeScreen extends ConsumerWidget {
           children: [
             Expanded(
               child: Container(
-                  color: AppColors.primaryColor,
+                  color: AppColors.silver,
                   padding: EdgeInsets.only(top: AppMetrics.paddingBig),
                   child: mechs.isNotEmpty
                       ? ListView.builder(

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:alpha_strike/src/models/mech.dart';
+import 'package:alpha_strike/src/ui/themes/styles.dart';
 
 class MechStats extends ConsumerStatefulWidget {
   const MechStats({super.key, required this.mech});
@@ -20,9 +21,7 @@ class _MechStatsState extends ConsumerState<MechStats> {
     final TextEditingController textEditingController = TextEditingController();
 
     return Container(
-      padding: EdgeInsets.symmetric(
-          horizontal: AppMetrics.paddingMedium,
-          vertical: AppMetrics.paddingTiny),
+      padding: EdgeInsets.symmetric(vertical: AppMetrics.paddingTiny),
       child: Container(
         clipBehavior: Clip.hardEdge,
         decoration: BoxDecoration(
@@ -93,13 +92,20 @@ class _MechStatsState extends ConsumerState<MechStats> {
                   },
                   child: Row(
                     children: [
-                      const Text('Skill: '),
+                      Text(
+                        'Skill: ',
+                        style: statName,
+                      ),
                       mech.skill == ''
-                          ? const Icon(
+                          ? Icon(
                               Icons.edit,
                               size: 20,
+                              color: AppColors.red,
                             )
-                          : Text(mech.skill.toString()),
+                          : Text(
+                              mech.skill.toString(),
+                              style: statValue,
+                            ),
                     ],
                   ),
                 )
@@ -122,7 +128,16 @@ class Stats extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      children: [Text(name), Text(stat)],
+      children: [
+        Text(
+          name,
+          style: statName,
+        ),
+        Text(
+          stat,
+          style: statValue,
+        )
+      ],
     );
   }
 }

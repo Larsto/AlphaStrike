@@ -5,6 +5,7 @@ import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:alpha_strike/src/ui/components/checkbox_rectangle.dart';
 import 'package:alpha_strike/src/models/mech.dart';
 import 'package:alpha_strike/src/providers/favorite_provider.dart';
+import 'package:alpha_strike/src/ui/themes/styles.dart';
 
 class HeatScale extends ConsumerWidget {
   const HeatScale({super.key, required this.mech});
@@ -17,10 +18,9 @@ class HeatScale extends ConsumerWidget {
 
     return Container(
       padding: EdgeInsets.symmetric(
-          horizontal: AppMetrics.paddingMedium,
           vertical: AppMetrics.paddingTiny),
       child: Container(
-      clipBehavior: Clip.hardEdge,
+        clipBehavior: Clip.hardEdge,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
         ),
@@ -34,8 +34,22 @@ class HeatScale extends ConsumerWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('OV: ${mech.overheatValue.toString()}'),
-                const Text('HEAT SCALE'),
+                Row(
+                  children: [
+                    Text(
+                      'OV: ',
+                      style: statName,
+                    ),
+                    Text(
+                      mech.overheatValue.toString(),
+                      style: statValue,
+                    )
+                  ],
+                ),
+                Container(
+                    padding: EdgeInsets.all(AppMetrics.paddingTiny),
+                    color: AppColors.smoke,
+                    child: Text('HEAT SCALE', style: statWihte)),
                 Row(
                   children: [
                     for (int i = 0; i < 4; i++)

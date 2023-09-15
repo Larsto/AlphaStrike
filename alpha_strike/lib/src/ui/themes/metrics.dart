@@ -9,5 +9,6 @@ class AppMetrics {
   static double radiusMedium = 15;
 
   static double heightBig = 120;
+  static double heightHuge = 100;
   static double widthBig = 80;
 }

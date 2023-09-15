@@ -2,6 +2,7 @@ import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
+import 'package:alpha_strike/src/ui/themes/styles.dart';
 
 class CheckBoxRectangle extends ConsumerWidget {
   const CheckBoxRectangle(
@@ -27,19 +28,19 @@ class CheckBoxRectangle extends ConsumerWidget {
             decoration: BoxDecoration(
                 shape: BoxShape.rectangle,
                 color: backroundColor,
-                border: Border.all(color: AppColors.black)),
+                border: Border.all(color: AppColors.black, width: 2)),
             child: isChecked
                 ? Icon(
                     Icons.check,
                     size: AppMetrics.paddingMedium,
-                    color: AppColors.black,
+                    color: AppColors.primaryColor,
                   )
                 : Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 4.0),
                     child: Center(
                       child: Text(
                         number.toString(),
-                        style: const TextStyle(color: Colors.white),
+                        style: statWihte,
                       ),
                     ),
                   )),

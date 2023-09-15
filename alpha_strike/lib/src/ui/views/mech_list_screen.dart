@@ -16,6 +16,7 @@ class MechList extends ConsumerWidget {
     bool isLoading = ref.watch(mechsProvider).isLoading;
 
     return Scaffold(
+      backgroundColor: AppColors.silver,
       appBar: AppBar(
           backgroundColor: AppColors.smoke,
           centerTitle: true,
@@ -24,13 +25,17 @@ class MechList extends ConsumerWidget {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 20),
+              padding: EdgeInsets.symmetric(
+                  horizontal: AppMetrics.paddingTiny,
+                  vertical: AppMetrics.paddingSmall),
               child: TextField(
+                style: statName,
                 decoration: InputDecoration(
                   border: const OutlineInputBorder(),
+                  hintStyle: statName,
                   hintText: 'Enter a search term',
                   filled: true, //<-- SEE HERE
-                  fillColor: AppColors.primaryColor,
+                  fillColor: AppColors.swoke,
                 ),
                 onChanged: (text) async {
                   // text here is the inputed text
@@ -42,7 +47,7 @@ class MechList extends ConsumerWidget {
                 ? const CircularProgressIndicator()
                 : Expanded(
                     child: Container(
-                      color: AppColors.primaryColor,
+                      color: AppColors.silver,
                       padding: EdgeInsets.only(top: AppMetrics.paddingBig),
                       child: ListView.builder(
                         shrinkWrap: true,

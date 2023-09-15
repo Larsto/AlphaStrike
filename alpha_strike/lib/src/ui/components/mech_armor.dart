@@ -5,6 +5,7 @@ import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:alpha_strike/src/models/mech.dart';
 import 'package:alpha_strike/src/ui/components/checkbox_circle.dart';
 import 'package:alpha_strike/src/providers/favorite_provider.dart';
+import 'package:alpha_strike/src/ui/themes/styles.dart';
 
 class MechArmor extends ConsumerWidget {
   const MechArmor({super.key, required this.mech});
@@ -19,9 +20,7 @@ class MechArmor extends ConsumerWidget {
     int structureDamage = int.parse(mech.structureDamage.toString());
 
     return Container(
-      padding: EdgeInsets.symmetric(
-          horizontal: AppMetrics.paddingMedium,
-          vertical: AppMetrics.paddingTiny),
+      padding: EdgeInsets.symmetric(vertical: AppMetrics.paddingTiny),
       child: Container(
         clipBehavior: Clip.hardEdge,
         decoration: BoxDecoration(
@@ -36,7 +35,10 @@ class MechArmor extends ConsumerWidget {
           child: Column(children: [
             Row(
               children: [
-                const Text('A: '),
+                Text(
+                  'A: ',
+                  style: statName,
+                ),
                 Row(
                   children: [
                     for (int i = 0; i < armor; i++)
@@ -74,7 +76,10 @@ class MechArmor extends ConsumerWidget {
             ),
             Row(
               children: [
-                const Text('S: '),
+                Text(
+                  'S: ',
+                  style: statName,
+                ),
                 Row(
                   children: [
                     for (int i = 0; i < structure; i++)
@@ -84,7 +89,7 @@ class MechArmor extends ConsumerWidget {
                             ? Icon(
                                 Icons.check,
                                 size: AppMetrics.radiusMedium,
-                                color: AppColors.black,
+                                color: AppColors.primaryColor,
                               )
                             : Icon(
                                 Icons.check_box_outline_blank,

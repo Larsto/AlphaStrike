@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:alpha_strike/src/models/mech.dart';
+import 'package:alpha_strike/src/ui/themes/styles.dart';
 
 class MechShooting extends ConsumerWidget {
   const MechShooting({super.key, required this.mech});
@@ -13,7 +14,6 @@ class MechShooting extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Container(
       padding: EdgeInsets.symmetric(
-          horizontal: AppMetrics.paddingMedium,
           vertical: AppMetrics.paddingTiny),
       child: Container(
         clipBehavior: Clip.hardEdge,
@@ -27,9 +27,26 @@ class MechShooting extends ConsumerWidget {
           padding: EdgeInsets.all(AppMetrics.paddingSmall),
           color: AppColors.transparentColor,
           child: Column(children: [
-            const Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [Text('S(+0)'), Text('M(+2)'), Text('L(+4)')],
+            Container(
+              color: AppColors.smoke,
+              padding: EdgeInsets.all(AppMetrics.paddingTiny),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'S(+0)',
+                    style: statWihte,
+                  ),
+                  Text(
+                    'M(+2)',
+                    style: statWihte,
+                  ),
+                  Text(
+                    'L(+4)',
+                    style: statWihte,
+                  )
+                ],
+              ),
             ),
             SizedBox(
               height: AppMetrics.paddingTiny,
@@ -40,9 +57,24 @@ class MechShooting extends ConsumerWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(mech.damageShort.toString()),
-                  Text(mech.damageMedium.toString()),
-                  Text(mech.damageLong.toString())
+                  Padding(
+                    padding: EdgeInsets.only(left: AppMetrics.paddingSmall),
+                    child: Text(
+                      mech.damageShort.toString(),
+                      style: statValue,
+                    ),
+                  ),
+                  Text(
+                    mech.damageMedium.toString(),
+                    style: statValue,
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(right: AppMetrics.paddingSmall),
+                    child: Text(
+                      mech.damageLong.toString(),
+                      style: statValue,
+                    ),
+                  )
                 ],
               ),
             )

@@ -1,6 +1,9 @@
+import 'package:alpha_strike/src/models/mech.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
+import 'package:alpha_strike/src/ui/components/mech_header.dart';
+import 'package:alpha_strike/src/ui/components/mech_Image.dart';
 import 'package:alpha_strike/src/ui/components/mech_stats.dart';
 import 'package:alpha_strike/src/ui/components/mech_shooting.dart';
 import 'package:alpha_strike/src/ui/components/heat_scale.dart';
@@ -29,61 +32,62 @@ class MechCardScreen extends ConsumerWidget {
         backgroundColor: AppColors.smoke,
         centerTitle: true,
         title: Text(
-          mech.unit.toString(),
+          'Alpha Strike',
           style: headline1,
         ),
       ),
-      body: SafeArea(
-        child: Container(
-          height: double.infinity,
-          decoration: BoxDecoration(
-            image: DecorationImage(
-              image: NetworkImage(mech.image.toString()),
-              onError: (exception, stackTrace) {
-                const Image(
-                  image: AssetImage('data/commando.png'),
-                );
-              },
-              fit: BoxFit.scaleDown,
+      body: Container(
+        color: AppColors.silver,
+        child: SafeArea(
+          child: Container(
+            padding: EdgeInsets.all(AppMetrics.paddingMedium),
+            height: double.infinity,
+            decoration: BoxDecoration(
+              color: AppColors.silver,
+              image: DecorationImage(
+                image: NetworkImage(mech.image.toString()),
+                onError: (exception, stackTrace) {
+                  const Image(
+                    image: AssetImage('data/commando.png'),
+                  );
+                },
+                fit: BoxFit.scaleDown,
+              ),
             ),
-          ),
-          child: SingleChildScrollView(
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.symmetric(
-                        horizontal: AppMetrics.paddingBig,
-                        vertical: AppMetrics.paddingMedium),
-                    child: Row(
+            child: SingleChildScrollView(
+              child: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(mech.mechVariant.toString()),
-                        Text(mech.pointValue.toString()),
+                        MechHeader(
+                          mech: mech,
+                        ),
+                        MechImage(mech: mech)
                       ],
                     ),
-                  ),
-                  MechStats(
-                    mech: mech,
-                  ),
-                  MechShooting(
-                    mech: mech,
-                  ),
-                  HeatScale(
-                    mech: mech,
-                  ),
-                  MechArmor(
-                    mech: mech,
-                  ),
-                  Specials(
-                    mech: mech,
-                  ),
-                  CriticalHits(
-                    mech: mech,
-                  ),
-                ],
+                    MechStats(
+                      mech: mech,
+                    ),
+                    MechShooting(
+                      mech: mech,
+                    ),
+                    HeatScale(
+                      mech: mech,
+                    ),
+                    MechArmor(
+                      mech: mech,
+                    ),
+                    Specials(
+                      mech: mech,
+                    ),
+                    CriticalHits(
+                      mech: mech,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

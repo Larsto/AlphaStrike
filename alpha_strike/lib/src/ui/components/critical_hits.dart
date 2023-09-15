@@ -5,6 +5,7 @@ import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:alpha_strike/src/ui/components/checkbox_circle.dart';
 import 'package:alpha_strike/src/models/mech.dart';
 import 'package:alpha_strike/src/providers/favorite_provider.dart';
+import 'package:alpha_strike/src/ui/themes/styles.dart';
 
 class CriticalHits extends ConsumerWidget {
   const CriticalHits({super.key, required this.mech});
@@ -19,9 +20,7 @@ class CriticalHits extends ConsumerWidget {
     int weapons = int.parse(mech.weapons.toString());
 
     return Container(
-      padding: EdgeInsets.symmetric(
-          horizontal: AppMetrics.paddingMedium,
-          vertical: AppMetrics.paddingTiny),
+      padding: EdgeInsets.symmetric(vertical: AppMetrics.paddingTiny),
       child: Container(
         clipBehavior: Clip.hardEdge,
         decoration: BoxDecoration(
@@ -34,7 +33,10 @@ class CriticalHits extends ConsumerWidget {
           padding: EdgeInsets.all(AppMetrics.paddingSmall),
           color: AppColors.transparentColor,
           child: Column(children: [
-            const Text('CRITICAL HITS'),
+            Text(
+              'CRITICAL HITS',
+              style: statName,
+            ),
             SizedBox(
               height: AppMetrics.paddingTiny,
             ),
@@ -46,14 +48,30 @@ class CriticalHits extends ConsumerWidget {
                   SizedBox(
                     height: AppMetrics.paddingSmall,
                   ),
-                  SizedBox(height: AppMetrics.one, child: const Text('ENGINE')),
                   SizedBox(
                       height: AppMetrics.one,
-                      child: const Text('FIRE CONTROL ')),
-                  SizedBox(height: AppMetrics.one, child: const Text('MP')),
+                      child: Text(
+                        'ENGINE',
+                        style: statRed,
+                      )),
                   SizedBox(
                       height: AppMetrics.one,
-                      child: const Text(style: TextStyle(), 'WEAPONS ')),
+                      child: Text(
+                        'FIRE CONTROL ',
+                        style: statRed,
+                      )),
+                  SizedBox(
+                      height: AppMetrics.one,
+                      child: Text(
+                        'MP',
+                        style: statRed,
+                      )),
+                  SizedBox(
+                      height: AppMetrics.one,
+                      child: Text(
+                        'WEAPONS ',
+                        style: statRed,
+                      )),
                 ],
               ),
               Expanded(
@@ -84,7 +102,10 @@ class CriticalHits extends ConsumerWidget {
                                       i < engine ? engine - 1 : engine + 1);
                             },
                           ),
-                        const Text(' +1 Heat/Firing Weapons'),
+                        Text(
+                          ' +1 Heat/Firing Weapons',
+                          style: statBlack,
+                        ),
                       ],
                     ),
                     SizedBox(
@@ -125,7 +146,10 @@ class CriticalHits extends ConsumerWidget {
                             ),
                           ],
                         ),
-                        const Text(' +2 To-Hit Each'),
+                        Text(
+                          ' +2 To-Hit Each',
+                          style: statBlack,
+                        ),
                       ],
                     ),
                     SizedBox(
@@ -159,7 +183,10 @@ class CriticalHits extends ConsumerWidget {
                               ),
                           ],
                         ),
-                        const Text(' 1/2 MV Each'),
+                        Text(
+                          ' 1/2 MV Each',
+                          style: statBlack,
+                        ),
                       ],
                     ),
                     SizedBox(
@@ -196,7 +223,10 @@ class CriticalHits extends ConsumerWidget {
                               )
                           ],
                         ),
-                        const Text(' -1 Damage Each'),
+                        Text(
+                          ' -1 Damage Each',
+                          style: statBlack,
+                        ),
                       ],
                     ),
                   ],

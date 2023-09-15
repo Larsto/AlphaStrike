@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:alpha_strike/src/models/mech.dart';
+import 'package:alpha_strike/src/ui/themes/styles.dart';
 
 class Specials extends ConsumerWidget {
   const Specials({super.key, required this.mech});
@@ -12,9 +13,7 @@ class Specials extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Container(
-      padding: EdgeInsets.symmetric(
-          horizontal: AppMetrics.paddingMedium,
-          vertical: AppMetrics.paddingTiny),
+      padding: EdgeInsets.symmetric(vertical: AppMetrics.paddingTiny),
       child: Container(
         clipBehavior: Clip.hardEdge,
         decoration: BoxDecoration(
@@ -26,14 +25,18 @@ class Specials extends ConsumerWidget {
         child: Container(
           padding: EdgeInsets.all(AppMetrics.paddingSmall),
           color: AppColors.transparentColor,
-          child: Column(children: [
-            Row(
-              children: [
-                const Text('SPECIAL: '),
-                Text(mech.specialAbilities.toString())
-              ],
-            ),
-          ]),
+          child: Row(
+            children: [
+              Text(
+                'SPECIAL: ',
+                style: statName,
+              ),
+              Text(
+                mech.specialAbilities.toString(),
+                style: statValue,
+              )
+            ],
+          ),
         ),
       ),
     );

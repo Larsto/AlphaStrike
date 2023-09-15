@@ -24,3 +24,45 @@ final cardBread = TextStyle(
   color: AppColors.primaryColor,
   fontWeight: FontWeight.w500,
 );
+
+final statName = TextStyle(
+  fontSize: 16,
+  color: AppColors.black,
+  fontWeight: FontWeight.w800,
+);
+
+final statValue = TextStyle(
+  fontSize: 16,
+  color: AppColors.red,
+  fontWeight: FontWeight.w800,
+);
+
+final statWihte = TextStyle(
+  fontSize: 16,
+  color: AppColors.primaryColor,
+  fontWeight: FontWeight.w800,
+);
+
+final statBlack = TextStyle(
+  fontSize: 14,
+  color: AppColors.black,
+  fontWeight: FontWeight.w800,
+);
+
+final statRed = TextStyle(
+  fontSize: 14,
+  color: AppColors.red,
+  fontWeight: FontWeight.w800,
+);
+
+final mechName = TextStyle(
+  fontSize: 24,
+  color: AppColors.red,
+  fontWeight: FontWeight.w800,
+);
+
+final mechPoints = TextStyle(
+  fontSize: 26,
+  color: AppColors.red,
+  fontWeight: FontWeight.w800,
+);
