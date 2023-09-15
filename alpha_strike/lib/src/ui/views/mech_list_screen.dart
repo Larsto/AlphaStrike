@@ -5,6 +5,7 @@ import 'package:alpha_strike/src/models/mech.dart';
 import 'package:alpha_strike/src/providers/mech_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
+import 'package:alpha_strike/src/ui/themes/styles.dart';
 
 class MechList extends ConsumerWidget {
   const MechList({super.key});
@@ -18,7 +19,7 @@ class MechList extends ConsumerWidget {
       appBar: AppBar(
           backgroundColor: AppColors.smoke,
           centerTitle: true,
-          title: const Text('Mech List')),
+          title: Text('Mech List', style: headline1)),
       body: Center(
         child: Column(
           children: [

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/providers/favorite_provider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
+import 'package:alpha_strike/src/ui/themes/styles.dart';
 
 class MechFavoriteCard extends ConsumerWidget {
   const MechFavoriteCard({super.key, required this.mech});
@@ -64,8 +65,7 @@ class MechFavoriteCard extends ConsumerWidget {
                     child: Column(
                       children: <Widget>[
                         Text("${mech.unit} (${mech.pointValue})",
-                            style: const TextStyle(
-                                fontWeight: FontWeight.bold, fontSize: 18)),
+                            style: cardHeader),
                         SizedBox(height: AppMetrics.paddingSmall),
                         Text(mech.mechVariant.toString(),
                             overflow: TextOverflow.ellipsis,

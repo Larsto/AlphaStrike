@@ -6,6 +6,7 @@ import 'package:alpha_strike/src/models/mech.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
+import 'package:alpha_strike/src/ui/themes/styles.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key, required this.title});
@@ -20,12 +21,19 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text(title),
+        title: Text(
+          title,
+          style: headline1,
+        ),
         backgroundColor: AppColors.smoke,
         actions: <Widget>[
           Padding(
             padding: const EdgeInsets.all(8.0),
-            child: Center(child: Text('Points: $points')),
+            child: Center(
+                child: Text(
+              'Points: $points',
+              style: headline2,
+            )),
           ),
         ],
       ),

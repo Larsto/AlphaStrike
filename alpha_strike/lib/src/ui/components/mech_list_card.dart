@@ -1,6 +1,7 @@
 import 'package:alpha_strike/src/models/mech.dart';
 import 'package:alpha_strike/src/providers/favorite_provider.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
+import 'package:alpha_strike/src/ui/themes/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -53,8 +54,7 @@ class MechListCard extends ConsumerWidget {
                   child: Column(
                     children: <Widget>[
                       Text("${mech.unit} (${mech.pointValue})",
-                          style: const TextStyle(
-                              fontWeight: FontWeight.bold, fontSize: 18)),
+                          style: cardHeader),
                       SizedBox(height: AppMetrics.paddingSmall),
                       Text(mech.mechVariant.toString(),
                           overflow: TextOverflow.ellipsis,
