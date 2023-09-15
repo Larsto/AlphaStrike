@@ -37,27 +37,20 @@ class CriticalHits extends ConsumerWidget {
             ),
             Row(children: [
               Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.only(bottom: 2.0),
-                    child: Text('ENGINE '),
-                  ),
-                  SizedBox(
-                    height: AppMetrics.paddingTiny,
-                  ),
-                  const Text('FIRE CONTROL '),
                   SizedBox(
                     height: AppMetrics.paddingSmall,
                   ),
-                  const Text('MP '),
+                  SizedBox(height: AppMetrics.one, child: const Text('ENGINE')),
                   SizedBox(
-                    height: AppMetrics.paddingTiny,
-                  ),
-                  const Padding(
-                    padding: EdgeInsets.only(top: 2.0),
-                    child: Text('WEAPONS '),
-                  ),
+                      height: AppMetrics.one,
+                      child: const Text('FIRE CONTROL ')),
+                  SizedBox(height: AppMetrics.one, child: const Text('MP')),
+                  SizedBox(
+                      height: AppMetrics.one,
+                      child: const Text(style: TextStyle(), 'WEAPONS ')),
                 ],
               ),
               Expanded(
