@@ -7,9 +7,8 @@ class MechService {
 
   Future<List<dynamic>> fetchMechs() async {
     await Future.delayed(const Duration(seconds: 0));
-    final mechsData = await rootBundle.rootBundle.loadString('data/mechs.json');
-    //final mechsDataa = await rootBundle.rootBundle.loadString(firebaseRemoteConfig.getString('mech_data'));
-    // print(mechsDataa);
+    //final mechsData = await rootBundle.rootBundle.loadString('data/mechs.json');
+    final mechsData = firebaseRemoteConfig.getString('mech_data');
     return json.decode(mechsData) as List<dynamic>;
   }
 }

@@ -110,5 +110,33 @@
         "weapons": "0",
         "specialAbilities": "Rear1/1/-",
         "image": "https://static.wikia.nocookie.net/mwo_gamepedia/images/d/d7/BLR-1D.png/revision/latest?cb=20141002232649"
+    },
+    {
+        "id": "5",
+        "unit": "Jenner",
+        "type": "BM",
+        "pointValue": "26",
+        "size": "1",
+        "mechVariant": "JR7-K",
+        "tmm": "3",
+        "movement": "14",
+        "jump": "10",
+        "role": "Striker",
+        "skill": "",
+        "damageShort": "2",
+        "damageMedium": "2",
+        "damageLong": "0",
+        "overheatValue": "1",
+        "heat": "0",
+        "armor": "2",
+        "armorDamage": "0",
+        "structure": "3",
+        "structureDamage": "0",
+        "engine": "0",
+        "fireControl": "0",
+        "mp": "0",
+        "weapons": "0",
+        "specialAbilities": "Case, JMPW1",
+        "image": "https://static.wikia.nocookie.net/mwo_gamepedia/images/d/d7/BLR-1D.png/revision/latest?cb=20141002232649"
     }
 ]
