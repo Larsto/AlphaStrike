@@ -21,6 +21,7 @@ class HomeScreen extends ConsumerWidget {
       appBar: AppBar(
         centerTitle: true,
         title: Text(title),
+        backgroundColor: AppColors.smoke,
         actions: <Widget>[
           Padding(
             padding: const EdgeInsets.all(8.0),
@@ -54,7 +55,7 @@ class HomeScreen extends ConsumerWidget {
       floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
       floatingActionButton: FloatingActionButton(
         onPressed: (() => context.go('/mechs')),
-        backgroundColor: Colors.blue,
+        backgroundColor: AppColors.smoke,
         child: const Icon(Icons.add),
       ),
     );

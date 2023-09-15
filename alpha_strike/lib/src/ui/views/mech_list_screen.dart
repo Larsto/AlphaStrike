@@ -15,16 +15,21 @@ class MechList extends ConsumerWidget {
     bool isLoading = ref.watch(mechsProvider).isLoading;
 
     return Scaffold(
-      appBar: AppBar(centerTitle: true, title: const Text('Mech List')),
+      appBar: AppBar(
+          backgroundColor: AppColors.smoke,
+          centerTitle: true,
+          title: const Text('Mech List')),
       body: Center(
         child: Column(
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 20),
               child: TextField(
-                decoration: const InputDecoration(
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  border: const OutlineInputBorder(),
                   hintText: 'Enter a search term',
+                  filled: true, //<-- SEE HERE
+                  fillColor: AppColors.primaryColor,
                 ),
                 onChanged: (text) async {
                   // text here is the inputed text

@@ -18,14 +18,17 @@ class MechListCard extends ConsumerWidget {
           horizontal: AppMetrics.paddingMedium,
           vertical: AppMetrics.paddingTiny),
       child: Container(
-        clipBehavior: Clip.antiAlias,
+        clipBehavior: Clip.hardEdge,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
         ),
+        foregroundDecoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
+            border: Border.all(color: AppColors.black, width: 1.0)),
         child: Container(
           padding: EdgeInsets.all(AppMetrics.paddingSmall),
           height: AppMetrics.heightBig,
-          color: const Color(0xfff7f7f7),
+          color: AppColors.swoke,
           child: Row(
             children: <Widget>[
               Container(

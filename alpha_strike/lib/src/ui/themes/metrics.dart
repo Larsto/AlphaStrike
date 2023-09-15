@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 class AppMetrics {
   static double paddingBig = 30;
   static double paddingMedium = 20;

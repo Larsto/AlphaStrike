@@ -23,10 +23,13 @@ class MechArmor extends ConsumerWidget {
           horizontal: AppMetrics.paddingMedium,
           vertical: AppMetrics.paddingTiny),
       child: Container(
-        clipBehavior: Clip.antiAlias,
+        clipBehavior: Clip.hardEdge,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
         ),
+        foregroundDecoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
+            border: Border.all(color: AppColors.black, width: 1.0)),
         child: Container(
           padding: EdgeInsets.all(AppMetrics.paddingSmall),
           color: AppColors.transparentColor,

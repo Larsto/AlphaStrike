@@ -8,6 +8,7 @@ import 'package:alpha_strike/src/ui/components/mech_armor.dart';
 import 'package:alpha_strike/src/ui/components/specials.dart';
 import 'package:alpha_strike/src/ui/components/critical_hits.dart';
 import 'package:alpha_strike/src/providers/favorite_provider.dart';
+import 'package:alpha_strike/src/ui/themes/colors.dart';
 
 class MechCardScreen extends ConsumerWidget {
   const MechCardScreen({super.key, required this.id});
@@ -23,7 +24,10 @@ class MechCardScreen extends ConsumerWidget {
         .single;
 
     return Scaffold(
-      appBar: AppBar(centerTitle: true, title: Text(mech.unit.toString())),
+      appBar: AppBar(
+          backgroundColor: AppColors.smoke,
+          centerTitle: true,
+          title: Text(mech.unit.toString())),
       body: SafeArea(
         child: Container(
           height: double.infinity,

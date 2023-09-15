@@ -84,33 +84,33 @@ class Mech {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['unit'] = this.unit;
-    data['type'] = this.type;
-    data['pointValue'] = this.pointValue;
-    data['size'] = this.size;
-    data['mechVariant'] = this.mechVariant;
-    data['tmm'] = this.tmm;
-    data['movement'] = this.movement;
-    data['jump'] = this.jump;
-    data['role'] = this.role;
-    data['skill'] = this.skill;
-    data['damageShort'] = this.damageShort;
-    data['damageMedium'] = this.damageMedium;
-    data['damageLong'] = this.damageLong;
-    data['overheatValue'] = this.overheatValue;
-    data['heat'] = this.heat;
-    data['armor'] = this.armor;
-    data['armorDamage'] = this.armorDamage;
-    data['structure'] = this.structure;
-    data['structureDamage'] = this.structureDamage;
-    data['engine'] = this.engine;
-    data['fireControl'] = this.fireControl;
-    data['mp'] = this.mp;
-    data['weapons'] = this.weapons;
-    data['specialAbilities'] = this.specialAbilities;
-    data['image'] = this.image;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['unit'] = unit;
+    data['type'] = type;
+    data['pointValue'] = pointValue;
+    data['size'] = size;
+    data['mechVariant'] = mechVariant;
+    data['tmm'] = tmm;
+    data['movement'] = movement;
+    data['jump'] = jump;
+    data['role'] = role;
+    data['skill'] = skill;
+    data['damageShort'] = damageShort;
+    data['damageMedium'] = damageMedium;
+    data['damageLong'] = damageLong;
+    data['overheatValue'] = overheatValue;
+    data['heat'] = heat;
+    data['armor'] = armor;
+    data['armorDamage'] = armorDamage;
+    data['structure'] = structure;
+    data['structureDamage'] = structureDamage;
+    data['engine'] = engine;
+    data['fireControl'] = fireControl;
+    data['mp'] = mp;
+    data['weapons'] = weapons;
+    data['specialAbilities'] = specialAbilities;
+    data['image'] = image;
     return data;
   }
 }
