@@ -75,6 +75,7 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
         unit: mech.unit,
         type: mech.type,
         pointValue: mech.pointValue,
+        basePoints: mech.basePoints,
         size: mech.size,
         mechVariant: mech.mechVariant,
         tmm: mech.tmm,
@@ -111,7 +112,7 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
     final mechList = [...state.mechs];
 
     int mechPoints =
-        addPoints(skill) + int.parse(selectedMech.pointValue.toString());
+        addPoints(skill) + int.parse(selectedMech.basePoints.toString());
     int points = addPoints(skill) + state.points;
 
     mechList[mechList.indexWhere((element) => element.id == selectedMech.id)] =
@@ -120,6 +121,7 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             unit: selectedMech.unit,
             type: selectedMech.type,
             pointValue: mechPoints.toString(),
+            basePoints: selectedMech.basePoints,
             size: selectedMech.size,
             mechVariant: selectedMech.mechVariant,
             tmm: selectedMech.tmm,
@@ -159,6 +161,7 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             unit: selectedMech.unit,
             type: selectedMech.type,
             pointValue: selectedMech.pointValue,
+            basePoints: selectedMech.basePoints,
             size: selectedMech.size,
             mechVariant: selectedMech.mechVariant,
             tmm: selectedMech.tmm,
@@ -198,6 +201,7 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             unit: selectedMech.unit,
             type: selectedMech.type,
             pointValue: selectedMech.pointValue,
+            basePoints: selectedMech.basePoints,
             size: selectedMech.size,
             mechVariant: selectedMech.mechVariant,
             tmm: selectedMech.tmm,
@@ -237,6 +241,7 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             unit: selectedMech.unit,
             type: selectedMech.type,
             pointValue: selectedMech.pointValue,
+            basePoints: selectedMech.basePoints,
             size: selectedMech.size,
             mechVariant: selectedMech.mechVariant,
             tmm: selectedMech.tmm,
@@ -276,6 +281,7 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             unit: selectedMech.unit,
             type: selectedMech.type,
             pointValue: selectedMech.pointValue,
+            basePoints: selectedMech.basePoints,
             size: selectedMech.size,
             mechVariant: selectedMech.mechVariant,
             tmm: selectedMech.tmm,
@@ -315,6 +321,7 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             unit: selectedMech.unit,
             type: selectedMech.type,
             pointValue: selectedMech.pointValue,
+            basePoints: selectedMech.basePoints,
             size: selectedMech.size,
             mechVariant: selectedMech.mechVariant,
             tmm: selectedMech.tmm,
@@ -354,6 +361,7 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             unit: selectedMech.unit,
             type: selectedMech.type,
             pointValue: selectedMech.pointValue,
+            basePoints: selectedMech.basePoints,
             size: selectedMech.size,
             mechVariant: selectedMech.mechVariant,
             tmm: selectedMech.tmm,
@@ -393,6 +401,7 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             unit: selectedMech.unit,
             type: selectedMech.type,
             pointValue: selectedMech.pointValue,
+            basePoints: selectedMech.basePoints,
             size: selectedMech.size,
             mechVariant: selectedMech.mechVariant,
             tmm: selectedMech.tmm,

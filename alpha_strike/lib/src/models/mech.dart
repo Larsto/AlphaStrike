@@ -3,6 +3,7 @@ class Mech {
   String? unit;
   String? type;
   String? pointValue;
+  String? basePoints;
   String? size;
   String? mechVariant;
   String? tmm;
@@ -31,6 +32,7 @@ class Mech {
       this.unit,
       this.type,
       this.pointValue,
+      this.basePoints,
       this.size,
       this.mechVariant,
       this.tmm,
@@ -59,6 +61,7 @@ class Mech {
     unit = json['unit'];
     type = json['type'];
     pointValue = json['pointValue'];
+    basePoints = json['basePoints'];
     size = json['size'];
     mechVariant = json['mechVariant'];
     tmm = json['tmm'];
@@ -89,6 +92,7 @@ class Mech {
     data['unit'] = unit;
     data['type'] = type;
     data['pointValue'] = pointValue;
+    data['basePoints'] = basePoints;
     data['size'] = size;
     data['mechVariant'] = mechVariant;
     data['tmm'] = tmm;
