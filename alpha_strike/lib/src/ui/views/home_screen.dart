@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:alpha_strike/src/ui/themes/styles.dart';
+import 'package:alpha_strike/src/providers/mech_provider.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key, required this.title});
@@ -50,12 +51,17 @@ class HomeScreen extends ConsumerWidget {
                           itemCount: mechs.length,
                           itemBuilder: (BuildContext context, index) {
                             Mech mech = mechs[index];
+
                             return MechFavoriteCard(
                               mech: mech,
                             );
                           },
                         )
-                      : const Center(child: Text('Add mechs'))),
+                      : Center(
+                          child: Text(
+                          'Add mechs',
+                          style: mechName,
+                        ))),
             ),
           ],
         ),

@@ -47,6 +47,27 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
     state = state.copyWith(mechs: mechs, points: points, isLoading: false);
   }
 
+  addPoints(int points) {
+    switch (points) {
+      case 1:
+        return 33;
+      case 2:
+        return 22;
+      case 3:
+        return 11;
+      case 4:
+        return 0;
+      case 5:
+        return -5;
+      case 6:
+        return -10;
+      case 7:
+        return -15;
+      default:
+        return 0;
+    }
+  }
+
   addMech(Mech mech) async {
     List<Mech> addMech = [...state.mechs];
     addMech.add(Mech(
@@ -89,12 +110,16 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
         state.mechs.where((element) => element.id == id).single;
     final mechList = [...state.mechs];
 
+    int mechPoints =
+        addPoints(skill) + int.parse(selectedMech.pointValue.toString());
+    int points = addPoints(skill) + state.points;
+
     mechList[mechList.indexWhere((element) => element.id == selectedMech.id)] =
         Mech(
             id: selectedMech.id,
             unit: selectedMech.unit,
             type: selectedMech.type,
-            pointValue: selectedMech.pointValue,
+            pointValue: mechPoints.toString(),
             size: selectedMech.size,
             mechVariant: selectedMech.mechVariant,
             tmm: selectedMech.tmm,
@@ -120,7 +145,7 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
 
     _saveList(mechList, state.points);
 
-    state = state.copyWith(mechs: mechList, isLoading: true);
+    state = state.copyWith(mechs: mechList, points: points, isLoading: true);
   }
 
   changeHeat(String id, int heat) async {

@@ -14,4 +14,5 @@ class AppColors {
   static Color silver = const Color(0xFFADA7B0);
   static Color cloud = const Color(0xFFD6D3D7);
   static Color swoke = const Color(0xFFF5F4F5);
+  static Color yellow = const Color.fromARGB(255, 241, 234, 49);
 }
