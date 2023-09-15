@@ -30,6 +30,11 @@ class MechCardScreen extends ConsumerWidget {
           decoration: BoxDecoration(
             image: DecorationImage(
               image: NetworkImage(mech.image.toString()),
+              onError: (exception, stackTrace) {
+                const Image(
+                  image: AssetImage('data/commando.png'),
+                );
+              },
               fit: BoxFit.scaleDown,
             ),
           ),

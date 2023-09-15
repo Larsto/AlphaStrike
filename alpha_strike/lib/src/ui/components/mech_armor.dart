@@ -51,13 +51,15 @@ class MechArmor extends ConsumerWidget {
                                 color: AppColors.primaryColor,
                               ),
                         onTap: () {
-                          ref
-                              .read(favoritesProvider.notifier)
-                              .changeArmorDamage(
-                                  mech.id.toString(),
-                                  i < armorDamage
-                                      ? armorDamage - 1
-                                      : armorDamage + 1);
+                          structureDamage > 0
+                              ? null
+                              : ref
+                                  .read(favoritesProvider.notifier)
+                                  .changeArmorDamage(
+                                      mech.id.toString(),
+                                      i < armorDamage
+                                          ? armorDamage - 1
+                                          : armorDamage + 1);
                         },
                       ),
                   ],
@@ -87,13 +89,15 @@ class MechArmor extends ConsumerWidget {
                                 color: AppColors.red,
                               ),
                         onTap: () {
-                          ref
-                              .read(favoritesProvider.notifier)
-                              .changeStructureDamage(
-                                  mech.id.toString(),
-                                  i < structureDamage
-                                      ? structureDamage - 1
-                                      : structureDamage + 1);
+                          armor <= armorDamage
+                              ? ref
+                                  .read(favoritesProvider.notifier)
+                                  .changeStructureDamage(
+                                      mech.id.toString(),
+                                      i < structureDamage
+                                          ? structureDamage - 1
+                                          : structureDamage + 1)
+                              : null;
                         },
                       ),
                   ],

@@ -40,6 +40,9 @@ dependencies:
   uuid: ^3.0.7
   shared_preferences: ^2.0.17
   fluttertoast: ^8.2.1
+  firebase_core: ^2.15.1
+  firebase_remote_config: ^4.2.5
+  firebase_analytics: ^10.4.5
 
 dev_dependencies:
   flutter_test:

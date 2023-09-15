@@ -44,7 +44,15 @@ class MechFavoriteCard extends ConsumerWidget {
                     borderRadius:
                         BorderRadius.circular(AppMetrics.paddingSmall),
                   ),
-                  child: Image.network(mech.image.toString()),
+                  child: Image.network(
+                    mech.image.toString(),
+                    errorBuilder: (BuildContext context, Object exception,
+                        StackTrace? stackTrace) {
+                      return const Image(
+                        image: AssetImage('data/commando.png'),
+                      );
+                    },
+                  ),
                 ),
                 Expanded(
                   child: Padding(
