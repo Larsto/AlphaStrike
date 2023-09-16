@@ -59,7 +59,7 @@ class HomeScreen extends ConsumerWidget {
                         )
                       : Center(
                           child: Text(
-                          'Add mechs',
+                          'Press + to add mechs',
                           style: mechName,
                         ))),
             ),

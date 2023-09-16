@@ -39,7 +39,14 @@ class MechFavoriteCard extends ConsumerWidget {
           child: Container(
             padding: EdgeInsets.all(AppMetrics.paddingSmall),
             height: AppMetrics.heightBig,
-            color: const Color(0xfff7f7f7),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: const Alignment(.1, 1),
+                colors: <Color>[AppColors.silver, AppColors.swoke],
+                tileMode: TileMode.mirror,
+              ),
+            ),
             child: Row(
               children: <Widget>[
                 Container(

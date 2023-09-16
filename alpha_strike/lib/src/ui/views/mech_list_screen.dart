@@ -33,7 +33,7 @@ class MechList extends ConsumerWidget {
                 decoration: InputDecoration(
                   border: const OutlineInputBorder(),
                   hintStyle: statName,
-                  hintText: 'Enter a search term',
+                  hintText: 'Search mech by name',
                   filled: true, //<-- SEE HERE
                   fillColor: AppColors.swoke,
                 ),
