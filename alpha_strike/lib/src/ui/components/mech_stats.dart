@@ -19,6 +19,17 @@ class _MechStatsState extends ConsumerState<MechStats> {
   Widget build(BuildContext context) {
     Mech mech = widget.mech;
     final TextEditingController textEditingController = TextEditingController();
+    int movement = int.parse(mech.movement.toString());
+    int stuff = 1;
+
+    movementPenalty(int penalty) {
+      for (int i = 0; penalty > i; i++) {
+        setState(() {
+          movement * .5;
+        });
+      }
+      return movement;
+    }
 
     return Container(
       padding: EdgeInsets.symmetric(vertical: AppMetrics.paddingTiny),
@@ -37,9 +48,17 @@ class _MechStatsState extends ConsumerState<MechStats> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Stats(
-                  name: 'TP: ',
-                  stat: mech.type.toString(),
+                GestureDetector(
+                  onTap: (() {
+                    setState(() {
+                      stuff++;
+                      print(stuff);
+                    });
+                  }),
+                  child: Stats(
+                    name: 'TP: ',
+                    stat: mech.type.toString(),
+                  ),
                 ),
                 Stats(
                   name: 'SZ: ',
@@ -51,7 +70,7 @@ class _MechStatsState extends ConsumerState<MechStats> {
                 ),
                 Stats(
                   name: 'MV: ',
-                  stat: mech.movement.toString(),
+                  stat: '${movementPenalty(int.parse(mech.mp.toString()))}',
                 ),
               ],
             ),

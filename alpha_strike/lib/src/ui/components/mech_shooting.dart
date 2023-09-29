@@ -5,16 +5,69 @@ import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:alpha_strike/src/models/mech.dart';
 import 'package:alpha_strike/src/ui/themes/styles.dart';
 
-class MechShooting extends ConsumerWidget {
+class MechShooting extends ConsumerStatefulWidget {
   const MechShooting({super.key, required this.mech});
 
   final Mech mech;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ConsumerStatefulWidget> createState() => _MechShootingState();
+}
+
+heat(int heat) {
+  switch (heat) {
+    case 1:
+      return 1;
+    case 2:
+      return 2;
+    case 3:
+      return 3;
+    case 4:
+      return 4;
+    default:
+      return 0;
+  }
+}
+
+fireControll(int heat) {
+  switch (heat) {
+    case 1:
+      return 2;
+    case 2:
+      return 4;
+    case 3:
+      return 6;
+    case 4:
+      return 8;
+    default:
+      return 0;
+  }
+}
+
+weapons(int heat) {
+  switch (heat) {
+    case 1:
+      return 1;
+    case 2:
+      return 2;
+    case 3:
+      return 3;
+    case 4:
+      return 4;
+    default:
+      return 0;
+  }
+}
+
+int short = 0;
+int medium = 2;
+int long = 4;
+
+class _MechShootingState extends ConsumerState<MechShooting> {
+  @override
+  Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(
-          vertical: AppMetrics.paddingTiny),
+      padding: EdgeInsets.symmetric(vertical: AppMetrics.paddingTiny),
       child: Container(
         clipBehavior: Clip.hardEdge,
         decoration: BoxDecoration(
@@ -34,15 +87,15 @@ class MechShooting extends ConsumerWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'S(+0)',
+                    'S(+${short + heat(int.parse(widget.mech.heat.toString())) + fireControll(int.parse(widget.mech.fireControl.toString()))})',
                     style: statWihte,
                   ),
                   Text(
-                    'M(+2)',
+                    'M(+${medium + heat(int.parse(widget.mech.heat.toString())) + fireControll(int.parse(widget.mech.fireControl.toString()))})',
                     style: statWihte,
                   ),
                   Text(
-                    'L(+4)',
+                    'L(+${long + heat(int.parse(widget.mech.heat.toString())) + fireControll(int.parse(widget.mech.fireControl.toString()))})',
                     style: statWihte,
                   )
                 ],
@@ -60,18 +113,33 @@ class MechShooting extends ConsumerWidget {
                   Padding(
                     padding: EdgeInsets.only(left: AppMetrics.paddingSmall),
                     child: Text(
-                      mech.damageShort.toString(),
+                      int.parse(widget.mech.damageShort.toString()) -
+                                  weapons(int.parse(
+                                      widget.mech.weapons.toString())) <
+                              0
+                          ? '0'
+                          : '${int.parse(widget.mech.damageShort.toString()) - weapons(int.parse(widget.mech.weapons.toString()))}',
                       style: statValue,
                     ),
                   ),
                   Text(
-                    mech.damageMedium.toString(),
+                    int.parse(widget.mech.damageMedium.toString()) -
+                                weapons(
+                                    int.parse(widget.mech.weapons.toString())) <
+                            0
+                        ? '0'
+                        : '${int.parse(widget.mech.damageMedium.toString()) - weapons(int.parse(widget.mech.weapons.toString()))}',
                     style: statValue,
                   ),
                   Padding(
                     padding: EdgeInsets.only(right: AppMetrics.paddingSmall),
                     child: Text(
-                      mech.damageLong.toString(),
+                      int.parse(widget.mech.damageLong.toString()) -
+                                  weapons(int.parse(
+                                      widget.mech.weapons.toString())) <
+                              0
+                          ? '0'
+                          : '${int.parse(widget.mech.damageLong.toString()) - weapons(int.parse(widget.mech.weapons.toString()))}',
                       style: statValue,
                     ),
                   )

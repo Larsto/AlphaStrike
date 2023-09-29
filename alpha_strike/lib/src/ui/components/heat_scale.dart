@@ -17,8 +17,7 @@ class HeatScale extends ConsumerWidget {
     int mechHeat = int.parse(mech.heat.toString());
 
     return Container(
-      padding: EdgeInsets.symmetric(
-          vertical: AppMetrics.paddingTiny),
+      padding: EdgeInsets.symmetric(vertical: AppMetrics.paddingTiny),
       child: Container(
         clipBehavior: Clip.hardEdge,
         decoration: BoxDecoration(
@@ -48,8 +47,9 @@ class HeatScale extends ConsumerWidget {
                 ),
                 Container(
                     padding: EdgeInsets.all(AppMetrics.paddingTiny),
-                    color: AppColors.smoke,
-                    child: Text('HEAT SCALE', style: statWihte)),
+                    color: mech.heat == '4' ? AppColors.yellow : AppColors.smoke,
+                    child: Text(mech.heat == '4' ? 'SHUT DOWN' : 'HEAT SCALE',
+                        style: mech.heat == '4' ? statHeat : statWihte)),
                 Row(
                   children: [
                     for (int i = 0; i < 4; i++)

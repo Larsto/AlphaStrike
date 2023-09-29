@@ -43,6 +43,12 @@ final statWihte = TextStyle(
   fontWeight: FontWeight.w800,
 );
 
+final statHeat = TextStyle(
+  fontSize: 16,
+  color: AppColors.red,
+  fontWeight: FontWeight.w800,
+);
+
 final statBlack = TextStyle(
   fontSize: 14,
   color: AppColors.black,

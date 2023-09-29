@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:alpha_strike/src/ui/themes/styles.dart';
 
 class MechListCard extends ConsumerWidget {
   const MechListCard({super.key, required this.mech});

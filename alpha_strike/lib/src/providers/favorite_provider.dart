@@ -147,7 +147,7 @@ class FavoriteNotifier extends StateNotifier<FavoriteState> {
             specialAbilities: selectedMech.specialAbilities,
             image: selectedMech.image);
 
-    _saveList(mechList, state.points);
+    _saveList(mechList, points);
 
     state = state.copyWith(mechs: mechList, points: points, isLoading: true);
   }

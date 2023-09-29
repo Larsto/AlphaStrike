@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "427081491523",
+    "project_id": "alphastrike-remote-confi-90cbe",
+    "storage_bucket": "alphastrike-remote-confi-90cbe.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:427081491523:android:6101d5e377dd58c637a0f6",
+        "android_client_info": {
+          "package_name": "com.example.alpha_strike"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "427081491523-v4r3r08dbqsdh0aoh35nll2qbi69f5eh.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAO5vp2EFIkAAbJjYgMVc885cEwLczwD78"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "427081491523-v4r3r08dbqsdh0aoh35nll2qbi69f5eh.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "427081491523-cvmvh4etc52phepk1mhod0dpobr6jpp0.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.alphaStrike"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
