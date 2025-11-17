@@ -6,8 +6,6 @@ import 'package:alpha_strike/src/models/mech.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
-import 'package:alpha_strike/src/ui/themes/styles.dart';
-import 'package:alpha_strike/src/providers/mech_provider.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key, required this.title});
@@ -24,17 +22,29 @@ class HomeScreen extends ConsumerWidget {
         centerTitle: true,
         title: Text(
           title,
-          style: headline1,
+          style: Theme.of(context).appBarTheme.titleTextStyle,
         ),
-        backgroundColor: AppColors.smoke,
         actions: <Widget>[
-          Padding(
-            padding: const EdgeInsets.all(8.0),
+          Container(
+            margin: const EdgeInsets.all(8.0),
+            padding:
+                const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+            decoration: BoxDecoration(
+              color: AppColors.primaryDark,
+              border: Border.all(color: AppColors.techBlue, width: 1.5),
+              borderRadius: BorderRadius.circular(6),
+            ),
             child: Center(
-                child: Text(
-              'Points: $points',
-              style: headline2,
-            )),
+              child: Text(
+                'PV: $points',
+                style: TextStyle(
+                  color: AppColors.techBlue,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1.2,
+                ),
+              ),
+            ),
           ),
         ],
       ),
@@ -43,7 +53,7 @@ class HomeScreen extends ConsumerWidget {
           children: [
             Expanded(
               child: Container(
-                  color: AppColors.silver,
+                  color: AppColors.backgroundDark,
                   padding: EdgeInsets.only(top: AppMetrics.paddingBig),
                   child: mechs.isNotEmpty
                       ? ListView.builder(
@@ -58,10 +68,35 @@ class HomeScreen extends ConsumerWidget {
                           },
                         )
                       : Center(
-                          child: Text(
-                          'Press + to add mechs',
-                          style: mechName,
-                        ))),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                Icons.add_circle_outline,
+                                size: 64,
+                                color: AppColors.mediumGray,
+                              ),
+                              const SizedBox(height: 16),
+                              Text(
+                                'NO UNITS DEPLOYED',
+                                style: TextStyle(
+                                  color: AppColors.mediumGray,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                  letterSpacing: 2,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                'Press + to add mechs to your lance',
+                                style: TextStyle(
+                                  color: AppColors.mediumGray,
+                                  fontSize: 14,
+                                ),
+                              ),
+                            ],
+                          ),
+                        )),
             ),
           ],
         ),
@@ -69,7 +104,6 @@ class HomeScreen extends ConsumerWidget {
       floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
       floatingActionButton: FloatingActionButton(
         onPressed: (() => context.go('/mechs')),
-        backgroundColor: AppColors.smoke,
         child: const Icon(Icons.add),
       ),
     );

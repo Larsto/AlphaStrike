@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:alpha_strike/src/models/mech.dart';
-import 'package:alpha_strike/src/ui/themes/styles.dart';
 
 class MechImage extends ConsumerWidget {
   const MechImage({super.key, required this.mech});
@@ -18,13 +17,14 @@ class MechImage extends ConsumerWidget {
         clipBehavior: Clip.hardEdge,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
+          color: AppColors.cardBackground,
+          border: Border.all(color: AppColors.techBlue, width: 3),
         ),
         foregroundDecoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
             border: Border.all(color: AppColors.black, width: 1.0)),
         child: Container(
           padding: EdgeInsets.all(AppMetrics.paddingSmall),
-          color: AppColors.transparentColor,
           child: Container(
             width: AppMetrics.heightHuge,
             height: AppMetrics.heightHuge,

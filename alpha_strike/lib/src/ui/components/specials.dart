@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:alpha_strike/src/models/mech.dart';
-import 'package:alpha_strike/src/ui/themes/styles.dart';
 
 class Specials extends ConsumerWidget {
   const Specials({super.key, required this.mech});
@@ -18,22 +17,29 @@ class Specials extends ConsumerWidget {
         clipBehavior: Clip.hardEdge,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
+          color: AppColors.cardBackground,
+          border: Border.all(color: AppColors.techCyan, width: 1.5),
         ),
-        foregroundDecoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
-            border: Border.all(color: AppColors.black, width: 1.0)),
         child: Container(
           padding: EdgeInsets.all(AppMetrics.paddingSmall),
-          color: AppColors.transparentColor,
           child: Row(
             children: [
               Text(
                 'SPECIAL: ',
-                style: statName,
+                style: TextStyle(
+                  color: AppColors.techCyan,
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-              Text(
-                mech.specialAbilities.toString(),
-                style: statValue,
+              Expanded(
+                child: Text(
+                  mech.specialAbilities.toString(),
+                  style: TextStyle(
+                    color: AppColors.lightGray,
+                    fontSize: 13,
+                  ),
+                ),
               )
             ],
           ),

@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/providers/favorite_provider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
-import 'package:alpha_strike/src/ui/themes/styles.dart';
 
 class MechFavoriteCard extends ConsumerWidget {
   const MechFavoriteCard({super.key, required this.mech});
@@ -22,82 +21,162 @@ class MechFavoriteCard extends ConsumerWidget {
               builder: (context) => MechCardScreen(id: mech.id.toString())),
         );
       },
-      //onTap: () => context.go('/card/', extra: mech),
       child: Container(
         padding: EdgeInsets.symmetric(
             horizontal: AppMetrics.paddingMedium,
             vertical: AppMetrics.paddingTiny),
         child: Container(
-          clipBehavior: Clip.hardEdge,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
-            border: Border.all(color: AppColors.black, width: 1.0),
+            color: AppColors.cardBackground,
+            border: Border.all(color: AppColors.techCyan, width: 1.5),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.techCyan.withOpacity(0.2),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
+              ),
+            ],
           ),
-          foregroundDecoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
-              border: Border.all(color: AppColors.black, width: 1.0)),
           child: Container(
             padding: EdgeInsets.all(AppMetrics.paddingSmall),
             height: AppMetrics.heightBig,
             decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
-                end: const Alignment(.1, 1),
-                colors: <Color>[AppColors.silver, AppColors.swoke],
-                tileMode: TileMode.mirror,
+                end: Alignment.bottomRight,
+                colors: <Color>[
+                  AppColors.primaryDark,
+                  AppColors.cardBackground,
+                ],
+                stops: const [0.0, 0.7],
               ),
             ),
             child: Row(
               children: <Widget>[
                 Container(
                   width: AppMetrics.widthBig,
-                  clipBehavior: Clip.antiAlias,
                   decoration: BoxDecoration(
-                    borderRadius:
-                        BorderRadius.circular(AppMetrics.paddingSmall),
+                    borderRadius: BorderRadius.circular(AppMetrics.paddingSmall),
+                    border: Border.all(color: AppColors.primaryLight, width: 1),
                   ),
-                  child: Image.network(
-                    mech.image.toString(),
-                    errorBuilder: (BuildContext context, Object exception,
-                        StackTrace? stackTrace) {
-                      return const Image(
-                        image: AssetImage('data/commando.png'),
-                      );
-                    },
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(AppMetrics.paddingSmall),
+                    child: Image.network(
+                      mech.image.toString(),
+                      errorBuilder: (BuildContext context, Object exception,
+                          StackTrace? stackTrace) {
+                        return const Image(
+                          image: AssetImage('data/commando.png'),
+                        );
+                      },
+                    ),
                   ),
                 ),
                 Expanded(
                   child: Padding(
-                    padding: EdgeInsets.all(AppMetrics.paddingMedium),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
-                        Text("${mech.unit} (${mech.pointValue})",
-                            style: cardHeader),
-                        SizedBox(height: AppMetrics.paddingSmall),
+                        Text(
+                          mech.unit?.toUpperCase() ?? 'UNKNOWN',
+                          style: TextStyle(
+                            color: AppColors.techCyan,
+                            fontSize: 15,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 1.0,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
+                        ),
+                        const SizedBox(height: 4),
                         Text(
                           mech.mechVariant.toString(),
-                          style: statValue,
-                        )
+                          style: TextStyle(
+                            color: AppColors.lightGray,
+                            fontSize: 12,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
+                        ),
+                        const SizedBox(height: 6),
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 6, vertical: 2),
+                                decoration: BoxDecoration(
+                                  color: AppColors.techGreen.withOpacity(0.2),
+                                  border: Border.all(
+                                      color: AppColors.techGreen, width: 1),
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                                child: Text(
+                                  'PV: ${mech.pointValue}',
+                                  style: TextStyle(
+                                    color: AppColors.techGreen,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 6, vertical: 2),
+                                decoration: BoxDecoration(
+                                  color:
+                                      AppColors.accentYellow.withOpacity(0.2),
+                                  border: Border.all(
+                                      color: AppColors.accentYellow, width: 1),
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                                child: Text(
+                                  'SKILL: ${mech.skill}',
+                                  style: TextStyle(
+                                    color: AppColors.accentYellow,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ],
                     ),
                   ),
                 ),
-                GestureDetector(
-                  onTap: () {
-                    ref.read(favoritesProvider.notifier).removeMech(mech);
-                    Fluttertoast.showToast(
-                        msg: "Mech deleted",
-                        toastLength: Toast.LENGTH_SHORT,
-                        gravity: ToastGravity.BOTTOM,
-                        timeInSecForIosWeb: 1,
-                        backgroundColor: AppColors.black,
-                        textColor: Colors.white,
-                        fontSize: 16.0);
-                  },
-                  child: Icon(
-                    Icons.delete,
-                    size: AppMetrics.paddingBig,
-                    color: AppColors.red,
+                Container(
+                  decoration: BoxDecoration(
+                    color: AppColors.accentRed.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: AppColors.accentRed, width: 1),
+                  ),
+                  child: IconButton(
+                    onPressed: () {
+                      ref.read(favoritesProvider.notifier).removeMech(mech);
+                      Fluttertoast.showToast(
+                          msg: "UNIT REMOVED FROM LANCE",
+                          toastLength: Toast.LENGTH_SHORT,
+                          gravity: ToastGravity.BOTTOM,
+                          timeInSecForIosWeb: 1,
+                          backgroundColor: AppColors.primaryDark,
+                          textColor: AppColors.accentRed,
+                          fontSize: 14.0);
+                    },
+                    icon: Icon(
+                      Icons.delete_outline,
+                      size: 28,
+                      color: AppColors.accentRed,
+                    ),
                   ),
                 )
               ],

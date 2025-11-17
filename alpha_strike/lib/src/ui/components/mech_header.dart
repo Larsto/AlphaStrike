@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:alpha_strike/src/models/mech.dart';
-import 'package:alpha_strike/src/ui/themes/styles.dart';
 
 class MechHeader extends ConsumerWidget {
   const MechHeader({super.key, required this.mech});
@@ -18,15 +17,13 @@ class MechHeader extends ConsumerWidget {
         clipBehavior: Clip.hardEdge,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
+          color: AppColors.cardBackground,
+          border: Border.all(color: AppColors.techBlue, width: 1.5),
         ),
-        foregroundDecoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
-            border: Border.all(color: AppColors.black, width: 1.0)),
         child: Container(
           padding: EdgeInsets.symmetric(
               horizontal: AppMetrics.paddingMedium,
               vertical: AppMetrics.paddingSmall),
-          color: AppColors.transparentColor,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -35,19 +32,42 @@ class MechHeader extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    mech.unit.toString(),
-                    style: mechName,
+                    mech.unit?.toUpperCase() ?? 'UNKNOWN',
+                    style: TextStyle(
+                      color: AppColors.techBlue,
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 1.2,
+                    ),
                   ),
+                  const SizedBox(height: 4),
                   Text(
                     mech.mechVariant.toString(),
-                    style: statName,
+                    style: TextStyle(
+                      color: AppColors.lightGray,
+                      fontSize: 14,
+                    ),
                   ),
                   SizedBox(
                     height: AppMetrics.paddingMedium,
                   ),
-                  Text(
-                    mech.pointValue.toString(),
-                    style: mechPoints,
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: AppColors.accentOrange.withOpacity(0.2),
+                      border:
+                          Border.all(color: AppColors.accentOrange, width: 1.5),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Text(
+                      'PV: ${mech.pointValue}',
+                      style: TextStyle(
+                        color: AppColors.accentOrange,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
                 ],
               ),

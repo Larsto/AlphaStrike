@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:alpha_strike/src/models/mech.dart';
-import 'package:alpha_strike/src/ui/themes/styles.dart';
 
 class MechStats extends ConsumerStatefulWidget {
   const MechStats({super.key, required this.mech});
@@ -37,13 +36,11 @@ class _MechStatsState extends ConsumerState<MechStats> {
         clipBehavior: Clip.hardEdge,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
+          color: AppColors.cardBackground,
+          border: Border.all(color: AppColors.techCyan, width: 1.5),
         ),
-        foregroundDecoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
-            border: Border.all(color: AppColors.black, width: 1.0)),
         child: Container(
           padding: EdgeInsets.all(AppMetrics.paddingSmall),
-          color: AppColors.transparentColor,
           child: Column(children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -116,17 +113,24 @@ class _MechStatsState extends ConsumerState<MechStats> {
                     children: [
                       Text(
                         'Skill: ',
-                        style: statName,
+                        style: TextStyle(
+                          color: AppColors.lightGray,
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       mech.skill == ''
                           ? Icon(
                               Icons.edit,
                               size: 20,
-                              color: AppColors.red,
+                              color: AppColors.accentOrange,
                             )
                           : Text(
                               mech.skill.toString(),
-                              style: statValue,
+                              style: TextStyle(
+                                color: AppColors.techCyan,
+                                fontSize: 14,
+                              ),
                             ),
                     ],
                   ),
@@ -153,11 +157,18 @@ class Stats extends StatelessWidget {
       children: [
         Text(
           name,
-          style: statName,
+          style: TextStyle(
+            color: AppColors.lightGray,
+            fontSize: 14,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         Text(
           stat,
-          style: statValue,
+          style: TextStyle(
+            color: AppColors.techCyan,
+            fontSize: 14,
+          ),
         )
       ],
     );

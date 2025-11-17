@@ -5,7 +5,6 @@ import 'package:alpha_strike/src/models/mech.dart';
 import 'package:alpha_strike/src/providers/mech_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
-import 'package:alpha_strike/src/ui/themes/styles.dart';
 
 class MechList extends ConsumerWidget {
   const MechList({super.key});
@@ -16,11 +15,11 @@ class MechList extends ConsumerWidget {
     bool isLoading = ref.watch(mechsProvider).isLoading;
 
     return Scaffold(
-      backgroundColor: AppColors.silver,
+      backgroundColor: AppColors.backgroundDark,
       appBar: AppBar(
-          backgroundColor: AppColors.smoke,
           centerTitle: true,
-          title: Text('Mech List', style: headline1)),
+          title: Text('MECH DATABASE',
+              style: Theme.of(context).appBarTheme.titleTextStyle)),
       body: Center(
         child: Column(
           children: [
@@ -29,25 +28,23 @@ class MechList extends ConsumerWidget {
                   horizontal: AppMetrics.paddingTiny,
                   vertical: AppMetrics.paddingSmall),
               child: TextField(
-                style: statName,
+                style: TextStyle(color: AppColors.lightGray),
                 decoration: InputDecoration(
-                  border: const OutlineInputBorder(),
-                  hintStyle: statName,
-                  hintText: 'Search mech by name',
-                  filled: true, //<-- SEE HERE
-                  fillColor: AppColors.swoke,
+                  hintText: 'SEARCH UNIT BY DESIGNATION...',
+                  prefixIcon: Icon(Icons.search, color: AppColors.techBlue),
+                  suffixIcon:
+                      Icon(Icons.filter_list, color: AppColors.mediumGray),
                 ),
                 onChanged: (text) async {
-                  // text here is the inputed text
                   await ref.read(mechsProvider.notifier).filterMechs(text);
                 },
               ),
             ),
             isLoading
-                ? const CircularProgressIndicator()
+                ? CircularProgressIndicator(color: AppColors.techBlue)
                 : Expanded(
                     child: Container(
-                      color: AppColors.silver,
+                      color: AppColors.backgroundDark,
                       padding: EdgeInsets.only(top: AppMetrics.paddingBig),
                       child: ListView.builder(
                         shrinkWrap: true,

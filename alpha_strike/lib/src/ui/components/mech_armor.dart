@@ -5,7 +5,6 @@ import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:alpha_strike/src/models/mech.dart';
 import 'package:alpha_strike/src/ui/components/checkbox_circle.dart';
 import 'package:alpha_strike/src/providers/favorite_provider.dart';
-import 'package:alpha_strike/src/ui/themes/styles.dart';
 
 class MechArmor extends ConsumerWidget {
   const MechArmor({super.key, required this.mech});
@@ -25,25 +24,27 @@ class MechArmor extends ConsumerWidget {
         clipBehavior: Clip.hardEdge,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
+          color: AppColors.cardBackground,
+          border: Border.all(color: AppColors.techBlue, width: 1.5),
         ),
-        foregroundDecoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
-            border: Border.all(color: AppColors.black, width: 1.0)),
         child: Container(
           padding: EdgeInsets.all(AppMetrics.paddingSmall),
-          color: AppColors.transparentColor,
           child: Column(children: [
             Row(
               children: [
                 Text(
                   'A: ',
-                  style: statName,
+                  style: TextStyle(
+                    color: AppColors.techBlue,
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 Row(
                   children: [
                     for (int i = 0; i < armor; i++)
                       CheckBoxSircle(
-                        backroundColor: AppColors.primaryColor,
+                        backroundColor: AppColors.techBlue,
                         icon: i < armorDamage
                             ? Icon(
                                 Icons.check,
@@ -53,7 +54,7 @@ class MechArmor extends ConsumerWidget {
                             : Icon(
                                 Icons.check_box_outline_blank,
                                 size: AppMetrics.radiusMedium,
-                                color: AppColors.primaryColor,
+                                color: AppColors.techBlue,
                               ),
                         onTap: () {
                           structureDamage > 0
@@ -78,23 +79,27 @@ class MechArmor extends ConsumerWidget {
               children: [
                 Text(
                   'S: ',
-                  style: statName,
+                  style: TextStyle(
+                    color: AppColors.accentRed,
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 Row(
                   children: [
                     for (int i = 0; i < structure; i++)
                       CheckBoxSircle(
-                        backroundColor: AppColors.red,
+                        backroundColor: AppColors.accentRed,
                         icon: i < structureDamage
                             ? Icon(
                                 Icons.check,
                                 size: AppMetrics.radiusMedium,
-                                color: AppColors.primaryColor,
+                                color: AppColors.white,
                               )
                             : Icon(
                                 Icons.check_box_outline_blank,
                                 size: AppMetrics.radiusMedium,
-                                color: AppColors.red,
+                                color: AppColors.accentRed,
                               ),
                         onTap: () {
                           armor <= armorDamage

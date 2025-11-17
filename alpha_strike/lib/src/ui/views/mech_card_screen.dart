@@ -12,7 +12,6 @@ import 'package:alpha_strike/src/ui/components/specials.dart';
 import 'package:alpha_strike/src/ui/components/critical_hits.dart';
 import 'package:alpha_strike/src/providers/favorite_provider.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
-import 'package:alpha_strike/src/ui/themes/styles.dart';
 
 class MechCardScreen extends ConsumerWidget {
   const MechCardScreen({super.key, required this.id});
@@ -29,21 +28,20 @@ class MechCardScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppColors.smoke,
         centerTitle: true,
         title: Text(
-          'Alpha Strike',
-          style: headline1,
+          'MECH RECORD SHEET',
+          style: Theme.of(context).appBarTheme.titleTextStyle,
         ),
       ),
       body: Container(
-        color: AppColors.silver,
+        color: AppColors.backgroundDark,
         child: SafeArea(
           child: Container(
             padding: EdgeInsets.all(AppMetrics.paddingMedium),
             height: double.infinity,
             decoration: BoxDecoration(
-              color: AppColors.silver,
+              color: AppColors.backgroundDark,
               image: DecorationImage(
                 image: NetworkImage(mech.image.toString()),
                 onError: (exception, stackTrace) {
@@ -52,6 +50,7 @@ class MechCardScreen extends ConsumerWidget {
                   );
                 },
                 fit: BoxFit.scaleDown,
+                opacity: 0.1,
               ),
             ),
             child: SingleChildScrollView(

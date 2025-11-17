@@ -5,7 +5,6 @@ import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:alpha_strike/src/ui/components/checkbox_circle.dart';
 import 'package:alpha_strike/src/models/mech.dart';
 import 'package:alpha_strike/src/providers/favorite_provider.dart';
-import 'package:alpha_strike/src/ui/themes/styles.dart';
 
 class CriticalHits extends ConsumerWidget {
   const CriticalHits({super.key, required this.mech});
@@ -25,17 +24,20 @@ class CriticalHits extends ConsumerWidget {
         clipBehavior: Clip.hardEdge,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
+          color: AppColors.cardBackground,
+          border: Border.all(color: AppColors.accentRed, width: 1.5),
         ),
-        foregroundDecoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
-            border: Border.all(color: AppColors.black, width: 1.0)),
         child: Container(
           padding: EdgeInsets.all(AppMetrics.paddingSmall),
-          color: AppColors.transparentColor,
           child: Column(children: [
             Text(
               'CRITICAL HITS',
-              style: statName,
+              style: TextStyle(
+                color: AppColors.accentRed,
+                fontSize: 14,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 1.2,
+              ),
             ),
             SizedBox(
               height: AppMetrics.paddingTiny,
@@ -52,25 +54,41 @@ class CriticalHits extends ConsumerWidget {
                       height: AppMetrics.one,
                       child: Text(
                         'ENGINE',
-                        style: statRed,
+                        style: TextStyle(
+                          color: AppColors.accentRed,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
                       )),
                   SizedBox(
                       height: AppMetrics.one,
                       child: Text(
                         'FIRE CONTROL ',
-                        style: statRed,
+                        style: TextStyle(
+                          color: AppColors.accentRed,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
                       )),
                   SizedBox(
                       height: AppMetrics.one,
                       child: Text(
                         'MP',
-                        style: statRed,
+                        style: TextStyle(
+                          color: AppColors.accentRed,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
                       )),
                   SizedBox(
                       height: AppMetrics.one,
                       child: Text(
                         'WEAPONS ',
-                        style: statRed,
+                        style: TextStyle(
+                          color: AppColors.accentRed,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
                       )),
                 ],
               ),
@@ -83,7 +101,7 @@ class CriticalHits extends ConsumerWidget {
                       children: [
                         for (int i = 0; i < 1; i++)
                           CheckBoxSircle(
-                            backroundColor: AppColors.primaryColor,
+                            backroundColor: AppColors.accentYellow,
                             icon: i < engine
                                 ? Icon(
                                     Icons.check,
@@ -93,7 +111,7 @@ class CriticalHits extends ConsumerWidget {
                                 : Icon(
                                     Icons.check_box_outline_blank,
                                     size: AppMetrics.radiusMedium,
-                                    color: AppColors.primaryColor,
+                                    color: AppColors.accentYellow,
                                   ),
                             onTap: () {
                               ref
@@ -102,9 +120,14 @@ class CriticalHits extends ConsumerWidget {
                                       i < engine ? engine - 1 : engine + 1);
                             },
                           ),
-                        Text(
-                          ' +1 Heat/Firing Weapons',
-                          style: statBlack,
+                        Expanded(
+                          child: Text(
+                            ' +1 Heat/Firing Weapons',
+                            style: TextStyle(
+                              color: AppColors.lightGray,
+                              fontSize: 11,
+                            ),
+                          ),
                         ),
                       ],
                     ),
@@ -120,7 +143,7 @@ class CriticalHits extends ConsumerWidget {
                               children: [
                                 for (int i = 0; i < 4; i++)
                                   CheckBoxSircle(
-                                    backroundColor: AppColors.primaryColor,
+                                    backroundColor: AppColors.accentYellow,
                                     icon: i < fireControl
                                         ? Icon(
                                             Icons.check,
@@ -130,7 +153,7 @@ class CriticalHits extends ConsumerWidget {
                                         : Icon(
                                             Icons.check_box_outline_blank,
                                             size: AppMetrics.radiusMedium,
-                                            color: AppColors.primaryColor,
+                                            color: AppColors.accentYellow,
                                           ),
                                     onTap: () {
                                       ref
@@ -146,9 +169,14 @@ class CriticalHits extends ConsumerWidget {
                             ),
                           ],
                         ),
-                        Text(
-                          ' +2 To-Hit Each',
-                          style: statBlack,
+                        Expanded(
+                          child: Text(
+                            ' +2 To-Hit Each',
+                            style: TextStyle(
+                              color: AppColors.lightGray,
+                              fontSize: 11,
+                            ),
+                          ),
                         ),
                       ],
                     ),
@@ -162,7 +190,7 @@ class CriticalHits extends ConsumerWidget {
                           children: [
                             for (int i = 0; i < 4; i++)
                               CheckBoxSircle(
-                                backroundColor: AppColors.primaryColor,
+                                backroundColor: AppColors.accentYellow,
                                 icon: i < mp
                                     ? Icon(
                                         Icons.check,
@@ -172,7 +200,7 @@ class CriticalHits extends ConsumerWidget {
                                     : Icon(
                                         Icons.check_box_outline_blank,
                                         size: AppMetrics.radiusMedium,
-                                        color: AppColors.primaryColor,
+                                        color: AppColors.accentYellow,
                                       ),
                                 onTap: () {
                                   ref
@@ -183,9 +211,14 @@ class CriticalHits extends ConsumerWidget {
                               ),
                           ],
                         ),
-                        Text(
-                          ' 1/2 MV Each',
-                          style: statBlack,
+                        Expanded(
+                          child: Text(
+                            ' 1/2 MV Each',
+                            style: TextStyle(
+                              color: AppColors.lightGray,
+                              fontSize: 11,
+                            ),
+                          ),
                         ),
                       ],
                     ),
@@ -199,7 +232,7 @@ class CriticalHits extends ConsumerWidget {
                           children: [
                             for (int i = 0; i < 4; i++)
                               CheckBoxSircle(
-                                backroundColor: AppColors.primaryColor,
+                                backroundColor: AppColors.accentYellow,
                                 icon: i < weapons
                                     ? Icon(
                                         Icons.check,
@@ -209,7 +242,7 @@ class CriticalHits extends ConsumerWidget {
                                     : Icon(
                                         Icons.check_box_outline_blank,
                                         size: AppMetrics.radiusMedium,
-                                        color: AppColors.primaryColor,
+                                        color: AppColors.accentYellow,
                                       ),
                                 onTap: () {
                                   ref
@@ -223,9 +256,14 @@ class CriticalHits extends ConsumerWidget {
                               )
                           ],
                         ),
-                        Text(
-                          ' -1 Damage Each',
-                          style: statBlack,
+                        Expanded(
+                          child: Text(
+                            ' -1 Damage Each',
+                            style: TextStyle(
+                              color: AppColors.lightGray,
+                              fontSize: 11,
+                            ),
+                          ),
                         ),
                       ],
                     ),

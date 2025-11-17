@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
 import 'package:alpha_strike/src/ui/themes/colors.dart';
 import 'package:alpha_strike/src/models/mech.dart';
-import 'package:alpha_strike/src/ui/themes/styles.dart';
 
 class MechShooting extends ConsumerStatefulWidget {
   const MechShooting({super.key, required this.mech});
@@ -72,31 +71,41 @@ class _MechShootingState extends ConsumerState<MechShooting> {
         clipBehavior: Clip.hardEdge,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
+          color: AppColors.cardBackground,
+          border: Border.all(color: AppColors.techGreen, width: 1.5),
         ),
-        foregroundDecoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
-            border: Border.all(color: AppColors.black, width: 1.0)),
         child: Container(
           padding: EdgeInsets.all(AppMetrics.paddingSmall),
-          color: AppColors.transparentColor,
           child: Column(children: [
             Container(
-              color: AppColors.smoke,
+              color: AppColors.primaryMedium,
               padding: EdgeInsets.all(AppMetrics.paddingTiny),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
                     'S(+${short + heat(int.parse(widget.mech.heat.toString())) + fireControll(int.parse(widget.mech.fireControl.toString()))})',
-                    style: statWihte,
+                    style: TextStyle(
+                      color: AppColors.techGreen,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   Text(
                     'M(+${medium + heat(int.parse(widget.mech.heat.toString())) + fireControll(int.parse(widget.mech.fireControl.toString()))})',
-                    style: statWihte,
+                    style: TextStyle(
+                      color: AppColors.techGreen,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   Text(
                     'L(+${long + heat(int.parse(widget.mech.heat.toString())) + fireControll(int.parse(widget.mech.fireControl.toString()))})',
-                    style: statWihte,
+                    style: TextStyle(
+                      color: AppColors.techGreen,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
                   )
                 ],
               ),
@@ -119,7 +128,11 @@ class _MechShootingState extends ConsumerState<MechShooting> {
                               0
                           ? '0'
                           : '${int.parse(widget.mech.damageShort.toString()) - weapons(int.parse(widget.mech.weapons.toString()))}',
-                      style: statValue,
+                      style: TextStyle(
+                        color: AppColors.lightGray,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                   Text(
@@ -129,7 +142,11 @@ class _MechShootingState extends ConsumerState<MechShooting> {
                             0
                         ? '0'
                         : '${int.parse(widget.mech.damageMedium.toString()) - weapons(int.parse(widget.mech.weapons.toString()))}',
-                    style: statValue,
+                    style: TextStyle(
+                      color: AppColors.lightGray,
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   Padding(
                     padding: EdgeInsets.only(right: AppMetrics.paddingSmall),
@@ -140,7 +157,11 @@ class _MechShootingState extends ConsumerState<MechShooting> {
                               0
                           ? '0'
                           : '${int.parse(widget.mech.damageLong.toString()) - weapons(int.parse(widget.mech.weapons.toString()))}',
-                      style: statValue,
+                      style: TextStyle(
+                        color: AppColors.lightGray,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   )
                 ],

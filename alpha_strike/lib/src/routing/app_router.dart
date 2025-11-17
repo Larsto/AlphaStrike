@@ -11,23 +11,13 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/',
         builder: (context, state) => const HomeScreen(
-          title: 'Alpha Strike',
+          title: 'ALPHA STRIKE',
         ),
         routes: [
           GoRoute(
               path: 'mechs',
               pageBuilder: (context, state) =>
                   const MaterialPage(child: MechList())),
-/*           GoRoute(
-              path: 'card/:index',
-              pageBuilder: (context, state) {
-                Mech mech = state.extra as Mech;
-                return MaterialPage(
-                    child: MechCardScreen(
-                  mech: mech,
-                  listIndex: state.params['index'].toString(),
-                ));
-              },), */
           GoRoute(
             path: 'card:id',
             pageBuilder: (context, state) {
