@@ -58,11 +58,13 @@ class MechFavoriteCard extends ConsumerWidget {
                 Container(
                   width: AppMetrics.widthBig,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(AppMetrics.paddingSmall),
+                    borderRadius:
+                        BorderRadius.circular(AppMetrics.paddingSmall),
                     border: Border.all(color: AppColors.primaryLight, width: 1),
                   ),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(AppMetrics.paddingSmall),
+                    borderRadius:
+                        BorderRadius.circular(AppMetrics.paddingSmall),
                     child: Image.network(
                       mech.image.toString(),
                       errorBuilder: (BuildContext context, Object exception,
