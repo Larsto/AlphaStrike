@@ -18,7 +18,6 @@ class MechListCard extends ConsumerWidget {
           horizontal: AppMetrics.paddingMedium,
           vertical: AppMetrics.paddingTiny),
       child: Container(
-        clipBehavior: Clip.hardEdge,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
           color: AppColors.cardBackground,
@@ -35,6 +34,7 @@ class MechListCard extends ConsumerWidget {
           padding: EdgeInsets.all(AppMetrics.paddingSmall),
           height: AppMetrics.heightBig,
           decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppMetrics.radiusMedium),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -49,19 +49,21 @@ class MechListCard extends ConsumerWidget {
             children: <Widget>[
               Container(
                 width: AppMetrics.widthBig,
-                clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(AppMetrics.paddingSmall),
                   border: Border.all(color: AppColors.primaryLight, width: 1),
                 ),
-                child: Image.network(
-                  mech.image.toString(),
-                  errorBuilder: (BuildContext context, Object exception,
-                      StackTrace? stackTrace) {
-                    return const Image(
-                      image: AssetImage('data/commando.png'),
-                    );
-                  },
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(AppMetrics.paddingSmall),
+                  child: Image.network(
+                    mech.image.toString(),
+                    errorBuilder: (BuildContext context, Object exception,
+                        StackTrace? stackTrace) {
+                      return const Image(
+                        image: AssetImage('data/commando.png'),
+                      );
+                    },
+                  ),
                 ),
               ),
               Expanded(

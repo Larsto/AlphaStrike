@@ -10,7 +10,7 @@ class AlphaStrikeApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final goRouter = ref.watch(goRouterProvider);
     return MaterialApp.router(
-      title: 'Alpha Strike',
+      title: 'ALPHA STRIKE',
       theme: BattleTechTheme.darkTheme,
       routerConfig: goRouter,
     );

@@ -1,4 +1,3 @@
-import 'package:alpha_strike/src/models/mech.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:alpha_strike/src/ui/themes/metrics.dart';
