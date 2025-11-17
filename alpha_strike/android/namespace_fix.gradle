@@ -1,0 +1,23 @@
+subprojects {
+    afterEvaluate { project ->
+        if (project.hasProperty("android")) {
+            android {
+                if (namespace == null) {
+                    if (project.name == "fluttertoast") {
+                        namespace "io.github.ponnamkarthik.toast.fluttertoast"
+                    } else if (project.name == "firebase_analytics") {
+                        namespace "io.flutter.plugins.firebase.analytics"
+                    } else if (project.name == "firebase_core") {
+                        namespace "io.flutter.plugins.firebase.core"
+                    } else if (project.name == "firebase_remote_config") {
+                        namespace "io.flutter.plugins.firebase.remoteconfig"
+                    } else if (project.name == "shared_preferences_android") {
+                        namespace "io.flutter.plugins.sharedpreferences"
+                    } else {
+                        namespace "com.example.${project.name}"
+                    }
+                }
+            }
+        }
+    }
+}
